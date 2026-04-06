@@ -13,14 +13,22 @@ Open the Navigation Menu (the "hamburger" icon in the top-left corner) and Go to
 
 Under the Identity section, click on Compartments.
 
+<img width="1915" height="785" alt="image" src="https://github.com/user-attachments/assets/9aaad595-536a-40d4-92e6-5579fc4ca29f" />
+
+
 Click the Create Compartment button.
+
+<img width="1912" height="653" alt="image" src="https://github.com/user-attachments/assets/98f42b0f-c49c-4466-977a-e97cfea8d643" />
+
 
 Fill in the following details:
 
-Name: Give it a clear name (e.g., Project_Dev or Training_Lab). Note: No spaces allowed.
+Name: Give it a clear name. Note: No spaces allowed.
 
 Description: Enter a brief note about what this compartment is for.
 
 Parent Compartment: By default, this will be your Root Compartment (your tenancy). You can leave it as is or pick a different parent if you are creating a nested structure.
 
 Click Create Compartment.
+
+<img width="1918" height="871" alt="image" src="https://github.com/user-attachments/assets/9d22dd8b-697a-46ec-80eb-364a9bfc010b" />
