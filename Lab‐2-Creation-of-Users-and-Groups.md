@@ -26,3 +26,7 @@ Create a Group: Create a group called Cloud_Architects.
 Add Users to Group: Put "ABC" and "XYZ" into the Cloud_Architects group.
 
 Apply a Policy: Write a rule (Policy) that says: "Allow group Cloud_Architects to manage all resources in the tenancy."
+
+
+Analogy Users:-An individual employee.
+        Groups:-A specific department (HR, IT, Finance).
