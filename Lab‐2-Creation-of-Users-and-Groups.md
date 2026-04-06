@@ -55,6 +55,9 @@ Click on User management tab.
 
 Click the Create group button.
 
+<img width="1918" height="620" alt="image" src="https://github.com/user-attachments/assets/03ecee37-4cc9-4a8a-976f-64e1cab5e64b" />
+
+
 Fill in the details:
 
 Name: Give it a clear, functional name (e.g., Storage_Admins or App_Developers).
