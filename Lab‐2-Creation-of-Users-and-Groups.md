@@ -15,3 +15,14 @@ A Group is a collection of users who all need the same type of access.
 Instead of giving permissions to every person one by one, you put them into a "bucket" or "team."
 
 For example, you might have a group called Network_Admins and another called Storage_Users.
+
+How They Work Together
+In OCI, you don't give permissions directly to a User. Instead, you follow this flow:
+
+Create Users: Add "ABC" and "XYZ" as users.
+
+Create a Group: Create a group called Cloud_Architects.
+
+Add Users to Group: Put "ABC" and "XYZ" into the Cloud_Architects group.
+
+Apply a Policy: Write a rule (Policy) that says: "Allow group Cloud_Architects to manage all resources in the tenancy."
