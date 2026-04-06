@@ -2,7 +2,7 @@ In Oracle Cloud Infrastructure (OCI), Users and Groups are the building blocks o
 
 Think of it like a Company Office Building:
 
-1.##  Users (The Individuals)
+1. ##  Users (The Individuals)
 A User is an individual person or an application that needs to log in to OCI.
 
 Each user has their own credentials (password or API keys).
