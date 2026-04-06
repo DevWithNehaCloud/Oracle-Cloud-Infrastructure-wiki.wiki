@@ -67,6 +67,9 @@ Description: (Optional) Briefly explain what this group will do.
 Add Users (Optional but recommended): You can search for and select the users you want to add to this group right now, or you can skip this and add them later.
 
 Click Create.
+
+<img width="1918" height="872" alt="image" src="https://github.com/user-attachments/assets/af95dd35-cc70-487b-b2af-21ee2adeaf83" />
+
 # Part 2: Steps to Create a User
 Now, create the individual identity.
 
