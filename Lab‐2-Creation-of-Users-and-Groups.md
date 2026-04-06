@@ -77,13 +77,23 @@ Open the Navigation Menu (top-left) and go to Identity & Security.
 
 Under the Identity section, click on Domains.
 
+<img width="1897" height="817" alt="image" src="https://github.com/user-attachments/assets/6b593792-9236-413c-a841-d1d50d8dda12" />
+
 You will likely see a domain named Default. Click on the name Default.
 
-Now, on the left-hand side menu (under Identity domain), you will see the Users tab.
+click on the user management tab.
 
-Click Users, and then you will see the Create user button.
+<img width="1918" height="562" alt="image" src="https://github.com/user-attachments/assets/3096b815-4939-46de-b8f0-8fcbeb01f4e0" />
+
+Click the Create button under Users.
+
+<img width="1916" height="767" alt="image" src="https://github.com/user-attachments/assets/0b6b9240-0ac9-4285-845e-fafd5326f086" />
+
 
 Enter a Name (e.g., OCI_Learners_Group) and a Description.
+
+<img width="1918" height="827" alt="image" src="https://github.com/user-attachments/assets/862edebc-60df-4091-921f-fc1c470d650a" />
+
 
 Click Create.
 
