@@ -30,3 +30,48 @@ Apply a Policy: Write a rule (Policy) that says: "Allow group Cloud_Architects t
 
 Analogy Users:-An individual employee.
         Groups:-A specific department (HR, IT, Finance).
+
+# Part 1: Steps to Create a Group
+In OCI, you should always create the Group first so you have a place to put your User.
+
+Log in to your OCI Console.
+
+Open the Navigation Menu (top-left) and go to Identity & Security.
+
+Under Identity, click on Groups.
+
+Click Create Group.
+
+Enter a Name (e.g., OCI_Learners_Group) and a Description.
+
+Click Create.
+
+# Part 2: Steps to Create a User
+Now, create the individual identity.
+
+In the same Identity & Security menu, click on Users.
+
+Click Create User.
+
+Select IAM User (this is the standard type).
+
+Enter the details:
+
+Name: This is usually an email or a unique ID (e.g., neha_dev).
+
+Description: (Optional) e.g., "Developer account for training."
+
+Email: Use a valid email if you want to receive password reset links.
+
+Click Create.
+
+# Part 3: Adding the User to the Group
+This is the most important step to link them together.
+
+On the User Details page of the user you just created, scroll down to the Groups section on the left sidebar.
+
+Click Add User to Group.
+
+Select the group you created in Part 1 (e.g., OCI_Learners_Group) from the list.
+
+Click Add.
