@@ -49,19 +49,17 @@ Click Create.
 # Part 2: Steps to Create a User
 Now, create the individual identity.
 
-In the same Identity & Security menu, click on Users.
+Open the Navigation Menu (top-left) and go to Identity & Security.
 
-Click Create User.
+Under the Identity section, click on Domains.
 
-Select IAM User (this is the standard type).
+You will likely see a domain named Default. Click on the name Default.
 
-Enter the details:
+Now, on the left-hand side menu (under Identity domain), you will see the Users tab.
 
-Name: This is usually an email or a unique ID (e.g., neha_dev).
+Click Users, and then you will see the Create user button.
 
-Description: (Optional) e.g., "Developer account for training."
-
-Email: Use a valid email if you want to receive password reset links.
+Enter a Name (e.g., OCI_Learners_Group) and a Description.
 
 Click Create.
 
