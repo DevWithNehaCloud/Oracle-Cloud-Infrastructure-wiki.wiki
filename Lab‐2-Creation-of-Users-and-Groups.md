@@ -38,14 +38,23 @@ Log in to your OCI Console.
 
 Open the Navigation Menu (top-left) and go to Identity & Security.
 
-Under Identity, click on Groups.
+Under Identity, click on Domains.
 
-Click Create Group.
+Click on your domain name (usually Default).
 
-Enter a Name (e.g., OCI_Learners_Group) and a Description.
+On the left-hand sidebar, under the Identity domain section, click on Groups.
+
+Click the Create group button.
+
+Fill in the details:
+
+Name: Give it a clear, functional name (e.g., Storage_Admins or App_Developers).
+
+Description: (Optional) Briefly explain what this group will do.
+
+Add Users (Optional but recommended): You can search for and select the users you want to add to this group right now, or you can skip this and add them later.
 
 Click Create.
-
 # Part 2: Steps to Create a User
 Now, create the individual identity.
 
