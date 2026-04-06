@@ -40,9 +40,18 @@ Open the Navigation Menu (top-left) and go to Identity & Security.
 
 Under Identity, click on Domains.
 
+<img width="1897" height="817" alt="image" src="https://github.com/user-attachments/assets/6b593792-9236-413c-a841-d1d50d8dda12" />
+
+
 Click on your domain name (usually Default).
 
-On the left-hand sidebar, under the Identity domain section, click on Groups.
+<img width="1918" height="643" alt="image" src="https://github.com/user-attachments/assets/8e91d3a7-508b-4206-b9c4-f8d98fb152a7" />
+
+
+Click on User management tab.
+
+<img width="1918" height="562" alt="image" src="https://github.com/user-attachments/assets/3096b815-4939-46de-b8f0-8fcbeb01f4e0" />
+
 
 Click the Create group button.
 
