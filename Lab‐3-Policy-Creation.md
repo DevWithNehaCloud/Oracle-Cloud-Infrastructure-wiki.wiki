@@ -56,9 +56,9 @@ Under the Identity section, click on Policies.
 <img width="1918" height="808" alt="image" src="https://github.com/user-attachments/assets/18cee1bc-f6c3-4f71-85e4-1748b58c9153" />
 
 
-Select a Compartment: On the left side, under the List Scope, select the compartment where you want this policy to live. (Usually, policies are created in the Root compartment so they can govern everything below them).
+Select a Compartment: On the left side, under the List Scope, select the compartment where you want this policy to live. 
 
-<img width="1918" height="641" alt="image" src="https://github.com/user-attachments/assets/8f38bc51-2361-4954-9c93-1aacd3016167" />
+<img width="1918" height="715" alt="image" src="https://github.com/user-attachments/assets/682313d6-afd5-46da-978b-ac4e69164e4b" />
 
 
 Click the Create Policy button.
