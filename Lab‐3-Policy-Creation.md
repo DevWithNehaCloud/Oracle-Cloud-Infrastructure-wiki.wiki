@@ -76,11 +76,11 @@ Type this standard rule (replace the bracketed words with your actual names):
 
 **Syntax**:-    **for inspect**-    Allow group [Your_Group_Name] to inspect instance-family in compartment [Your_Compartment_Name]
 
-                **for read**-       Allow group [Your_Group_Name] to read instance-family in compartment [Your_Compartment_Name]
+                  **for read**-     Allow group [Your_Group_Name] to read instance-family in compartment [Your_Compartment_Name]
 
-                **for use**-        Allow group [Your_Group_Name] to use instance-family in compartment [Your_Compartment_Name]
+                   ****for use**-   Allow group [Your_Group_Name] to use instance-family in compartment [Your_Compartment_Name]
 
-                **for manage**-     Allow group [Your_Group_Name] to manage instance-family in compartment [Your_Compartment_Name]
+                   **for manage**-  Allow group [Your_Group_Name] to manage instance-family in compartment [Your_Compartment_Name]
 
 
 
