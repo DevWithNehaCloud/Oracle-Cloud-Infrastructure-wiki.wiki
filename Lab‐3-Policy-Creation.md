@@ -32,7 +32,7 @@ Includes Read capabilities plus the ability to perform operational actions on ex
 
 **Use Case**: Reserved for Cloud Architects or Lead Admins who are responsible for infrastructure deployment.
 
-| Verb | Access Level | Description |
+ | Verb | Access Level | Description |
 | :--- | :--- | :--- |
 | **Inspect** | Minimum | List resources only. No access to metadata or billing. |
 | **Read** | Basic | Inspect + View detailed configuration/metadata. |
@@ -65,9 +65,9 @@ Click the Create Policy button.
 
 Enter Policy Details:
 
-Name: Give it a clear name (e.g., Lab_Management_Policy).
+Name: Give it a clear name (e.g. compute, storage, network etc.).
 
-Description: (Optional) e.g., "Allowing the training group to manage resources."
+Description: (Optional) you can give the description of the policy
 
 Policy Builder: You can use the "Show manual editor" switch to type the rule directly.
 
