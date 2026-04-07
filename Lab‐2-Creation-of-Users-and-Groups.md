@@ -98,23 +98,15 @@ Enter a Name (e.g., OCI_Learners_Group) and a Description.
 Click Create.
 
 # Part 3: Adding the User to the Group
-This is the most important step to link them together.
-
-On the User Details page of the user you just created, scroll down to the Groups section on the left sidebar.
-
-Click Add User to Group.
-
-Select the group you created in Part 1 (e.g., OCI_Learners_Group) from the list.
-
-Click Add.
 
 **Note:** In Oracle Cloud Infrastructure (OCI), users can be added to a group during the initial user creation process or at any time afterward. To update a user's membership later, you simply modify the user settings and assign them to the desired group.
 
 
-Steps to Assign a User to a Group after user creation
+**Steps to Assign a User to a Group after user creation**
+
 Log in to the OCI Console.
 
-Open the Navigation Menu (the three horizontal lines in the top-left corner).
+Open the burger Menu (the three horizontal lines in the top-left corner).
 
 Go to Identity & Security and select Domains.
 
@@ -137,11 +129,5 @@ select the group and click on Assign user.
 
 
 
-
-Under the Resources section on the left, click Groups.
-
-Click the Add User to Group button.
-
-Select the group(s) you want to add the user to from the list.
 
 
