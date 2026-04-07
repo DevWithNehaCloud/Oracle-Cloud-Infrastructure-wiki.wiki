@@ -10,7 +10,7 @@ Scope: It is the top-level container for all cloud resources.
 
 Function: Global admins manage high-level policies and governance here.
 
-## Level 2: Application Level (The Environment/Project)
+## Level 2: Application Level or Child Compartment (The Environment/Project)
 Below the Root, we create compartments for specific applications or environments.
 
 Example: Flipkart-Production or Flipkart-Development.
