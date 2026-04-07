@@ -17,7 +17,7 @@ Example: Flipkart-Production or Flipkart-Development.
 
 Function: This isolates the "Live" app from the "Testing" phase. If a developer makes a mistake in the Development compartment, it will not crash the actual Production app used by customers.
 
-## 3. Service Level (The Resource Layer)
+## Level 3. Service Level (The Resource Layer)
 Inside the Application compartment, we create sub-compartments based on specific Services or Tiers.
 
 Example Sub-compartments:
