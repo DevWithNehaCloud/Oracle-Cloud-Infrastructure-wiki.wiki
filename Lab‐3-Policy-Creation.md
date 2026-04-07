@@ -77,3 +77,10 @@ Type this standard rule (replace the bracketed words with your actual names):
 **Syntax**:-Allow group [Your_Group_Name] to inspect instance-family in compartment [Your_Compartment_Name]
 
 Click Create.
+
+<img width="1917" height="876" alt="image" src="https://github.com/user-attachments/assets/8f29e304-a72e-41f2-acc3-e00fe943f934" />
+
+Policy has been created.
+
+<img width="1918" height="722" alt="image" src="https://github.com/user-attachments/assets/010f18d4-9d66-4a20-b642-110ff6eff49d" />
+
