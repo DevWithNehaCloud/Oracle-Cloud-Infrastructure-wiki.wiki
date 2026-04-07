@@ -1,5 +1,35 @@
 A compartment in Oracle Cloud Infrastructure (OCI) is a logical separation of services and cloud resources (such as compute, storage, and networking) within a tenancy. 
 
+# OCI Compartment Hierarchy: 
+In OCI, we use a hierarchical structure to organize resources, manage security, and track costs. Using a large-scale application like Flipkart as an example, here is how the levels are structured:
+
+## Level 1: Root Level (The Tenancy)
+The Root Compartment represents the entire organization (e.g., Flipkart Corp).
+
+Scope: It is the top-level container for all cloud resources.
+
+Function: Global admins manage high-level policies and governance here.
+
+## Level 2: Application Level (The Environment/Project)
+Below the Root, we create compartments for specific applications or environments.
+
+Example: Flipkart-Production or Flipkart-Development.
+
+Function: This isolates the "Live" app from the "Testing" phase. If a developer makes a mistake in the Development compartment, it will not crash the actual Production app used by customers.
+
+## 3. Service Level (The Resource Layer)
+Inside the Application compartment, we create sub-compartments based on specific Services or Tiers.
+
+Example Sub-compartments:
+
+Network_Service: Contains VCNs, Subnets, and Load Balancers.
+
+Compute_Service: Contains the Virtual Machines (Web Servers) that run the app.
+
+Database_Service: Contains the SQL/OCI databases storing customer and order data.
+
+Function: This allows for Role-Based Access Control (RBAC). For instance, you can write a policy that allows the "Database Team" to manage only the Database_Service compartment without touching the Network_Service.
+
 # Steps to Create a Compartment
 
 Log in to your Oracle Cloud Console.
