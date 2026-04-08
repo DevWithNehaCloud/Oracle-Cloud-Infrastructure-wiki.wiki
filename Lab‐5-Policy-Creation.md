@@ -58,7 +58,7 @@ Under the Identity section, click on Policies.
 
 Select a Compartment: On the left side, under the List Scope, select the compartment where you want this policy to live. 
 
-<img width="1918" height="715" alt="image" src="https://github.com/user-attachments/assets/682313d6-afd5-46da-978b-ac4e69164e4b" />
+<img width="1918" height="672" alt="image" src="https://github.com/user-attachments/assets/f558706c-9275-4e79-aaef-1bc533984f2c" />
 
 
 Click the Create Policy button.
@@ -86,9 +86,9 @@ Type this standard rule (replace the bracketed words with your actual names):
 
 Click Create.
 
-<img width="1917" height="876" alt="image" src="https://github.com/user-attachments/assets/8f29e304-a72e-41f2-acc3-e00fe943f934" />
+<img width="1918" height="817" alt="image" src="https://github.com/user-attachments/assets/b48d3e73-835a-464b-83ef-29944ee4d861" />
 
 Policy has been created.
 
-<img width="1918" height="722" alt="image" src="https://github.com/user-attachments/assets/010f18d4-9d66-4a20-b642-110ff6eff49d" />
+<img width="1918" height="767" alt="image" src="https://github.com/user-attachments/assets/fb9f8b44-384f-4cae-b310-7e85671dbf3b" />
 
