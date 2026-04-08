@@ -130,7 +130,6 @@ Click on Assign user to group.
 
 select the group and click on Assign user.
 
-<img width="1516" height="743" alt="image" src="https://github.com/user-attachments/assets/9bc0ffe7-6cfd-45e7-ad6a-ae601b1d5829" />
 
 <img width="1868" height="685" alt="image" src="https://github.com/user-attachments/assets/8c9b078e-c9ca-41a7-8327-28f1f3176dfc" />
 
