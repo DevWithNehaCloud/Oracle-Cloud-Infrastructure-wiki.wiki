@@ -68,7 +68,12 @@ Add Users (Optional but recommended): You can search for and select the users yo
 
 Click Create.
 
+I have edited the group name so after editing the name click on save button.
+
 <img width="1918" height="872" alt="image" src="https://github.com/user-attachments/assets/af95dd35-cc70-487b-b2af-21ee2adeaf83" />
+
+<img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/438c6797-a95d-4d7e-a16a-b9eebd730662" />
+
 
 # Part 2: Steps to Create a User
 Now, create the individual identity.
