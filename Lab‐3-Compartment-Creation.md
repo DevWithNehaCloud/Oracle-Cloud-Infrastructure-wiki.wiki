@@ -61,9 +61,19 @@ Parent Compartment: By default, this will be your Root Compartment (your tenancy
 
 Click Create Compartment.
 
-<img width="1918" height="871" alt="image" src="https://github.com/user-attachments/assets/9d22dd8b-697a-46ec-80eb-364a9bfc010b" />
+<img width="940" height="421" alt="image" src="https://github.com/user-attachments/assets/054efbf0-6b77-4dcd-ae89-e90bf4fd2e78" />
 
+Now we will create 2 services(child) compartments in our application(swiggy)compartment to segregate the services
+
+When creating a service compartment, first navigate into the application compartment and click on Create Compartment. 
+On the create compartment page, provide the name and description for the service(child)compartment by selecting the application compartment as root(parent) compartment.
 
 
 <img width="940" height="393" alt="image" src="https://github.com/user-attachments/assets/9e3b7185-9ca4-40b0-89cf-48bb074a2e32" />
+
+1st service(child)compartment 
+
+
+
+2nd service(child)compartment 
 
