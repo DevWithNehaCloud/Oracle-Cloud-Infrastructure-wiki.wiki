@@ -62,3 +62,8 @@ Parent Compartment: By default, this will be your Root Compartment (your tenancy
 Click Create Compartment.
 
 <img width="1918" height="871" alt="image" src="https://github.com/user-attachments/assets/9d22dd8b-697a-46ec-80eb-364a9bfc010b" />
+
+
+
+<img width="940" height="393" alt="image" src="https://github.com/user-attachments/assets/9e3b7185-9ca4-40b0-89cf-48bb074a2e32" />
+
