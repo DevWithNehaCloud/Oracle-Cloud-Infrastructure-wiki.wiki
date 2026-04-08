@@ -71,9 +71,13 @@ On the create compartment page, provide the name and description for the service
 
 <img width="940" height="393" alt="image" src="https://github.com/user-attachments/assets/9e3b7185-9ca4-40b0-89cf-48bb074a2e32" />
 
-1st service(child)compartment 
+now create the first service(child)compartment for network related services
+
+<img width="940" height="453" alt="image" src="https://github.com/user-attachments/assets/1f7c8ef3-4f4f-4b2d-9c19-d022c39da9df" />
 
 
+create the second service(child)compartment for compute and storage related services
 
-2nd service(child)compartment 
+<img width="940" height="403" alt="image" src="https://github.com/user-attachments/assets/2cccca57-bbaa-4771-b6e5-a65702668910" />
+
 
