@@ -80,4 +80,7 @@ create the second service(child)compartment for compute and storage related serv
 
 <img width="940" height="403" alt="image" src="https://github.com/user-attachments/assets/2cccca57-bbaa-4771-b6e5-a65702668910" />
 
+<img width="1918" height="808" alt="image" src="https://github.com/user-attachments/assets/c014005d-5009-43df-aab8-aa447e0278c4" />
+
+
 
