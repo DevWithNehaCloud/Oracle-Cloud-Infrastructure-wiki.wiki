@@ -95,7 +95,7 @@ Click the Create button under Users.
 <img width="1916" height="767" alt="image" src="https://github.com/user-attachments/assets/0b6b9240-0ac9-4285-845e-fafd5326f086" />
 
 
-Enter a Name (e.g., OCI_Learners_Group) and a Description.
+Enter the First name, Last name and emailid of user.
 
 <img width="1918" height="827" alt="image" src="https://github.com/user-attachments/assets/862edebc-60df-4091-921f-fc1c470d650a" />
 
