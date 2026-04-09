@@ -41,8 +41,10 @@ Includes Read capabilities plus the ability to perform operational actions on ex
 
 
 
-### Note:-  Policy Hierarchy Limits: In OCI, the IAM framework restricts the maximum of 500 policy statements in a single compartment hierarchy path. This includes all policies residing in the Root compartment as well as those defined within child compartments like Swiggy (Application) or Network/Compute (Services).
+### Note:-  Policy Hierarchy Limits: In OCI, the IAM framework restricts the maximum of 500 policy statements in a single compartment hierarchy path. 
 Root → Child → Sub-child →...
+This includes all policies residing in the Root compartment as well as those defined within child compartments like Swiggy (Application) or Network/Compute (Services).
+
 Understanding this limit is crucial for designing a scalable and efficient identity management structure."
 
 🔹 Why does OCI enforce this limit?
