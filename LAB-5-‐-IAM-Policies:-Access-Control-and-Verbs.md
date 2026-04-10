@@ -81,6 +81,12 @@ Description: (Optional) you can give the description of the policy
 
 Policy Builder: You can use the "Show manual editor" switch to type the rule directly.
 
+****Note:-**** We can leverage AI assistance Copilot in VS Code to generate and check the syntax of our policy statements.
+
+<img width="1911" height="736" alt="image" src="https://github.com/user-attachments/assets/e44b9047-4128-4c74-816e-eca1be9346ce" />
+
+
+
 Enter the Policy Statement:
 Type this standard rule (replace the bracketed words with your actual names):
 
