@@ -19,8 +19,6 @@ Subnetting is the process of breaking down a large CIDR block (like a VCN) into 
 | **/30** | 4 | Point-to-point / FastConnect |
 | **/32** | 1 | Individual Host IP |
 
-How to Calculate IPsTo find the number of addresses in a CIDR block, use the power of 2 formula. Since an IPv4 address has 32 bits, you subtract the prefix ($n$) from 32.The Formula:$$2^{(32 - n)}$$Examples:/24 Prefix: $32 - 24 = 8$ bits for hosts.$2^8 = 256$ total addresses./16 Prefix: $32 - 16 = 16$ bits for hosts.$2^{16} = 65,536$ total addresses.[!IMPORTANT]OCI Reserved IPs: In every OCI subnet, 3 IP addresses are reserved for networking overhead and cannot be assigned to your instances:The first IP address (Network address).The second IP address (Default Gateway).The last IP address (Broadcast address).Example: In a /24 subnet, you have $256 - 3 = 253$ usable IP addresses.
-
 ### How to Calculate IPs
 
 To find the number of addresses in a CIDR block, use the power of 2 formula. Since an IPv4 address has 32 bits, you subtract the prefix ($n$) from 32.
