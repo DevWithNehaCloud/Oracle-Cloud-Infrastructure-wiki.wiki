@@ -25,6 +25,7 @@ Subnetting is the process of breaking down a large CIDR block (like a VCN) into 
 </body>
 </html>
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## MXToolbox for Network Troubleshooting
 MXToolbox is an essential third-party tool for OCI Administrators to verify DNS, IP health, and Subnetting.
