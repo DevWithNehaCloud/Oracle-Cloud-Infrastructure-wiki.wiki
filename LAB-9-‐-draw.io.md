@@ -1,51 +1,96 @@
 📊 Draw.io in OCI (Oracle Cloud Infrastructure)
-
-Draw.io (now known as diagrams.net) is a free, web-based diagramming tool widely used to create architecture diagrams, network designs, and workflows.
-
+Draw.io (now known as app.diagrams.net) is a free, web-based diagramming tool widely used to create architecture diagrams, network designs, and workflows.
 🔹 Role of Draw.io in OCI
-
 In Oracle Cloud Infrastructure (OCI), Draw.io is commonly used for:
 
+
 Designing cloud architecture diagrams
+
+
 Visualizing network topology (VCN, subnets, gateways)
+
+
 Documenting compartment structure
+
+
 Creating security and IAM flow diagrams
+
+
 Representing compute, storage, and load balancing setups
 
-Why use draw.io for OCI Documentation?
-Official OCI Icon Set: Includes native icons for all Oracle Cloud services (Compute, Storage, Networking).
 
-Zero Cost: Completely free and open-source.
 
-GitHub Integration: You can save files directly to your GitHub repo, making it perfect for maintaining your project wiki.
+🔹 Key Features
 
-Vector Quality: Supports SVG exports, which stay sharp at any zoom level.
 
-Setting up OCI Icons (Quick Steps)
-By default, OCI shapes are not visible. To enable them:
+✅ Drag-and-drop interface for easy diagram creation
 
-Open [app.diagrams.net](https://app.diagrams.net/).
 
-Click "+ More Shapes" in the bottom-left corner.
+✅ Pre-built cloud icons (including OCI shapes)
 
-Scroll to the Networking section and check "Oracle Cloud Infrastructure".
 
-Click Apply. You will now see the OCI icon library in the sidebar.What is draw.io?
-draw.io (now officially diagrams.net) is a free, professional-grade diagramming tool used by Cloud Architects to design and visualize cloud infrastructure. For OCI projects, it is the primary tool for creating VCN (Virtual Cloud Network) layouts.
+✅ Supports VCN, subnets, load balancers, databases, etc.
 
-## 🛠️ Infrastructure Design (draw.io)
 
-I use **draw.io** to document the architecture of my OCI labs. Visualizing the cloud setup helps in understanding the security boundaries and network flow between resources.
+✅ Can export diagrams as PNG, PDF, or XML
 
-### **Standard Architecture Components**
-When creating OCI diagrams, I ensure the following are clearly represented:
-- **Region & Availability Domains:** The physical scope of the deployment.
-- **VCN & Subnets:** Using color-coded boxes to distinguish between Public and Private subnets.
-- **Connectivity:** Clearly showing the **Internet Gateway (IGW)**, **NAT Gateway**, and **Service Gateway**.
-- **Security:** Placing **Security Lists** or **NSGs** at the subnet or instance level.
 
-### **Export & Maintenance**
-- **Format:** I save diagrams as `.svg` files to ensure they are editable and high-resolution.
-- **Repository:** Diagrams are stored in the `/images` folder of this repository for easy access within this wiki.
+✅ Integrates with tools like Google Drive, GitHub, and Confluence
 
-> **Pro-Tip:** Always label your CIDR blocks (e.g., `10.0.0.0/16`) inside the VCN box to keep the documentation technically accurate.
+
+
+🔹 How It’s Used in OCI Projects
+
+
+Architecture Planning
+Before deployment, engineers design the OCI setup (VCN, subnets, compute instances).
+
+
+Documentation
+Diagrams are added to project documentation or wiki pages.
+
+
+Collaboration
+Teams use diagrams to communicate infrastructure design clearly.
+
+
+
+🔹 Example Use Case
+A typical OCI architecture diagram in Draw.io may include:
+
+
+VCN (Virtual Cloud Network)
+
+
+Public and Private Subnets
+
+
+Internet Gateway / NAT Gateway
+
+
+Compute Instances
+
+
+Load Balancer
+
+
+Object Storage
+
+
+
+🔹 Benefits
+
+
+Improves visual understanding of complex cloud setups
+
+
+Helps in troubleshooting and planning
+
+
+Ensures standardized documentation in teams
+
+
+
+🔹 Conclusion
+Draw.io is an essential tool for OCI users to design, visualize, and document cloud infrastructure, making it easier to understand and manage complex architectures.
+
