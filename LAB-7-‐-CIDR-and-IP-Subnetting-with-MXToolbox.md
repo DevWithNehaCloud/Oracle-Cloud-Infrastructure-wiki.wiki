@@ -40,12 +40,6 @@ $$2^{(32 - n)}$$
 ## 2. What is Subnetting?
 Subnetting is the process of breaking down a large CIDR block (like a VCN) into smaller, manageable pieces called Subnets. In OCI, you use subnets to isolate different tiers of your application (e.g., Web Subnet vs. Database Subnet).
 
-**Subnetworking Strategy for Application Isolation**
-In this module, I implemented Subnetting by dividing a parent network range into three distinct Sub-networks. This approach is crucial for organizing resources and ensuring network security across different business units.
-
-Subnet Allocation Overview
-By partitioning the address space, I have created dedicated environments for three applications:
-
 # Subnetworking Strategy for Application Isolation
 
 In this module, I implemented **Subnetting** by dividing a parent network range into three distinct **Sub-networks**. This approach is crucial for organizing cloud resources and ensuring network security across different business units.
