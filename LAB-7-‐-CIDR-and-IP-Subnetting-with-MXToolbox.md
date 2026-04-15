@@ -8,9 +8,6 @@ IP Address: The starting point of the network.
 
 Slash Notation ( / ): Represents the Subnet Mask, telling you how many bits are fixed for the network and how many are available for hosts.
 
-## 2. What is Subnetting?
-Subnetting is the process of breaking down a large CIDR block (like a VCN) into smaller, manageable pieces called Subnets. In OCI, you use subnets to isolate different tiers of your application (e.g., Web Subnet vs. Database Subnet).
-
 ### CIDR Reference Table
 | CIDR Prefix | Total IPs | OCI Use Case |
 | :--- | :--- | :--- |
@@ -39,6 +36,45 @@ $$2^{(32 - n)}$$
 > 3. Third IP address  (**Reserved for OCI internal use**).
 > 
 > *Example: In a /24 subnet, you have 256 - 3 = 253 usable IP addresses.*
+
+## 2. What is Subnetting?
+Subnetting is the process of breaking down a large CIDR block (like a VCN) into smaller, manageable pieces called Subnets. In OCI, you use subnets to isolate different tiers of your application (e.g., Web Subnet vs. Database Subnet).
+
+**Subnetworking Strategy for Application Isolation**
+In this module, I implemented Subnetting by dividing a parent network range into three distinct Sub-networks. This approach is crucial for organizing resources and ensuring network security across different business units.
+
+Subnet Allocation Overview
+By partitioning the address space, I have created dedicated environments for three applications:
+
+# Technical Project: Subnetworking Strategy for Application Isolation
+
+In this module, I implemented **Subnetting** by dividing a parent network range into three distinct **Sub-networks**. This approach is crucial for organizing cloud resources and ensuring network security across different business units.
+
+### 1. Subnet Allocation Overview
+By partitioning the address space using a `/16` mask, I have created dedicated environments for three major applications. This ensures each application operates in its own logical space.
+
+| Application | Subnet (CIDR Block) | Network Mask | Logical Identity |
+| :--- | :--- | :--- | :--- |
+| **Flipkart** | `10.0.0.0/16` | `/16` | Subnet A |
+| **Amazon** | `10.1.0.0/16` | `/16` | Subnet B |
+| **Swiggy** | `10.2.0.0/16` | `/16` | Subnet C |
+
+---
+
+### 2. Key Concepts Applied
+
+* **Subnetting Logic:** I utilized a `/16` mask to create large sub-networks from a private IP pool (Class A). This allows for a hierarchical design where each application has a massive range of **65,536 IPs** to grow without overlapping.
+* **Logical Segmentation:** Although these belong to the same private IP class, they function as independent **sub-networks**. This enables the implementation of specific Security Lists and Network Security Groups (NSGs) for each application.
+* **Non-Overlapping Design:** By changing the second octet (`10.0`, `10.1`, `10.2`), I have ensured that these networks can be connected via **VCN Peering** in the future without any IP address conflicts.
+
+---
+
+### 3. Implementation Benefits
+1.  **High Scalability:** Each `/16` subnet can be further divided into smaller `/24` subnets for Web, App, and Database layers.
+2.  **Simplified Routing:** Traffic management becomes easier as the IP range clearly identifies which application the traffic belongs to.
+3.  **Strict Isolation:** A configuration change or security breach in the Swiggy subnet will not impact the Flipkart or Amazon environments.
+
+
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
