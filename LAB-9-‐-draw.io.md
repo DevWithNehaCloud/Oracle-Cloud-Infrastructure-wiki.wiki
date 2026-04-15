@@ -1,5 +1,7 @@
 📊 Draw.io in OCI (Oracle Cloud Infrastructure)
-Draw.io (now known as app.diagrams.net) is a free, web-based diagramming tool widely used to create architecture diagrams, network designs, and workflows.
+
+**Draw.io (now known as app.diagrams.net) is a free, web-based diagramming tool widely used to create architecture diagrams, network designs, and workflows.**
+
 🔹 Role of Draw.io in OCI
 In Oracle Cloud Infrastructure (OCI), Draw.io is commonly used for:
 
