@@ -1,6 +1,6 @@
 # Steps to Create VCN
 
-1.Create a Hub-compartment and within Hub-compartment create two child compartments
+1.Create a Hub-compartment and inside Hub-compartment create two child compartments
 
 <img width="1918" height="723" alt="image" src="https://github.com/user-attachments/assets/dd20df60-9f6a-43d5-86ca-4a58720aa560" />
 
