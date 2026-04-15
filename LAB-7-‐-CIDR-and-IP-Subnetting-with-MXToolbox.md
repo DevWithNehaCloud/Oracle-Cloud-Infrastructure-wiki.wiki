@@ -36,7 +36,7 @@ $$2^{(32 - n)}$$
 > **OCI Reserved IPs:** In every OCI subnet, **3 IP addresses** are reserved for networking overhead and cannot be assigned to your instances:
 > 1. The first IP address (**Network address**).
 > 2. The second IP address (**Default Gateway**).
-> 3. The last IP address (**Broadcast address**).
+> 3. Third IP address  (**Reserved for OCI internal use**).
 > 
 > *Example: In a /24 subnet, you have 256 - 3 = 253 usable IP addresses.*
 
