@@ -46,7 +46,7 @@ In this module, I implemented Subnetting by dividing a parent network range into
 Subnet Allocation Overview
 By partitioning the address space, I have created dedicated environments for three applications:
 
-# Technical Project: Subnetworking Strategy for Application Isolation
+# Subnetworking Strategy for Application Isolation
 
 In this module, I implemented **Subnetting** by dividing a parent network range into three distinct **Sub-networks**. This approach is crucial for organizing cloud resources and ensuring network security across different business units.
 
