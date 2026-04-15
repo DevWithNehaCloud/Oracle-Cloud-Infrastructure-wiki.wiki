@@ -11,7 +11,7 @@
 
 <img width="1075" height="506" alt="image" src="https://github.com/user-attachments/assets/087c2034-dc2a-4ae3-b5a7-7a254b43edb4" />
 
-3.Now select the compartment Hub_Network_compartment and in Actions option click on Start VCN Wizard.
+3.Change the Compartment to Hub_Network_compartment and create network inside that And in Actions option click on Start VCN Wizard.
 
 <img width="1918" height="700" alt="image" src="https://github.com/user-attachments/assets/aa4e4f66-7920-4acd-bbb2-0c8c577559a6" />
 
