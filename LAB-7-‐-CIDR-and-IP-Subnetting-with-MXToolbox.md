@@ -8,7 +8,7 @@ IP Address: The starting point of the network.
 
 Slash Notation ( / ): Represents the Subnet Mask, telling you how many bits are fixed for the network and how many are available for hosts.
 
-2. What is Subnetting?
+## 2. What is Subnetting?
 Subnetting is the process of breaking down a large CIDR block (like a VCN) into smaller, manageable pieces called Subnets. In OCI, you use subnets to isolate different tiers of your application (e.g., Web Subnet vs. Database Subnet).
 
 ### CIDR Reference Table
