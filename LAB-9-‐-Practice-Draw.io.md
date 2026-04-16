@@ -100,4 +100,18 @@ Draw.io is an essential tool for OCI users to design, visualize, and document cl
 <img width="761" height="541" alt="publicvsprivateIP drawio" src="https://github.com/user-attachments/assets/735c0b6f-e415-4d62-aab7-dbf908ac42c8" />
 
 
+| Component | Function | Direction |
+| :--- | :--- | :--- |
+| **Internet Gateway (IGW)** | Connects the VCN to the internet. | Bidirectional (Inbound/Outbound) |
+| **NAT Gateway** | Allows private resources to access the internet. | Outbound-Only |
+| **Service Gateway** | Connects the VCN to OCI services (like Object Storage) privately. | Internal OCI Network |
+
+
+Internet to Web Server: Traffic enters through the IGW to the Public IP of the Web Server.
+
+Web Server to Database: Traffic moves internally using Private IPs (10.0.1.x to 10.0.2.x).
+
+Database to Internet: If the DB needs an update, it sends a request through the NAT Gateway.
+
+
 
