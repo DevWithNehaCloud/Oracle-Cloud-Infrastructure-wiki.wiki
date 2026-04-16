@@ -96,4 +96,7 @@ Ensures standardized documentation in teams
 🔹 Conclusion
 Draw.io is an essential tool for OCI users to design, visualize, and document cloud infrastructure, making it easier to understand and manage complex architectures.
 
+<img width="761" height="541" alt="publicvsprivateIP drawio" src="https://github.com/user-attachments/assets/735c0b6f-e415-4d62-aab7-dbf908ac42c8" />
+
+
 
