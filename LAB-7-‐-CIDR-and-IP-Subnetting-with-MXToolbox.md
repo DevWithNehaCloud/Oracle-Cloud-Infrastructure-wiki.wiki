@@ -116,4 +116,7 @@ When designing OCI networks, use **MXToolbox** to validate your IP planning.
     * Convert Subnet Masks (e.g., 255.255.255.0) to CIDR (/24).
     * Verify that your public-facing OCI resources are not on global blacklists.
 
+<img width="1381" height="722" alt="image" src="https://github.com/user-attachments/assets/a6994dab-d2af-4f36-8f88-3c1930cb91c4" />
+
+
 > **Pro-Tip:** Before applying a CIDR block to a production OCI VCN, always run it through a calculator to ensure you have enough host bits for future growth.
