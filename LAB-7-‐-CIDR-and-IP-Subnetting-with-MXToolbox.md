@@ -37,6 +37,17 @@ $$2^{(32 - n)}$$
 > 
 > *Example: In a /24 subnet, you have 256 - 3 = 253 usable IP addresses.*
 
+**Masking** is a technique used to divide an IP address into two specific parts: the Network ID (the "locked" portion that identifies the network) and the Host ID (the "unlocked" portion available for assigning to devices like servers or databases).Example: Locking 24 Bits (192.168.1.0/24)When you apply a /24 mask, you are locking the first 24 bits. 
+Here is how that looks in practice:
+
+The Locked Part (Network ID): 192.168.1 (This part cannot change).
+
+The Unlocked Part (Host ID): The remaining 8 bits are free for you to use.
+
+Calculation of IPs:Total Bits in IPv4: 32 bits.Locked Bits: 24 bits.Available Host Bits: $32 - 24 = 8$ bits.The number of possible combinations you can create with 8 bits is calculated as:$$2^8 = 256 (total IP addresses)
+
+Using a /24 CIDR block, we define an IP range from **192.168.1.0 to 192.168.1.255.** However, not every IP in this range is available for compute instances.
+
 ## 2. What is Subnetting?
 Subnetting is the process of breaking down a large CIDR block (like a VCN) into smaller, manageable pieces called Subnets. In OCI, you use subnets to isolate different tiers of your application (e.g., Web Subnet vs. Database Subnet).
 
