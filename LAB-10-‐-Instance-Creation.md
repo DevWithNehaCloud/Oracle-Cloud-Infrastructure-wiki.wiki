@@ -329,38 +329,92 @@ Oracle Linux is a user-managed operating system, while Oracle Autonomous Linux i
 
 ## Steps to Create an Instance
 
-Step 1: After login go to the navigation menu, select Compute and click on Instances
+Step 1: After login go to the navigation menu, select Compute and click on Instances.
+
+<img width="1918" height="735" alt="image" src="https://github.com/user-attachments/assets/c635b1f8-33bc-4d92-a1d1-77f81c8628bb" />
+
 
 
 
 
 Step 2:  Click on create instance → parent compartment should be "Hub_Compute_and_Storage_Compartment"
 
+<img width="1918" height="725" alt="image" src="https://github.com/user-attachments/assets/79fbdc57-eca1-40b7-9213-be4ec9f1773c" />
+
+<img width="1918" height="606" alt="image" src="https://github.com/user-attachments/assets/12f08ac2-1f7f-4607-bea3-07147543e04e" />
+
+<img width="1918" height="822" alt="image" src="https://github.com/user-attachments/assets/29c18741-1a14-4665-8df7-86f7646bd701" />
+
+
+
+
 
 Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI; if there is any specific OS requirement, select the desired image from the list).
+
+<img width="1918" height="832" alt="image" src="https://github.com/user-attachments/assets/89d83c18-55bb-4921-97d4-382c8b7b5910" />
+
+<img width="1918" height="802" alt="image" src="https://github.com/user-attachments/assets/e6b4e754-efef-4aa4-88fc-c9433dd06738" />
+
 
 
 Step -4 Click on Change Shape, then select Virtual Machine. Choose the required Shape Series based on your workload. Click on the shape name to customize the configuration by selecting the appropriate number of OCPUs and Memory as per your requirement. Once the desired configuration is selected, click on Select Shape to proceed.
 
+<img width="1918" height="877" alt="image" src="https://github.com/user-attachments/assets/aced00b9-883f-4a89-a6e8-3df6193c1ba6" />
+
+<img width="1918" height="816" alt="image" src="https://github.com/user-attachments/assets/ad31bcc4-55c9-48d6-b0ab-7a47a80c4449" />
+
 
 Step -5 Click on Next. Now page moves to Networking. In Primary Network, Select "select existing virtual cloud network". (Always select public subnet in the VCN).
 
+<img width="1918" height="706" alt="image" src="https://github.com/user-attachments/assets/e8575466-0403-44c7-940a-1e3b0c0b1c3e" />
+
+<img width="1918" height="806" alt="image" src="https://github.com/user-attachments/assets/d7138f44-60ad-45ea-bec0-5fb467bb1138" />
+
+<img width="1918" height="662" alt="image" src="https://github.com/user-attachments/assets/3dcffbac-b108-4c1c-a073-b45c0375f5fc" />
+
+
+
+
 
 Step -6 In "Private IPv4 assignments, select automatically assign private IPv4 address. In Public IPv4 address assignments, enable "Automatically assign public IPv4 address"
+
+<img width="1917" height="802" alt="image" src="https://github.com/user-attachments/assets/96f176ee-a02b-41f6-833d-ad02cb0e1457" />
+
 
 
 
 Step -7 Select “Generate a key pair for me” in the Add SSH Key section, then download and securely store both the private and public keys, ensuring the private key is not lost.
 
+<img width="1918" height="821" alt="image" src="https://github.com/user-attachments/assets/8ce66331-9127-4af0-b803-80e6df8d80ce" />
+
+
 
 Step -8 Enable "Specify a custom boot volume size and performance setting" (In real time, select custom Boot and select 100 GB minimum to upgrades)
+
+<img width="1918" height="812" alt="image" src="https://github.com/user-attachments/assets/0f1f367e-c0ef-44a1-b300-24af6d3c17b9" />
+
 
 
 Step -9 To see Estimated Cost and review all the details 
 
+<img width="1918" height="817" alt="image" src="https://github.com/user-attachments/assets/4b8a823d-9b3b-4e79-abd6-e674c87cdb11" />
+
+<img width="1918" height="846" alt="image" src="https://github.com/user-attachments/assets/2e162f2c-4d44-4e8a-9960-d2346198da85" />
+
+
+
 
 
 Step 10- Overview
+
+<img width="1918" height="785" alt="image" src="https://github.com/user-attachments/assets/02a7cfcd-cee6-4720-8993-c6328aba56a0" />
+
+<img width="1918" height="883" alt="image" src="https://github.com/user-attachments/assets/c07e4079-3431-4143-a3cf-297ef495dcdb" />
+
+<img width="1918" height="838" alt="image" src="https://github.com/user-attachments/assets/74bb6e29-b8f8-4fc7-aa57-ba3e9afbeaba" />
+
+
+
 
 Step 11- To connect via putty using public ip
 
