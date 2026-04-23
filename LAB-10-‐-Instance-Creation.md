@@ -329,7 +329,7 @@ Oracle Linux is a user-managed operating system, while Oracle Autonomous Linux i
 
 ## Steps to Create an Instance
 
-Step 1: After login go to the navigation menu, select Compute and click on Instances.
+Step 1: Navigate to burger menu, select Compute and click on Instances.
 
 <img width="1918" height="735" alt="image" src="https://github.com/user-attachments/assets/c635b1f8-33bc-4d92-a1d1-77f81c8628bb" />
 
@@ -337,7 +337,7 @@ Step 1: After login go to the navigation menu, select Compute and click on Insta
 
 
 
-Step 2:  Click on create instance → parent compartment should be "Hub_Compute_and_Storage_Compartment"
+Step 2:  Click on create instance. Parent compartment should be "Hub_Compute_and_Storage_Compartment"
 
 <img width="1918" height="725" alt="image" src="https://github.com/user-attachments/assets/79fbdc57-eca1-40b7-9213-be4ec9f1773c" />
 
@@ -349,7 +349,7 @@ Step 2:  Click on create instance → parent compartment should be "Hub_Compute_
 
 
 
-Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI; if there is any specific OS requirement, select the desired image from the list).
+Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI, you can select the image as per your requirement).
 
 <img width="1918" height="832" alt="image" src="https://github.com/user-attachments/assets/89d83c18-55bb-4921-97d4-382c8b7b5910" />
 
@@ -383,7 +383,7 @@ Step -6 In "Private IPv4 assignments, select automatically assign private IPv4 a
 
 
 
-Step -7 Select “Generate a key pair for me” in the Add SSH Key section, then download and securely store both the private and public keys, ensuring the private key is not lost.
+Step -7 Select 'Generate a key pair for me' in the Add SSH Key section, then download and save both the (private and public) keys.
 
 <img width="1918" height="821" alt="image" src="https://github.com/user-attachments/assets/8ce66331-9127-4af0-b803-80e6df8d80ce" />
 
@@ -395,7 +395,7 @@ Step -8 Enable "Specify a custom boot volume size and performance setting" (In r
 
 
 
-Step -9 To see Estimated Cost and review all the details 
+Step -9 Check the Estimated Cost and review all the details 
 
 <img width="1918" height="817" alt="image" src="https://github.com/user-attachments/assets/4b8a823d-9b3b-4e79-abd6-e674c87cdb11" />
 
@@ -405,7 +405,7 @@ Step -9 To see Estimated Cost and review all the details
 
 
 
-Step 10- Overview
+Step 10- Now the instance is created.
 
 <img width="1918" height="785" alt="image" src="https://github.com/user-attachments/assets/02a7cfcd-cee6-4720-8993-c6328aba56a0" />
 
@@ -416,7 +416,10 @@ Step 10- Overview
 
 
 
-Step 11- To connect via putty using public ip
+Step 11-Next, download the software PuTTY key Generator and convert the private key into .ppk format
+
+
+Step 12- Now use the PuTTY software to connect our machine to the server
 
 
 
