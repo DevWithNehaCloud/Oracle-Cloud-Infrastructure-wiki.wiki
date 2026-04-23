@@ -424,7 +424,9 @@ Step 11-Next, download the software PuTTY key Generator and convert the private 
 
 
 
-Step 12- Now use the PuTTY software to connect our machine to the server
+Step 12- Now we login to the server that we have created just now (Bastion-server) by using putty application and in the Host Name (IP Address) we put 
+         our public IP address
+
 
 <img width="626" height="542" alt="image" src="https://github.com/user-attachments/assets/4536daf8-e482-4a61-8c96-d0e8bb3b2260" />
 
