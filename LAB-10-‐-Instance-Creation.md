@@ -140,3 +140,56 @@ Others (Reserved & Dedicated) are considered capacity options/features
 ✅ Short Definition 
 
 In OCI, capacity types define how compute resources are allocated, including On-Demand, Preemptible, Reserved Capacity, and Dedicated Hosts, each offering different levels of availability, cost, and control.
+
+
+### NOTE:-you cannot select multiple Availability Domains (ADs) for a single instance in Oracle Cloud Infrastructure.
+
+🧠 Simple Explanation
+AD = Data center
+
+Instance = Server
+
+A single server cannot physically exist in multiple data centers at the same time.
+
+🔄 What if you need high availability?
+
+Instead of one instance in multiple ADs, you should:
+
+✅ Recommended Approach
+Create multiple instances
+Place them in different ADs
+Use:
+Load Balancer
+Auto Scaling
+
+👉 This ensures:
+
+High availability
+Fault tolerance
+🧾 Example
+Instance-1 → AD-1
+Instance-2 → AD-2
+Load Balancer distributes traffic
+
+If AD-1 fails → AD-2 still works ✅
+
+✅ Short Definition 
+
+In OCI, a single instance can be deployed in only one Availability Domain. To achieve high availability, multiple instances must be deployed across different ADs.
+
+
+### Vendor Lock-in: Understanding Cloud Dependency
+
+**Vendor Lock-in** is the risk where a customer becomes dependent on a vendor for products and services, unable to switch to another vendor without substantial switching costs or Vendor Lock-in occurs when an organization’s infrastructure, applications, or data become so tightly integrated with a specific cloud provider's proprietary APIs, services, and architecture that switching to another provider (like AWS or Azure) becomes economically or technically prohibitive.
+
+
+#### Why it happens in OCI:
+* **Proprietary Services:** Using OCI-exclusive tools (like OCI Autonomous Database) that lack direct, compatible equivalents in other clouds.
+* **API Coupling:** Writing application code that directly calls OCI-specific APIs for identity, storage, or messaging.
+* **Data Gravity:** When the sheer volume of data stored in OCI makes the cost and time of moving that data to another provider unsustainable.
+
+#### How to mitigate (The Architect's Approach):
+* **Use Open Standards:** Use open-source databases (like PostgreSQL) instead of proprietary ones when possible.
+* **Containerization:** Use **Kubernetes (OKE)**. Since Kubernetes is a standard, a containerized app can be moved from OCI to any other cloud provider with minimal changes.
+* **Infrastructure as Code (IaC):** Use **Terraform**. Even if you change clouds, your infrastructure deployment logic stays consistent in the same language.
+
