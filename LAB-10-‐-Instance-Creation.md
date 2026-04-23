@@ -193,3 +193,38 @@ In OCI, a single instance can be deployed in only one Availability Domain. To ac
 * **Containerization:** Use **Kubernetes (OKE)**. Since Kubernetes is a standard, a containerized app can be moved from OCI to any other cloud provider with minimal changes.
 * **Infrastructure as Code (IaC):** Use **Terraform**. Even if you change clouds, your infrastructure deployment logic stays consistent in the same language.
 
+What is T-Shirt Sizing?
+
+T-shirt sizing is a simple way to classify resources (like compute instances) into sizes such as:
+
+Small (S), Medium (M), Large (L), Extra Large (XL)
+
+Instead of using exact CPU/RAM numbers, it groups configurations into easy-to-understand categories.
+
+
+### T-Shirt Sizing: Capacity Planning Strategy
+
+T-Shirt Sizing simplifies the complex process of selecting OCI VM Shapes by creating standard 'tiers' of performance.
+
+#### Why we use it:
+* **Speed:** Faster decision-making for dev teams (e.g., "Just give me a Medium VM").
+* **Budgeting:** Financial teams can assign standard costs to 'Small', 'Medium', and 'Large' sizes rather than tracking thousands of unique configurations.
+* **Standardization:** Reduces configuration drift by ensuring all production web servers use the same 'Medium' specification.
+
+#### Key Architectural Rule:
+T-Shirt Sizing is not static. As your application scales, OCI’s **Flexible Shapes (Flex Shapes)** allow you to adjust the OCPU and RAM within that "T-shirt" category without needing to change the underlying infrastructure instance, making it a perfect match for modern OCI architecture.
+
+
+### OCI T-Shirt Sizing Menu (Standardized Resource Allocation)
+
+Architects use T-Shirt sizing to standardize resource requests, making capacity planning, budgeting, and deployment significantly faster.
+
+| Size | Use Case | OCI VM Shape (Example) | Resources |
+| :--- | :--- | :--- | :--- |
+| **Small (S)** | Dev/Test, Low-traffic Web App | `VM.Standard.E5.Micro` | 1 OCPU, 1GB RAM |
+| **Medium (M)** | Mid-tier App, Production Web | `VM.Standard.E5.Flex` | 2 OCPU, 16GB RAM |
+| **Large (L)** | Heavy Database, Analytics | `VM.Standard.E5.Flex` | 8 OCPU, 64GB RAM |
+| **XL** | High-performance Clusters | `BM.Standard.E5.128` | Bare Metal (128 OCPU) |
+
+---
+*Note: In OCI, we prefer using **Flexible Shapes (Flex)** for Medium and Large sizes, allowing us to 'Right-Size' the exact OCPU and RAM without needing to migrate to a different instance type.*
