@@ -326,3 +326,6 @@ Use Autonomous Linux → when you want automation and less maintenance
 
 Oracle Linux is a user-managed operating system, while Oracle Autonomous Linux is a self-managing OS that automates patching, security, and monitoring in OCI.
 
+
+## Steps to Create an Instance
+
