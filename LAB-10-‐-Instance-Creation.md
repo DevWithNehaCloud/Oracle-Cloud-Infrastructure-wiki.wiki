@@ -121,16 +121,22 @@ Compliance or security-sensitive applications</p>
 
 
 🧠 Simple Understanding
+
 On-Demand → Use anytime
+
 Preemptible → Cheap but risky
+
 Reserved → Pre-book resources
+
 Dedicated → Full hardware control
+
 ⚠️ Important Note
 
 In exams or docs:
 
 Sometimes only On-Demand + Preemptible are called “capacity types”
 Others (Reserved & Dedicated) are considered capacity options/features
+
 ✅ Short Definition 
 
 In OCI, capacity types define how compute resources are allocated, including On-Demand, Preemptible, Reserved Capacity, and Dedicated Hosts, each offering different levels of availability, cost, and control.
