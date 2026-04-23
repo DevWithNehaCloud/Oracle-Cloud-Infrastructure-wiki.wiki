@@ -167,3 +167,14 @@ Regularly review logs and metrics
 
 </body>
 </html>
+
+
+## Steps to create Network component alert
+
+1.Navigate to burger menu and choose the option "Observability & Management" and select the option Rules under "Event Service"
+
+
+2.Select the option create rule
+
+
+3.Enter a Rule Name after that Add a Description
