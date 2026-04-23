@@ -432,6 +432,13 @@ Step 12- Now use the PuTTY software to connect our machine to the server
 
 <img width="622" height="560" alt="image" src="https://github.com/user-attachments/assets/22643a0d-6cf5-41a4-9828-2b27303b423f" />
 
+<img width="1141" height="726" alt="image" src="https://github.com/user-attachments/assets/7694b91f-5593-46e2-a761-18c1be3c2edf" />
+
+
+<img width="822" height="517" alt="image" src="https://github.com/user-attachments/assets/6f099468-6115-4745-b9d2-7a3df627b095" />
+
+
+
 
 
 
