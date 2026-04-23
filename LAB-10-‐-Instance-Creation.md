@@ -418,6 +418,11 @@ Step 10- Now the instance is created.
 
 Step 11-Next, download the software PuTTY key Generator and convert the private key into .ppk format
 
+<img width="813" height="582" alt="image" src="https://github.com/user-attachments/assets/05ff575c-dd75-4ba6-bcfc-42047b0fd1d9" />
+
+<img width="806" height="578" alt="image" src="https://github.com/user-attachments/assets/6cfbca2d-ac07-4cf0-87c0-c1366dbeb3f7" />
+
+
 
 Step 12- Now use the PuTTY software to connect our machine to the server
 
