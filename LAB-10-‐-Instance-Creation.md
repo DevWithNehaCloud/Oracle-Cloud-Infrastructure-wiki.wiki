@@ -284,9 +284,12 @@ Better capacity planning
 OCPU in OCI represents a full physical CPU core (2 threads), while vCPU represents a single thread of a CPU core used in other cloud platforms.
 
 
-🐧 Oracle Linux vs Oracle Autonomous Linux
+### 🐧 Oracle Linux vs Oracle Autonomous Linux
+
 📌 Overview
+
 Oracle Linux → Traditional operating system managed by users
+
 Oracle Autonomous Linux → Self-managing OS with automation using Oracle services
 
 ## 🆚 Oracle Linux vs Oracle Autonomous Linux
@@ -304,15 +307,19 @@ Oracle Autonomous Linux → Self-managing OS with automation using Oracle servic
 🧠 Simple Difference
 
 Oracle Linux = You manage everything
+
 Oracle Autonomous Linux = Oracle manages it for you automatically
 
 🧾 Example
 Oracle Linux:
 You manually install updates, monitor system, fix issues
+
 Oracle Autonomous Linux:
 System automatically patches, monitors, and secures itself
+
 🎯 When to Use
 Use Oracle Linux → when you need full control
+
 Use Autonomous Linux → when you want automation and less maintenance
 
 ✅ Short Definition 
