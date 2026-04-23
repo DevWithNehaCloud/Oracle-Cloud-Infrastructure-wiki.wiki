@@ -244,7 +244,7 @@ A **Shape** defines the compute capacity of your instance. It is the architectur
 Unlike static cloud environments, OCI **Flexible Shapes** allow you to dynamically adjust your OCPU and memory allocation even after the instance is running. This enables **Right-Sizing**, where you pay only for the exact hardware your workload requires, optimizing both performance and cost.
 
 
-⚙️ OCPU vs vCPU
+## ⚙️ OCPU vs vCPU
 📌 What is OCPU?
 
 In Oracle Cloud Infrastructure, an OCPU (Oracle CPU) represents:
@@ -257,7 +257,7 @@ In most cloud providers (like AWS, Azure), a vCPU (virtual CPU) represents:
 
 1 hardware thread of a CPU core
 
-## ⚙️ OCPU vs vCPU
+
 
 | Feature     | OCPU            | vCPU             |
 |-------------|-----------------|------------------|
@@ -282,4 +282,40 @@ Better capacity planning
 ✅ Short Definition 
 
 OCPU in OCI represents a full physical CPU core (2 threads), while vCPU represents a single thread of a CPU core used in other cloud platforms.
+
+
+🐧 Oracle Linux vs Oracle Autonomous Linux
+📌 Overview
+Oracle Linux → Traditional operating system managed by users
+Oracle Autonomous Linux → Self-managing OS with automation using Oracle services
+
+## 🆚 Oracle Linux vs Oracle Autonomous Linux
+
+| Feature            | Oracle Linux                         | Oracle Autonomous Linux              |
+|-------------------|-------------------------------------|--------------------------------------|
+| Management        | Manual (user-managed)               | Automated (self-managing)            |
+| Patching          | Manual updates                      | Automatic patching (no downtime)     |
+| Security          | User responsibility                 | Built-in automated security          |
+| Monitoring        | Manual setup                        | Integrated monitoring & alerts       |
+| Downtime          | Possible during updates             | Near zero downtime                   |
+| Automation        | Limited                             | High (uses OCI automation)           |
+| Use Case          | Full control environments           | Cloud-native, low-maintenance apps   |
+
+🧠 Simple Difference
+
+Oracle Linux = You manage everything
+Oracle Autonomous Linux = Oracle manages it for you automatically
+
+🧾 Example
+Oracle Linux:
+You manually install updates, monitor system, fix issues
+Oracle Autonomous Linux:
+System automatically patches, monitors, and secures itself
+🎯 When to Use
+Use Oracle Linux → when you need full control
+Use Autonomous Linux → when you want automation and less maintenance
+
+✅ Short Definition 
+
+Oracle Linux is a user-managed operating system, while Oracle Autonomous Linux is a self-managing OS that automates patching, security, and monitoring in OCI.
 
