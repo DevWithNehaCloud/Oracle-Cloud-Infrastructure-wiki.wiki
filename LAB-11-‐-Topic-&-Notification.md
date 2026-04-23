@@ -98,7 +98,7 @@ Topic sends <strong data-start="1482" data-end="1506">Notification (Email)</stro
 </body>
 </html>
 
-</div></div>
+</div>
 <hr data-start="1963" data-end="1966">
 <h2 data-section-id="19dolc6" data-start="1968" data-end="1986">🧠 Easy Analogy</h2>
 <ul data-start="1988" data-end="2068">
@@ -110,11 +110,12 @@ Topic sends <strong data-start="1482" data-end="1506">Notification (Email)</stro
 </li>
 </ul>
 <hr data-start="2070" data-end="2073">
+
+
 <h2 data-section-id="1w6oq64" data-start="2075" data-end="2109">✅ Short Definition </h2>
 <blockquote data-start="2111" data-end="2291">
-<p data-start="2113" data-end="2291">In OCI, a <strong data-start="2123" data-end="2132">Topic</strong> is a communication channel used to send messages to multiple subscribers, while a <strong data-start="2215" data-end="2231">Notification</strong> is the actual alert message delivered to those subscribers.</p></blockquote><!--EndFragment-->
-</body>
-</html>
+<p data-start="2113" data-end="2291">In OCI, a <strong data-start="2123" data-end="2132">Topic</strong> is a communication channel used to send messages to multiple subscribers, while a <strong data-start="2215" data-end="2231">Notification</strong> is the actual alert message delivered to those subscribers.
+</blockquote>
 
 
 ## Steps to create Topic and Subscriptions
