@@ -159,7 +159,7 @@ Regularly review logs and metrics
 </li>
 </ul>
 <hr data-start="2440" data-end="2443">
-<h2 data-section-id="1w6oq64" data-start="2445" data-end="2479">✅ Short Definition (Exam Ready)</h2>
+<h2 data-section-id="1w6oq64" data-start="2445" data-end="2479">✅ Short Definition </h2>
 <blockquote data-start="2481" data-end="2693">
 <p data-start="2483" data-end="2693">Network Component Alerts in OCI are notifications triggered when network resources like load balancers, VPNs, or traffic metrics exceed defined thresholds, helping maintain network performance and availability.</p>
 </blockquote>
