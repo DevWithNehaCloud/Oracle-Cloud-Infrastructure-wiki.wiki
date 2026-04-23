@@ -110,8 +110,55 @@ Topic sends <strong data-start="1482" data-end="1506">Notification (Email)</stro
 </li>
 </ul>
 <hr data-start="2070" data-end="2073">
-<h2 data-section-id="1w6oq64" data-start="2075" data-end="2109">✅ Short Definition (Exam Ready)</h2>
+<h2 data-section-id="1w6oq64" data-start="2075" data-end="2109">✅ Short Definition </h2>
 <blockquote data-start="2111" data-end="2291">
 <p data-start="2113" data-end="2291">In OCI, a <strong data-start="2123" data-end="2132">Topic</strong> is a communication channel used to send messages to multiple subscribers, while a <strong data-start="2215" data-end="2231">Notification</strong> is the actual alert message delivered to those subscribers.</p></blockquote><!--EndFragment-->
 </body>
 </html>
+
+
+## Steps to create Topic and Subscriptions
+
+1. Select burger menu
+
+2. Navigate to Developer Services and click on "Notifications"
+
+<img width="1918" height="830" alt="image" src="https://github.com/user-attachments/assets/b5fce4fe-f388-4287-a8dc-eed5653dda15" />
+
+
+3. select the compartment where instance is created, then click on create topic.
+
+<img width="1737" height="791" alt="image" src="https://github.com/user-attachments/assets/8418c63e-d913-4b72-ad34-d7a61378c273" />
+
+
+4.Enter name, description and select root compartment then click on create.
+
+<img width="1917" height="876" alt="image" src="https://github.com/user-attachments/assets/e2e8ce7a-3fd7-4ac7-8836-8b6f7736f314" />
+
+5.To create the subscription click on subscription option
+
+<img width="1918" height="735" alt="image" src="https://github.com/user-attachments/assets/99141730-fba5-423c-903c-0656ef06de07" />
+
+6.click on create subscription 
+
+<img width="1918" height="723" alt="image" src="https://github.com/user-attachments/assets/ca54a98e-169c-4dab-9645-b4ce957aa7f7" />
+
+7.In configure subscription, inside protocol select Email from drop down and provide the valid email to get the notification and click on create
+
+<img width="1918" height="825" alt="image" src="https://github.com/user-attachments/assets/1b43e5f6-b577-409f-8f12-c588da235e44" />
+
+
+<img width="927" height="651" alt="image" src="https://github.com/user-attachments/assets/464f09e0-4b33-45dd-bdac-59edcd4c9fb0" />
+
+<img width="877" height="870" alt="image" src="https://github.com/user-attachments/assets/0660178d-467e-4d03-9d60-f0b1fa03393d" />
+
+<img width="1576" height="701" alt="image" src="https://github.com/user-attachments/assets/8bf69af2-5b09-45ff-b2de-acef9b283c50" />
+
+
+
+
+
+
+
+
+
