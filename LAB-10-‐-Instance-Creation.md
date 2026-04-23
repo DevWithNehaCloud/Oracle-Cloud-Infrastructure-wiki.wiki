@@ -329,3 +329,43 @@ Oracle Linux is a user-managed operating system, while Oracle Autonomous Linux i
 
 ## Steps to Create an Instance
 
+Step 1: After login go to the navigation menu, select Compute and click on Instances
+
+
+
+
+Step 2:  Click on create instance → parent compartment should be "Hub_Compute_and_Storage_Compartment"
+
+
+Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI; if there is any specific OS requirement, select the desired image from the list).
+
+
+Step -4 Click on Change Shape, then select Virtual Machine. Choose the required Shape Series based on your workload. Click on the shape name to customize the configuration by selecting the appropriate number of OCPUs and Memory as per your requirement. Once the desired configuration is selected, click on Select Shape to proceed.
+
+
+Step -5 Click on Next. Now page moves to Networking. In Primary Network, Select "select existing virtual cloud network". (Always select public subnet in the VCN).
+
+
+Step -6 In "Private IPv4 assignments, select automatically assign private IPv4 address. In Public IPv4 address assignments, enable "Automatically assign public IPv4 address"
+
+
+
+Step -7 Select “Generate a key pair for me” in the Add SSH Key section, then download and securely store both the private and public keys, ensuring the private key is not lost.
+
+
+Step -8 Enable "Specify a custom boot volume size and performance setting" (In real time, select custom Boot and select 100 GB minimum to upgrades)
+
+
+Step -9 To see Estimated Cost and review all the details 
+
+
+
+Step 10- Overview
+
+Step 11- To connect via putty using public ip
+
+
+
+
+
+
