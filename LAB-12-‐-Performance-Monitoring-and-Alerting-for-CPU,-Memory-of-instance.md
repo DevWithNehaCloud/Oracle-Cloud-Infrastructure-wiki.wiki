@@ -73,18 +73,56 @@ Improved application reliability
 
 1.Navigate to burger menu select compute and go to instances
 
+<img width="1303" height="717" alt="image" src="https://github.com/user-attachments/assets/6dda0aac-9734-4d4f-9419-a5521c8f0ec9" />
+
+
 2.Select the instance that you have created
+
+<img width="1918" height="678" alt="image" src="https://github.com/user-attachments/assets/657df054-eb0d-41d6-8228-cf42aa405cf7" />
 
 
 3.Inside the instance go to monitoring tab
 
+<img width="1918" height="832" alt="image" src="https://github.com/user-attachments/assets/36d82e17-dcaf-44a2-b227-47040f5e58cf" />
+
+
 4.Now in the Monitoring tab, click on the three dots in the CPU Utilization section and select the option to create an alarm on this query. 
+
+<img width="1918" height="858" alt="image" src="https://github.com/user-attachments/assets/2d97335e-873f-4c0b-889e-6d2dd0de4571" />
+
 
 
 5. While creating the alarm in OCI, enter the alarm name, add a brief summary, and verify the metric description to ensure it matches the selected CPU utilization metric.
 
+<img width="1918" height="768" alt="image" src="https://github.com/user-attachments/assets/1fd2c402-abf3-47dc-823e-41ddf72e73c1" />
+<img width="1918" height="397" alt="image" src="https://github.com/user-attachments/assets/c5019597-03ed-442a-9fe5-776d3dd73aea" />
+
+
+
 
 6.Select the appropriate notification topic to specify who should receive the alert when the alarm is triggered. Once selected, click Save Alarm to finalize and create the alarm.
+
+<img width="1918" height="798" alt="image" src="https://github.com/user-attachments/assets/ad770245-ab10-4fd2-a2d0-ddc8ae532616" />
+
+<img width="1471" height="658" alt="image" src="https://github.com/user-attachments/assets/7e50a08c-3a2d-4074-81ef-c5cd3f8980e1" />
+
+<img width="987" height="555" alt="image" src="https://github.com/user-attachments/assets/adfaea23-5bec-4f8d-86cb-8f20990189a2" />
+
+<img width="1881" height="758" alt="image" src="https://github.com/user-attachments/assets/d4c2c870-5613-4587-ab70-1fe7387cb91c" />
+<img width="1875" height="726" alt="image" src="https://github.com/user-attachments/assets/9e3b65ba-b660-454f-8f49-5365b8ece84b" />
+
+6. To see the alarm that you have created navigate to burger menu click on observability and management then click on Monitoring.
+
+<img width="1917" height="745" alt="image" src="https://github.com/user-attachments/assets/67b6706a-00ff-4122-b2dd-98e95c90f0cf" />
+
+<img width="1507" height="696" alt="image" src="https://github.com/user-attachments/assets/938b22fb-ad86-4a1f-85eb-f642b59d488e" />
+
+<img width="1913" height="732" alt="image" src="https://github.com/user-attachments/assets/dae52a5f-a18f-4751-a261-fb3bd6774fea" />
+
+
+
+
+
 
 
 
