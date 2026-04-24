@@ -183,7 +183,7 @@ Regularly review logs and metrics
 
 
 
-3.Enter a Rule Name after that Add a Description then click on create rule
+3.Enter a Rule Name, Description, Service name, Event Type then click on create rule
 
 
 <img width="1841" height="642" alt="image" src="https://github.com/user-attachments/assets/dcd44a60-a4c1-4265-8765-88b619611ae8" />
