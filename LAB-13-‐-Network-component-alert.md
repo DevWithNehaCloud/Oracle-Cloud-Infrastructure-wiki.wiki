@@ -173,8 +173,23 @@ Regularly review logs and metrics
 
 1.Navigate to burger menu and choose the option "Observability & Management" and select the option Rules under "Event Service"
 
+<img width="1918" height="762" alt="image" src="https://github.com/user-attachments/assets/6ca593b8-303a-438a-95a9-2b4fdbeae9af" />
+
+
 
 2.Select the option create rule
 
+<img width="1297" height="452" alt="image" src="https://github.com/user-attachments/assets/7a54d481-b6f3-47dd-8d7e-8e013f7d2195" />
 
-3.Enter a Rule Name after that Add a Description
+
+
+3.Enter a Rule Name after that Add a Description then click on create rule
+
+
+<img width="1841" height="642" alt="image" src="https://github.com/user-attachments/assets/dcd44a60-a4c1-4265-8765-88b619611ae8" />
+
+<img width="1887" height="516" alt="image" src="https://github.com/user-attachments/assets/1bea35ac-af5b-4c44-bee3-26d523fa331e" />
+
+<img width="1918" height="623" alt="image" src="https://github.com/user-attachments/assets/07d38b29-a058-412c-ac56-3cbe0828f657" />
+
+
