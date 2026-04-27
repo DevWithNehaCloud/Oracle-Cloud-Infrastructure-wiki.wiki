@@ -4,33 +4,33 @@ In OCI, a Backup Policy defines how often backups are taken and how long they ar
 
 ## 1. Bronze Policy
 
-Frequency: Weekly backups
+- Frequency: Weekly backups
 
-Retention: Short duration (few weeks)
+- Retention: Short duration (few weeks)
 
-Use Case: Non-critical data, dev/test environments
+- Use Case: Non-critical data, dev/test environments
 
 👉 Example:
 A test server where losing a few days of data is acceptable.
 
 ## 2. Silver Policy
 
-Frequency: Daily backups + Weekly backups
+- Frequency: Daily backups + Weekly backups
 
-Retention: Medium duration
+- Retention: Medium duration
 
-Use Case: Normal production workloads
+- Use Case: Normal production workloads
 
 👉 Example:
 A web application where daily recovery is required.
 
 ## 3. Gold Policy
 
-Frequency: Daily + Weekly + Monthly backups
+- Frequency: Daily + Weekly + Monthly backups
 
-Retention: Long duration
+- Retention: Long duration
 
-Use Case: Critical business applications
+- Use Case: Critical business applications
 
 👉 Example:
 A banking or e-commerce database where long-term data safety is important.
@@ -42,20 +42,20 @@ A Custom Backup Policy allows you to define your own backup schedule and retenti
 
 You can configure:
 
-Backup frequency (hourly, daily, weekly, etc.)
+- Backup frequency (hourly, daily, weekly, etc.)
 
-Retention duration (days, weeks, months)
+- Retention duration (days, weeks, months)
 
-Provides full flexibility compared to default policies
+- Provides full flexibility compared to default policies
 
 👉 Example:
 A company requires:
 
-Daily backups (retain for 7 days)
+- Daily backups (retain for 7 days)
 
-Weekly backups (retain for 4 weeks)
+- Weekly backups (retain for 4 weeks)
 
-Monthly backups (retain for 12 months)
+- Monthly backups (retain for 12 months)
 
 This requirement does not exactly match default policies, so a custom backup policy is created.
 
