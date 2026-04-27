@@ -5,9 +5,10 @@ In Oracle Cloud Infrastructure (OCI), a Block Volume is like a virtual hard disk
 You store data on the block volume (just like a disk).
 You can take backups of this volume.
 Backups are stored in OCI Object Storage and can be used to:
-Restore lost data
-Create new volumes
-Disaster recovery
+
+- Restore lost data
+- Create new volumes
+- Disaster recovery
 
 👉 Example:
 If your server crashes, you can restore the volume from backup and attach it to a new instance.
