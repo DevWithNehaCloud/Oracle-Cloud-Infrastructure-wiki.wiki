@@ -12,9 +12,14 @@ Disaster recovery
 👉 Example:
 If your server crashes, you can restore the volume from backup and attach it to a new instance.
 
-## LVM Storage Flow (Raw Disk to Mounted Path)
+## LVM Storage Flow (OCI Block Volume to Mounted Path)
 
 ```
++--------------------------------------------------------------+
+|     OCI Block Volume (Virtual Disk)                           |
+|   Persistent storage attached to instance (OCI)               |
++--------------------------------------------------------------+
+                          ↓
 +--------------------------------------------------------------+
 |        Raw Disk (/dev/sdb, /dev/xvdb)                         |
 |   Unformatted disk attached to instance (no filesystem yet)   |
@@ -52,8 +57,8 @@ If your server crashes, you can restore the volume from backup and attach it to 
 |   Makes storage usable for applications/users                 |
 |   (Configured via mount / /etc/fstab)                         |
 +--------------------------------------------------------------+
-
 ```
+
 
 **Raw Disk →** Just attached disk, no structure
 
