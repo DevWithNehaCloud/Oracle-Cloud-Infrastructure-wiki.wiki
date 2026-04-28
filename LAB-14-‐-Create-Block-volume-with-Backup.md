@@ -124,6 +124,9 @@ If your server crashes, you can restore the volume from backup and attach it to 
 
 <img width="1590" height="660" alt="image" src="https://github.com/user-attachments/assets/3f47ba28-b957-42f7-8f69-01ce4e97a5ab" />
 
+<img width="825" height="590" alt="image" src="https://github.com/user-attachments/assets/bd4918ff-bec4-4d80-b28e-ab5913801f1a" />
+
+
 
 
 
