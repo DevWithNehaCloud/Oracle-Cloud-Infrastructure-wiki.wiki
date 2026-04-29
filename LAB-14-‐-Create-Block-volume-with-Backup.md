@@ -85,21 +85,29 @@ If your server crashes, you can restore the volume from backup and attach it to 
 
 ## Steps to create Block volume with Backup
 
-1. 
+1.Navigate to the Burger Menu, select Storage, then go to Block Volumes.
 
 
 <img width="1918" height="776" alt="image" src="https://github.com/user-attachments/assets/43cc3f04-fd89-4047-9ec5-be7d43d3df82" />
 
+2. Select the compartment hub-compute-and-storage and click on Create Block Volume
+
 
 <img width="1877" height="657" alt="image" src="https://github.com/user-attachments/assets/99cb13d2-0012-4f96-8e45-9708de3b6b2a" />
 
+3. Enter all the required fields like  Block Volume name, Select the Compartment, Select the Availability Domain(AD must be the same as the instance).
 
 <img width="1918" height="751" alt="image" src="https://github.com/user-attachments/assets/f2cfbb38-7987-4e68-9ebd-80688445a747" />
 
+4. Select the option custom and enter the volume size.
 
 <img width="1918" height="622" alt="image" src="https://github.com/user-attachments/assets/41ac5e46-6a8b-4f63-9eef-2a40f3a9e7bd" />
 
+5. Select the compartment hub-compute-and-storage and select backup policy as gold.
+
 <img width="1908" height="640" alt="image" src="https://github.com/user-attachments/assets/6ec9dffe-0428-417e-a2ff-ed36a97fdb54" />
+
+6. select volume encryption as "Encrypt using oracle-managed keys" and click on create block volume.
 
 <img width="1917" height="818" alt="image" src="https://github.com/user-attachments/assets/de5469f9-3dad-4953-b8d3-0be0941077a0" />
 
@@ -109,12 +117,19 @@ If your server crashes, you can restore the volume from backup and attach it to 
 
 <img width="1592" height="792" alt="image" src="https://github.com/user-attachments/assets/b875d8c3-4488-4406-883c-740c33ef77d1" />
 
+7. Once the block volume is created, go to the Block Volume details page. On the right side, click Attached Instances.
+
 <img width="1915" height="787" alt="image" src="https://github.com/user-attachments/assets/012e847b-5fc7-48cb-a350-039e0c33d04c" />
 
+8.  Select the compartment hub-compute-and-storage and then click on Attach to Instance.
 
 <img width="1577" height="286" alt="image" src="https://github.com/user-attachments/assets/57da2f66-6c9a-4e32-a018-8c7f50b0579b" />
 
+9. Select the Attachment Type as iSCSI and the Access Type as Read/Write.
+
 <img width="1527" height="642" alt="image" src="https://github.com/user-attachments/assets/c603876b-3a00-48b6-8cd1-55b4f363034a" />
+
+10. Select the instance(bastion-server) from the specific compartment(hub-compute-and-storage) where you want to attach the block volume then click Attach.
 
 <img width="1521" height="657" alt="image" src="https://github.com/user-attachments/assets/7e1af065-9a46-4586-a7d1-d4c3b366a722" />
 
