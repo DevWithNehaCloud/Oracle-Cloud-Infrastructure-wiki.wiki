@@ -311,6 +311,16 @@ df -h
 
 <img width="885" height="307" alt="image" src="https://github.com/user-attachments/assets/dcfd82c7-a2de-4691-a87a-a1ed27a02087" />
 
+## Steps to reboot server
+
+
+1. Now go to compute and click on instances select the compartment where you have created the instance.
+
+2. Click on the instance you want to reboot. In the right corner, select the Actions option, and from the drop‑down menu click on Reboot.
+
+<img width="1918" height="872" alt="image" src="https://github.com/user-attachments/assets/faf8e687-e89d-4a16-8719-3dc98b8e841d" />
+
+<img width="1541" height="757" alt="image" src="https://github.com/user-attachments/assets/a96aec4b-3648-4c41-bb39-287c9a02a014" />
 
 
 
