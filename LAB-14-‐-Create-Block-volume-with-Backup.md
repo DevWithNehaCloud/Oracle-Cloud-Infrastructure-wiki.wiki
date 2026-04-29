@@ -139,46 +139,175 @@ If your server crashes, you can restore the volume from backup and attach it to 
 
 <img width="1590" height="660" alt="image" src="https://github.com/user-attachments/assets/3f47ba28-b957-42f7-8f69-01ce4e97a5ab" />
 
+11. Now, Will login into putty and check the block volume
+
 <img width="825" height="590" alt="image" src="https://github.com/user-attachments/assets/bd4918ff-bec4-4d80-b28e-ab5913801f1a" />
+
+12. Run the command lsblk to check the existing volumes on the server.
+~~~
+lsblk
+~~~
+
 
 <img width="822" height="515" alt="image" src="https://github.com/user-attachments/assets/a7583514-8cd7-4682-a813-201193b32c37" />
 
 
+13. To attach a new volume, open the specific attached Block Volume in the OCI Console. Click on the three‑dot menu and select iSCSI Commands & Information.
+
 <img width="1918" height="722" alt="image" src="https://github.com/user-attachments/assets/d0a988bd-ec53-48e6-b867-63193830914c" />
+
+14. Copy the Attach Command by manually selecting all the three lines and press ctrl+c and execute it on the server (putty).
 
 <img width="1538" height="757" alt="image" src="https://github.com/user-attachments/assets/4edf489f-e73e-4db9-bb2f-78f290a8832d" />
 
 <img width="1548" height="137" alt="image" src="https://github.com/user-attachments/assets/c2d3c6db-fd3c-4498-8ea9-29361bdd7d57" />
 
+15. After completing this step, run the lsblk command again to verify that the new volume is created. we can check , one new volume is created
+
+
+~~~
+lsblk
+~~~
+
 <img width="722" height="211" alt="image" src="https://github.com/user-attachments/assets/d39dd36d-c823-46fc-a45b-95b9fe85edf9" />
 
+16. We can run df –h command to check if this volume is showing or not
+ 
+~~~
+df -h
+~~~
+
 <img width="860" height="301" alt="image" src="https://github.com/user-attachments/assets/9b03e703-aa94-4c55-a8eb-55a5c463829c" />
+
+It is still not showing, so now we have to mount this volume to be ready to be used.
+
+## Mounting Block Volumes on the Server
+
+17. To Create a new partition and format the disk,  run the command fdisk /dev/sdb and type m for help
+~~~
+fdisk /dev/sdb
+~~~
+~~~
+lsblk
+~~~
+
+Type n to create a new partition, select the default options, and type w to save the changes.
+
+and run the lsblk command to verify if new partition is added
 
 <img width="1918" height="1021" alt="image" src="https://github.com/user-attachments/assets/113a66b7-76e2-4264-ae65-d6a12af470c1" />
 
 <img width="1012" height="590" alt="image" src="https://github.com/user-attachments/assets/680d1599-050e-464c-a549-44169ecf855e" />
 
+18. Now run the command to Create a Physical Volume 
+
+~~~
+pvcreate /dev/sdb1
+~~~
+
+19. And run the command to display the physical volume created
+ 
+~~~
+pvdisplay /dev/sdb1
+~~~
+
+
+
 <img width="887" height="351" alt="image" src="https://github.com/user-attachments/assets/75f9524b-7535-4fa5-b46d-cd17b5277277" />
+
+20. Now run the command to Create a volume group 
+
+~~~
+vgcreate vg_u01 /dev/sdb1
+~~~
+
+21. And run the command to display the volume group  created
+ 
+~~~
+vgdisplay vg_u01
+~~~
+
 
 <img width="913" height="545" alt="image" src="https://github.com/user-attachments/assets/d4aa7365-eec3-4a9c-8065-c1c301abab04" />
 
+The number 12799 represents the extent size in the volume group vg_u01. Each extent is typically 4MB, so this would create a logical volume of approximately 51.2GB (12799 extents * 4MB per extent).
+
+
+22. Now Create a logical volume and map it to our volume group. To check this run the command
+
+~~~
+lsblk
+~~~
+
 <img width="748" height="297" alt="image" src="https://github.com/user-attachments/assets/79474f36-cddc-4193-8db3-4398412cf1b7" />
+
+23. To verify if Logical volume is created inside our volume group run the command
+
+~~~
+ls -l /dev/mapper/vg_u01-lv_u01
+~~~
 
 <img width="856" height="72" alt="image" src="https://github.com/user-attachments/assets/b627d61b-f0de-4814-8f53-1515ada425fc" />
 
+24. Run the command to format the logical volume using a file system
+
+~~~
+mkfs.ext4 /dev/mapper/vg_u01-lv_u01 
+~~~
+
 <img width="882" height="313" alt="image" src="https://github.com/user-attachments/assets/b5017e79-cdf7-4743-a9df-76a3bd93911a" />
+
+25. Create a Directory and mount the logical volume “mkdir /u01” and mount ext4 file system
+
+~~~
+mkdir /u01
+~~~
 
 <img width="702" height="52" alt="image" src="https://github.com/user-attachments/assets/214e9887-ce68-4b6a-ab91-a660746013e2" />
 
+
+
 <img width="687" height="489" alt="image" src="https://github.com/user-attachments/assets/540f87ca-e594-4b22-a950-552d92674108" />
+
+~~~
+mount –t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+~~~
 
 <img width="805" height="271" alt="image" src="https://github.com/user-attachments/assets/3271d40c-3dea-4e4f-91c9-2462749eee35" />
 
 <img width="898" height="314" alt="image" src="https://github.com/user-attachments/assets/62e97064-b521-4b49-a474-2edb81dd429d" />
 
+Now we can see the logical volume is mounted.
+
 <img width="640" height="247" alt="image" src="https://github.com/user-attachments/assets/898fbee6-fe2e-4ed5-8a74-3e2b55bcd01e" />
 
+26. To mount this volume permanently run the command vi /etc/fstab or else after server reboot this volume will be removed.
+
+~~~
+vi /etc/fstab
+~~~
+
 <img width="393" height="27" alt="image" src="https://github.com/user-attachments/assets/bb7d3c8e-5a34-471f-8049-da1a43afd9ab" />
+
+the fstab file will be open in vi editor add this line in the very last of file by pressing esc i “/dev/mapper/vg_u01-lv_u01 /u01 ext4 defaults,_netdev,nofail 0 2” and then save the file by pressing esc:wq
+
+~~~
+/dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
+~~~
+
+to check the content of the file, if you want type the command cat /etc/fstab
+
+<img width="1126" height="140" alt="image" src="https://github.com/user-attachments/assets/79fa8a89-c977-4cc6-be72-c94ac256e021" />
+
+run mount –a command, if no error then volume is mounted successfully. Then run the command df -h
+
+~~~
+mount -a
+~~~
+
+~~~
+df -h
+~~~
 
 <img width="885" height="307" alt="image" src="https://github.com/user-attachments/assets/dcfd82c7-a2de-4691-a87a-a1ed27a02087" />
 
