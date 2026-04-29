@@ -332,7 +332,8 @@ df -h
 
 <img width="825" height="326" alt="image" src="https://github.com/user-attachments/assets/4acd4099-55c0-4c2c-b597-4df819785a7b" />
 
-<img width="887" height="323" alt="image" src="https://github.com/user-attachments/assets/28f94df8-5436-4e02-ace1-8e67cd8bb334" />
+<img width="808" height="342" alt="image" src="https://github.com/user-attachments/assets/ede48299-bcb8-4801-9ad4-8b513efac1f3" />
+
 
 
 
