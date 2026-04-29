@@ -322,6 +322,19 @@ df -h
 
 <img width="1541" height="757" alt="image" src="https://github.com/user-attachments/assets/a96aec4b-3648-4c41-bb39-287c9a02a014" />
 
+Once the reboot is completed run the command df -h and check.
+
+~~~
+
+df -h
+
+~~~
+
+<img width="825" height="326" alt="image" src="https://github.com/user-attachments/assets/4acd4099-55c0-4c2c-b597-4df819785a7b" />
+
+<img width="887" height="323" alt="image" src="https://github.com/user-attachments/assets/28f94df8-5436-4e02-ace1-8e67cd8bb334" />
+
+
 
 
 
