@@ -66,3 +66,15 @@ This requirement does not exactly match default policies, so a custom backup pol
 | Silver  | Daily + Weekly              | Medium-term     | Normal production           |
 | Gold    | Daily + Weekly + Monthly    | Long-term       | Critical workloads          |
 | Custom  | User-defined                | User-defined    | Specific business needs     |
+
+
+In OCI Block Volume backups, Automatic policies (like Bronze, Silver, Gold) are scheduled backups taken at defined intervals.
+Manual backups are taken on-demand, usually before deployment or any major change for safety.
+
+| Backup Type   | Description                                      | Use Case                          |
+|--------------|--------------------------------------------------|-----------------------------------|
+| Automatic    | Scheduled backups (Bronze/Silver/Gold policies)  | Regular data protection           |
+| Manual       | On-demand backup taken by user                   | Before deployment or changes      |
+
+
+Custom policy is also automatic (scheduled); the only difference is that we define the backup schedule ourselves.
