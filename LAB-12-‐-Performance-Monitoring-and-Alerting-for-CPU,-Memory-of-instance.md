@@ -128,6 +128,12 @@ Improved application reliability
 
 <img width="1246" height="628" alt="image" src="https://github.com/user-attachments/assets/7186998b-eb95-423a-a0d0-a4bca557b26f" />
 
+<img width="1497" height="721" alt="image" src="https://github.com/user-attachments/assets/5eac1766-ac66-4d0c-8be8-5d8459e34248" />
+
+<img width="1227" height="756" alt="image" src="https://github.com/user-attachments/assets/77378651-619f-4aef-9b0c-f138e154ab9c" />
+
+
+
 
 
 
