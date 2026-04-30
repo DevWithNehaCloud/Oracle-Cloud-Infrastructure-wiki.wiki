@@ -180,3 +180,32 @@ Finally, as shown in the screen below, running df -h confirms that the logical v
 
 <img width="920" height="291" alt="image" src="https://github.com/user-attachments/assets/396c06f7-bc50-4a70-839a-c6b77e54b432" />
 
+
+## Resize Block Volume – Verify in OCI Console
+
+After resizing a block volume (e.g., from 50 GB to 60 GB), you can verify the updated size directly in the OCI Console.
+
+🔎 Steps to Check Block Volume Size
+
+- Login to Oracle Cloud Infrastructure Console
+- Open Navigation Menu (☰)
+- Go to Storage → Block Storage → Block Volumes
+
+<img width="1858" height="597" alt="image" src="https://github.com/user-attachments/assets/ba612c20-fa63-42a9-b083-58b2b9116ece" />
+
+- Select your resized volume
+On the Volume Details page, check:
+
+<img width="1592" height="651" alt="image" src="https://github.com/user-attachments/assets/b043638c-e1f3-4d69-b406-64a1a9a31738" />
+
+👉 If resize is successful, it should show 60 GB (previously 50 GB)
+
+- Open Attached Instances section to confirm correct instance
+
+<img width="1918" height="561" alt="image" src="https://github.com/user-attachments/assets/66e081a2-8e24-4dad-96f5-5f065399bf05" />
+
+<img width="1587" height="586" alt="image" src="https://github.com/user-attachments/assets/042cdee8-5d5e-4413-a893-479698e0f25c" />
+
+
+
+
