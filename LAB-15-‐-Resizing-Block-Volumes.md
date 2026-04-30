@@ -15,7 +15,7 @@ This feature allows you to:
 
 # Steps to Resize Block Volumes
 
-1.Increase size via console
+## 1.Increase size via console
 
 <img width="1897" height="691" alt="image" src="https://github.com/user-attachments/assets/02fc9e27-a9b1-4182-a1c9-186143aaf288" />
 
@@ -23,14 +23,18 @@ This feature allows you to:
 
 <img width="1535" height="748" alt="image" src="https://github.com/user-attachments/assets/4180c20b-225d-41d9-bcc8-c18590c092a9" />
 
+When you click on copy then copy the both rescan command in your notepad because we will use it later.
+
 <img width="748" height="438" alt="image" src="https://github.com/user-attachments/assets/3bd46d22-c0f4-48e9-9c4c-cbcd35aacd9d" />
 
 
 
 
+## Increase the size of Disk
 
+Next, we will use a rescan command that needs to be run in PuTTY to increase the size of the block volume.
 
-we will check the size of block volume
+Before running this command, we will check the size of block volume
 ~~~
 lsblk
 ~~~
@@ -44,7 +48,8 @@ lsblk -ap /dev/sdb | head -2
 
 <img width="697" height="107" alt="image" src="https://github.com/user-attachments/assets/60a15652-ac54-4f5d-ab4a-763dac31ed88" />
 
-Now, Edit the copied rescan command according to the current requirement (i.e., which disk we want to upgrade)
+Now, Edit the copied rescan command (that you have copied from the OCI console) according to the current requirement (i.e., which disk we want to upgrade ex. /dev/sdb because sdb is the disk here)
+
 ~~~
 sudo dd iflag=direct if=/dev/sdb of=/dev/null count=1
 ~~~
@@ -67,7 +72,7 @@ lsblk -ap /dev/sdb | head -2
 
 <img width="802" height="88" alt="image" src="https://github.com/user-attachments/assets/f4bbe50c-1a8e-4200-873c-5ad28d4ec479" />
 
-Verify whether the partition exists
+## To Verify whether the partition exists
 
 ~~~
 sudo parted /dev/sdb print
@@ -75,7 +80,7 @@ sudo parted /dev/sdb print
 
 <img width="823" height="221" alt="image" src="https://github.com/user-attachments/assets/b37d343e-3374-4cb4-9e2e-690be9b1709f" />
 
-Increase the partition to new size
+## Increase the partition to new size
 ~~~
 sudo growpart /dev/sdb 1
 ~~~
