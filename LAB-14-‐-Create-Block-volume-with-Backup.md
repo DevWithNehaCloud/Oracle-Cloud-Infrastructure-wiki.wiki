@@ -13,6 +13,29 @@ Backups are stored in OCI Object Storage and can be used to:
 👉 Example:
 If your server crashes, you can restore the volume from backup and attach it to a new instance.
 
+## Boot Volume vs Block Volume (OCI) – Short Difference
+
+
+- Boot Volume:
+Used to boot the instance. It contains the OS (like Linux/Windows) and is automatically created when you launch an instance.
+
+
+- Block Volume:
+Used for additional storage. You can attach/detach it anytime to store data, applications, backups, etc.
+
+
+In one line:
+
+Boot volume = OS disk (mandatory),
+
+Block volume = extra storage (optional)
+
+Simple understanding:
+Boot volume is like the OS drive, while block volume is like an extra/extended hard disk.
+
+
+
+
 ## LVM Storage Flow (OCI Block Volume to Mounted Path)
 
 ```
@@ -336,6 +359,30 @@ df -h
 <img width="825" height="326" alt="image" src="https://github.com/user-attachments/assets/4acd4099-55c0-4c2c-b597-4df819785a7b" />
 
 <img width="808" height="342" alt="image" src="https://github.com/user-attachments/assets/ede48299-bcb8-4801-9ad4-8b513efac1f3" />
+
+
+iSCSI vs Paravirtualized (OCI Block Volume Attachment) – Short Difference
+
+- iSCSI:
+
+Network-based attachment. Instance connects to volume using iSCSI protocol (manual setup sometimes needed, slightly more overhead).
+
+- Paravirtualized:
+
+Direct virtual attachment. Faster, simpler, and recommended (no manual iSCSI commands needed).
+
+In one line:
+iSCSI = network-based attachment,
+Paravirtualized = direct & faster attachment.
+
+| Feature            | iSCSI Attachment                     | Paravirtualized Attachment        |
+|------------------|-------------------------------------|-----------------------------------|
+| Type             | Network-based                       | Direct virtual attachment         |
+| Setup            | Manual (iSCSI commands needed)      | Automatic / simple                |
+| Performance      | Slightly lower                      | Better / faster                   |
+| Complexity       | More complex                        | Less complex                      |
+| Use Case         | Special/custom requirements         | Default, standard use in companies|
+| Recommendation   | Rarely used                         | Mostly used (recommended)         |
 
 
 
