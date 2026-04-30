@@ -19,6 +19,8 @@ This feature allows you to:
 
 The block volume size was first updated to 60GB from the OCI Console. This confirms that the additional storage has been successfully allocated.
 
+**Note: At this stage, the increased size is visible in the console but is **not yet usable** inside the instance.**
+
 <img width="1897" height="691" alt="image" src="https://github.com/user-attachments/assets/02fc9e27-a9b1-4182-a1c9-186143aaf288" />
 
 <img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/45be747b-0eed-4711-95ba-de346c54e14d" />
