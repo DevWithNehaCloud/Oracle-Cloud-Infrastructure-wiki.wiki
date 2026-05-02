@@ -1,3 +1,17 @@
+OCI Custom Backup Policy – End-to-End Flow
+
+
+1. Create Backup Policy
+- Go to Storage → Block Volumes → Backup Policies
+- Click Create Backup Policy
+- Enter:
+      - Name
+      - Compartment
+      - (Optional) Cross-region copy
+- Click on Create Backup Policy
+
+
+
 <img width="1918" height="792" alt="image" src="https://github.com/user-attachments/assets/6b7f7a3c-8b9a-4c71-a975-ed2c69d321c4" />
 
 <img width="1918" height="735" alt="image" src="https://github.com/user-attachments/assets/bb3720fa-5083-4e05-8409-26f1d8abc360" />
@@ -8,13 +22,74 @@
 
 <img width="1918" height="760" alt="image" src="https://github.com/user-attachments/assets/5337cad4-5de6-4aee-9cd6-b4fe1e20ea1a" />
 
+🔹 2. Add Backup Schedule
+
+Schedule is added after policy creation
+
+- Open the created policy
+- Click Add Schedule
+
 <img width="1918" height="716" alt="image" src="https://github.com/user-attachments/assets/ab5ecafc-9bc0-4b1d-afdb-adc4cdc00db1" />
 
+Configure:
+- Schedule Type → Daily / Weekly / Monthly
+(Only one at a time, but multiple schedules can be added)
+- Backup Type
+Incremental (Recommended)
+→ Takes backup of only changed data since last backup
+→ Faster and uses less storage
+Full Backup
+→ Takes complete backup every time
+→ Slower and consumes more storage
+- Time Zone →
+Time Zone
+Regional Data Center Time (Recommended)
+→ Uses your local region time (e.g., IST in India)
+→ Easier to understand and manage
+UTC
+→ Universal time standard, can be confusing in daily operations
+- Hours of the Day →
+→ Defines backup time (e.g., 2 AM daily)
+- Retention (Days) →
+→ Defines how long backup is stored (e.g., 7 days)
+
+3. Add Multiple Schedules If you want
+Use Add Schedule again to add:
+Daily + Weekly + Monthly
+
 <img width="1868" height="679" alt="image" src="https://github.com/user-attachments/assets/b1744886-8440-4f15-b691-e82d3a1015da" />
+
+
 
 <img width="1912" height="415" alt="image" src="https://github.com/user-attachments/assets/a7a24de3-1c4a-41ae-b4d8-17399ad77859" />
 
 <img width="1587" height="717" alt="image" src="https://github.com/user-attachments/assets/1d95022c-4d46-4eb0-a264-6d7f7a662b09" />
+
+4. Attach Policy to Block Volume
+- Go to Storage → Block Volumes
+- Open your Block Volume
+- Click Edit Block Volume
+- Select your Custom Backup Policy from dropdown
+- Click Update
+
+<img width="1596" height="662" alt="image" src="https://github.com/user-attachments/assets/6c124674-c20b-481d-975b-fbf5b3b684f4" />
+
+<img width="1592" height="756" alt="image" src="https://github.com/user-attachments/assets/173752cb-601d-47b9-a38a-c72f4e40072d" />
+
+
+<img width="1536" height="732" alt="image" src="https://github.com/user-attachments/assets/0a831a42-b8f7-4791-9967-e80ab4e1b28e" />
+
+🔹 Key Points
+- A volume can have only one backup policy at a time
+- Existing backups are not deleted when policy is changed
+- Backups run automatically based on:
+     - Schedule
+     - Retention rules
+
+👉 “In OCI, a custom backup policy is created, schedules are added, and then the policy is attached to a block volume to enable automated backups.”
+
+
+
 
 
 
