@@ -38,7 +38,9 @@ Configure:
 Incremental (Recommended)
 → Takes backup of only changed data since last backup
 → Faster and uses less storage
+
 Full Backup
+
 → Takes complete backup every time
 → Slower and consumes more storage
 - Time Zone →
