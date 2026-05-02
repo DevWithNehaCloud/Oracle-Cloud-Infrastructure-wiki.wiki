@@ -120,9 +120,63 @@ Improved application reliability
 <img width="1913" height="732" alt="image" src="https://github.com/user-attachments/assets/dae52a5f-a18f-4751-a261-fb3bd6774fea" />
 
 
+🔹 CPU Load Testing & Alert Verification (OCI)
+🔸 Objective
+
+👉 “CPU load was artificially increased using background processes, and verified using top and uptime commands. Alarm was triggered when CPU crossed threshold and returned to OK state after load normalization.”
+
+🔹 Steps to Increase CPU Load
+1. Connect to Instance
+Login to the instance using PuTTY (SSH)
+2. Generate CPU Load using Python
+
+Run the following command:
+
+python3 -c "while True: pass"
+
+👉 This command runs an infinite loop and continuously consumes CPU.
+
 
 
 <img width="1918" height="878" alt="image" src="https://github.com/user-attachments/assets/803cd7a9-c06c-4b27-b96b-043ca0547659" />
+
+
+
+3. Increase Load Further (Optional)
+Run the same command multiple times (2–4 times) in separate sessions or background
+This increases CPU utilization above threshold (e.g., 70–80%)
+🔹 Verify CPU Usage
+1. Check CPU Utilization
+top
+
+👉 Displays real-time CPU usage
+
+
+[Run to check high CPU usage from top command]
+
+2. Check Load Average (LR)
+uptime
+
+👉 Shows system load average
+
+Example:
+
+load average: 2.00, 1.80, 1.50
+
+
+[Run uptime command showing load average]
+
+🔹 Stop CPU Load
+pkill -f python3
+
+👉 Stops all running Python processes
+
+🔹 Alarm Verification
+
+- When CPU usage crosses threshold:
+- Alarm state → FIRING
+- When CPU returns to normal:
+- Alarm state → OK
 
 <img width="1286" height="692" alt="image" src="https://github.com/user-attachments/assets/a1b1decb-bb2d-447d-ba88-8da15bb50a09" />
 
@@ -131,6 +185,17 @@ Improved application reliability
 <img width="1497" height="721" alt="image" src="https://github.com/user-attachments/assets/5eac1766-ac66-4d0c-8be8-5d8459e34248" />
 
 <img width="1227" height="756" alt="image" src="https://github.com/user-attachments/assets/77378651-619f-4aef-9b0c-f138e154ab9c" />
+
+
+🔹 Key Concept
+Python infinite loop is a reliable method to simulate CPU load
+Multiple executions increase CPU usage further
+Monitoring alarms validate system performance thresholds
+🔹 Conclusion
+
+CPU load testing helps ensure that OCI monitoring and alerting are working correctly. By simulating high utilization and verifying alarm states, we can confirm system reliability and responsiveness.
+
+
 
 
 
