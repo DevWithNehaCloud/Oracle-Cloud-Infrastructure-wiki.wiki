@@ -38,6 +38,9 @@ Boot volume is like the OS drive, while block volume is like an extra/extended h
 
 ## LVM Storage Flow (OCI Block Volume to Mounted Path)
 
+<img width="761" height="177" alt="image" src="https://github.com/user-attachments/assets/9716afd0-8eba-49be-a5df-8381d8202639" />
+
+
 ```
 +--------------------------------------------------------------+
 |     OCI Block Volume (Virtual Disk)                           |
