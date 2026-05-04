@@ -101,7 +101,10 @@ Under Resources, select Retention rule, and then click Create rule. fill all the
 
 <img width="1918" height="736" alt="image" src="https://github.com/user-attachments/assets/8f5542c3-a88e-4805-b5ee-fcc637903f05" />
 
-Retention rule is created
+Now Retention rule is created
+
+<img width="1588" height="476" alt="image" src="https://github.com/user-attachments/assets/d3b4c68b-a443-401a-aff6-5dda5925e78d" />
+
 
 
 
