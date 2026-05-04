@@ -62,6 +62,16 @@ file will open
 
 <img width="945" height="562" alt="image" src="https://github.com/user-attachments/assets/b1518ece-3e8f-4819-9624-cf9c03412a47" />
 
+# Step 4 : Lifecycle Rule
+
+A lifecycle rule in a bucket (like in Oracle Cloud Infrastructure) is a way to automatically manage your files over time — kind of like setting up a cleaning schedule for your digital storage.
+
+This could be:
+
+ - Move to archive (for long-term, cheaper storage)
+ - Delete (to free up space)
+ - Move to infrequent access (if you don’t use the file often)
+In the screen below, you can see that Auto-Tiering is enabled
 
 
 
