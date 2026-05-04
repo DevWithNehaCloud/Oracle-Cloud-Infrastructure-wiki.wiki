@@ -73,6 +73,40 @@ This could be:
  - Move to infrequent access (if you don’t use the file often)
 In the screen below, you can see that Auto-Tiering is enabled
 
+<img width="1588" height="521" alt="image" src="https://github.com/user-attachments/assets/7b445291-87a3-4345-8877-eb2606d544b9" />
+
+<img width="1593" height="512" alt="image" src="https://github.com/user-attachments/assets/b03c8d14-49d9-4bab-9c4d-8a3a424842de" />
+
+<img width="1918" height="655" alt="image" src="https://github.com/user-attachments/assets/ed1be9fc-0712-44d7-be4f-76a3beae9f29" />
+
+<img width="1416" height="478" alt="image" src="https://github.com/user-attachments/assets/61c58ab0-33b7-41a3-98b3-ba19d39204b7" />
+
+<img width="1918" height="752" alt="image" src="https://github.com/user-attachments/assets/4898cfc3-e617-44ae-928d-e86c6076b564" />
+
+<img width="1907" height="302" alt="image" src="https://github.com/user-attachments/assets/971300ef-3d13-488d-bdc6-349db54ea7fb" />
+
+<img width="1593" height="451" alt="image" src="https://github.com/user-attachments/assets/299ce9de-5dfb-4661-8ec6-2d3c29b6a267" />
+
+# Step 5 : Create Retention rule
+
+A retention rule in an OCI bucket is like putting a “do not delete or change” sticker on your files — for a set amount of time.
+
+- During that time, nobody can delete or change those files — not even admins.
+
+- You can choose between: (a) Time-bound rules (e.g. keep for 90 days) (b) Indefinite rules (keep forever until you remove the rule) And if you lock the rule, it becomes permanent — even Oracle Support can’t undo it. So it’s powerful, but you’ve got to use it carefully.
+
+Under Resources, select Retention rule, and then click Create rule. fill all the details and click create
+
+<img width="1592" height="496" alt="image" src="https://github.com/user-attachments/assets/d1db39a3-980d-4af0-ae86-16f9db9c07dd" />
+
+
+
+
+
+
+
+
+
 
 
 
