@@ -38,6 +38,36 @@ Scroll down to the left side of the bucket. Under Resources, select Objects, and
 
 And your object(file) is now uploaded.
 
+# Step 3 . Create Pre-Authenticated request
+
+pre-authenticated request (PAR) for a bucket in Oracle Cloud Infrastructure (OCI), you're basically giving someone a special link that lets them interact with that bucket — without needing to log in.
+
+Under Resources, select Pre-Authenticated request, and then click Create Pre-Authenticated request
+
+<img width="1587" height="701" alt="image" src="https://github.com/user-attachments/assets/ca504d5a-24c6-421b-be2a-dd2a4ff37046" />
+
+<img width="1592" height="593" alt="image" src="https://github.com/user-attachments/assets/88d213f7-bc5a-4f2b-9cbe-07e85ce2d852" />
+
+<img width="1918" height="843" alt="image" src="https://github.com/user-attachments/assets/efb200a2-9f13-4163-8e4e-63b75a898a46" />
+
+"After clicking on Create Pre-Authenticated Request, a tab will appear on the screen containing a Pre-Authenticated Request URL address. You need to copy and save that URL because it will not be shown again.
+
+Just share this URL with the person you want to give access to for that particular object. They only need to copy that address and paste it into Google to open the object. They can execute read/write actions depending on the access type given to them
+
+<img width="1532" height="747" alt="image" src="https://github.com/user-attachments/assets/8d29729a-3005-48e5-b8f5-9ea29bf0cc0a" />
+
+<img width="1601" height="60" alt="image" src="https://github.com/user-attachments/assets/b3bc304d-5a9f-42e6-b5a5-fd5f413739a0" />
+
+file will open
+
+<img width="945" height="562" alt="image" src="https://github.com/user-attachments/assets/b1518ece-3e8f-4819-9624-cf9c03412a47" />
+
+
+
+
+
+
+
 
 
 
