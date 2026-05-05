@@ -139,6 +139,9 @@ You can now verify that all the details in the tab match the ones we entered whi
 
 <img width="1538" height="752" alt="image" src="https://github.com/user-attachments/assets/79bed0fb-3a5c-41be-811d-a00fb7856948" />
 
+<img width="895" height="112" alt="image" src="https://github.com/user-attachments/assets/51981bc5-376e-46e3-982e-6bc0eb30a259" />
+
+
 The bucket is now successfully linked to the instance, allowing us to transfer the backup from the instance to the bucket.
 
 Run below command to transfer file to bucket
