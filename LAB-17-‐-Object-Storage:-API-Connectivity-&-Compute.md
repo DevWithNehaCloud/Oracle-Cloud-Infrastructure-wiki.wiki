@@ -103,6 +103,73 @@ write **default password (N/A) **
 
 <img width="1513" height="452" alt="image" src="https://github.com/user-attachments/assets/5d50f64e-8db8-412e-b47b-6614c3902a61" />
 
+Open .oci folder
+
+view config file using cat command
+
+Ensure that all the details are accurate and match what you initially entered while creating the configuration file.
+
+<img width="678" height="152" alt="image" src="https://github.com/user-attachments/assets/180b35fb-36b3-4504-af87-90674a332601" />
+
+<img width="782" height="190" alt="image" src="https://github.com/user-attachments/assets/aa514e71-f2d3-4674-ae51-2af6aea698fd" />
+
+Use the cat command to view the API public key and copy it into Notepad for later use.
+
+<img width="601" height="229" alt="image" src="https://github.com/user-attachments/assets/de9ac7b3-2ee5-4a64-8866-eaa424585a3a" />
+
+# Step 3 : Setting Up API Key for OCI User
+
+Now in OCI console navigate to the user section within the default domain under Identity & Security
+
+<img width="1918" height="608" alt="image" src="https://github.com/user-attachments/assets/2dad273b-d550-4ca8-b442-a17a359ba770" />
+
+<img width="1591" height="738" alt="image" src="https://github.com/user-attachments/assets/7ca8303a-a351-4d63-b144-fb5245d4c861" />
+
+<img width="1591" height="433" alt="image" src="https://github.com/user-attachments/assets/192c4547-2291-4e4b-81d1-02fbd536b142" />
+
+<img width="1587" height="467" alt="image" src="https://github.com/user-attachments/assets/3a22add1-2626-4f3b-8137-0f2131b0580f" />
+
+<img width="1220" height="655" alt="image" src="https://github.com/user-attachments/assets/9c23fb7b-b8fa-45df-8b7c-e6e0a01879bb" />
+
+<img width="1531" height="751" alt="image" src="https://github.com/user-attachments/assets/93c84f58-c0e7-4a27-904a-54c906c90cd3" />
+
+<img width="1503" height="578" alt="image" src="https://github.com/user-attachments/assets/139d2aed-159b-4e69-8bf2-07e97952619a" />
+
+The following screen will appear after adding the API key
+
+You can now verify that all the details in the tab match the ones we entered while creating the configuration file in putty
+
+<img width="1538" height="752" alt="image" src="https://github.com/user-attachments/assets/79bed0fb-3a5c-41be-811d-a00fb7856948" />
+
+The bucket is now successfully linked to the instance, allowing us to transfer the backup from the instance to the bucket.
+
+Run below command to transfer file to bucket
+
+~~~
+oci os object put -bn Test-bucket --file scripts01012025.tar
+~~~
+
+<img width="1112" height="195" alt="image" src="https://github.com/user-attachments/assets/4d5f3783-5617-4779-a2c3-a7b10076f2f1" />
+
+Now try to send file again to bucket,
+
+As we can see, file is transferred in bucket successfully.
+
+<img width="1597" height="792" alt="image" src="https://github.com/user-attachments/assets/90b49d96-fc9b-47e7-a196-23c639c8084a" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
