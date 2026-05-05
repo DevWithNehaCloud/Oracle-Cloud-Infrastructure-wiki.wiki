@@ -129,11 +129,9 @@ Now in OCI console navigate to the user section within the default domain under 
 
 <img width="1587" height="467" alt="image" src="https://github.com/user-attachments/assets/3a22add1-2626-4f3b-8137-0f2131b0580f" />
 
-<img width="1220" height="655" alt="image" src="https://github.com/user-attachments/assets/9c23fb7b-b8fa-45df-8b7c-e6e0a01879bb" />
-
-<img width="1531" height="751" alt="image" src="https://github.com/user-attachments/assets/93c84f58-c0e7-4a27-904a-54c906c90cd3" />
-
 <img width="1503" height="578" alt="image" src="https://github.com/user-attachments/assets/139d2aed-159b-4e69-8bf2-07e97952619a" />
+
+<img width="1130" height="172" alt="image" src="https://github.com/user-attachments/assets/9b46c1cb-74c4-4d78-ab92-b4cebfb6eeb3" />
 
 The following screen will appear after adding the API key
 
@@ -151,9 +149,7 @@ oci os object put -bn Test-bucket --file scripts01012025.tar
 
 <img width="1112" height="195" alt="image" src="https://github.com/user-attachments/assets/4d5f3783-5617-4779-a2c3-a7b10076f2f1" />
 
-Now try to send file again to bucket,
-
-As we can see, file is transferred in bucket successfully.
+Now as we can see, file is transferred in bucket successfully.
 
 <img width="1597" height="792" alt="image" src="https://github.com/user-attachments/assets/90b49d96-fc9b-47e7-a196-23c639c8084a" />
 
