@@ -14,7 +14,7 @@ In the screen below, you will find four tar files, which serve as backups for th
 
 <img width="810" height="525" alt="image" src="https://github.com/user-attachments/assets/07cf5424-d9ed-4242-be7d-5317efc4b08c" />
 
-Run this command to send file to bucket
+Run this command to send file to bucket(here bucket name should be same as you have given in console ex. Test-bucket in my case)
 
 ~~~
 oci os object put -bn Test-bucket --file scripts05052026.tar
