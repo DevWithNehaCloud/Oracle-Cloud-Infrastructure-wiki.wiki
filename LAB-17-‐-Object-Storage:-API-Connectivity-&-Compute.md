@@ -95,6 +95,17 @@ Enter tenancy's OCID
 
 <img width="1418" height="716" alt="image" src="https://github.com/user-attachments/assets/1a26b6aa-3000-46bb-abe7-8c508e00539b" />
 
+<img width="928" height="408" alt="image" src="https://github.com/user-attachments/assets/1154f5ab-7bcd-4129-8bd7-1e4ecf1d3ea1" />
+
+Enter default in below screen
+
+write **default password (N/A) **
+
+<img width="1513" height="452" alt="image" src="https://github.com/user-attachments/assets/5d50f64e-8db8-412e-b47b-6614c3902a61" />
+
+
+
+
 
 
 
