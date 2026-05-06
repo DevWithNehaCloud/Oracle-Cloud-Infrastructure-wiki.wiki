@@ -247,6 +247,16 @@ oci os object put -bn Test-bucket --file scripts01012025.tar
 
 <img width="1112" height="195" alt="image" src="https://github.com/user-attachments/assets/4d5f3783-5617-4779-a2c3-a7b10076f2f1" />
 
+As the user was an administrator, I had already created a policy to manage all resources in the tenancy.
+
+However, if you encounter an error while uploading a file, it might be due to a lack of permissions. To address this, we created a policy that allows the user/group to manage objects in Compartment.
+
+~~~
+allow service objectstorage-us-ashburn-1 to manage object-family in compartment hub-compute-and-storage-compartment where target.bucket.name = 'Test-bucket'
+~~~
+
+
+
 Now as we can see, file is transferred in bucket successfully.
 
 <img width="1597" height="792" alt="image" src="https://github.com/user-attachments/assets/90b49d96-fc9b-47e7-a196-23c639c8084a" />
