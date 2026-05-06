@@ -201,6 +201,102 @@ It ensures data protection by enforcing a **write-once-read-many (WORM)** model.
 
 Retention Rule in OCI is used to **lock objects for a defined period**, ensuring data cannot be deleted or modified, which helps in compliance and data protection.
 
+# Lifecycle Policy vs Retention Rule in OCI
+
+## Overview
+
+In Oracle Cloud Infrastructure (OCI) Object Storage:
+
+- **Lifecycle Policy** is used to **manage objects automatically** (move/delete)
+- **Retention Rule** is used to **protect objects from deletion/modification**
+
+Both serve completely different purposes.
+
+---
+
+## Key Difference
+
+- **Lifecycle Policy → Data Management (Automation)**
+- **Retention Rule → Data Protection (Locking)**
+
+---
+
+## Comparison Table
+
+| Feature | Lifecycle Policy | Retention Rule |
+|--------|----------------|----------------|
+| Purpose | Manage object lifecycle | Protect data |
+| Action | Move/Delete objects | Prevent delete/modify |
+| Control Type | Automatic | Restrictive (Lock) |
+| Use Case | Cost optimization | Compliance & security |
+| Flexibility | Can modify anytime | Limited changes |
+| Deletion Allowed | Yes (as per rule) | Not allowed during retention |
+| Level | Bucket level | Bucket level |
+
+---
+
+## Lifecycle Policy (Explanation)
+
+Lifecycle Policy automatically performs actions like:
+
+- Move objects to **Archive tier**
+- Delete objects after specific days
+
+### Example:
+- Move files to Archive after 30 days  
+- Delete files after 90 days  
+
+➡️ Helps reduce storage cost
+
+---
+
+## Retention Rule (Explanation)
+
+Retention Rule **locks objects** for a specific duration.
+
+### Example:
+- Retention: 60 days  
+
+➡️ Objects **cannot be deleted or modified** for 60 days
+
+---
+
+## Real-Time Scenario
+
+### Scenario 1: Backup Cost Optimization  
+Use **Lifecycle Policy**  
+➡️ Move old backups to Archive to save cost  
+
+---
+
+### Scenario 2: Legal/Compliance Data  
+Use **Retention Rule**  
+➡️ Prevent deletion of important records  
+
+---
+
+## Important Note
+
+If both are applied:
+
+- **Retention Rule overrides Lifecycle Policy**
+
+➡️ Even if lifecycle says "delete", object will NOT delete until retention expires
+
+---
+
+## Summary
+
+- Use **Lifecycle Policy** for **automation and cost saving**
+- Use **Retention Rule** for **data protection and compliance**
+
+
+
+
+
+
+
+
 
 
 
