@@ -1,8 +1,5 @@
-OCI Cost Calculator – Step-by-Step Guide
+# OCI Cost Calculator 
 
-Introduction# 
-
-OCI Cost Calculator
 
 The OCI Cost Calculator is an external tool used to estimate cloud costs before deploying resources.
 It helps you calculate the approximate monthly cost based on your requirements.
