@@ -1,3 +1,213 @@
+# Object Storage in OCI
+
+## Overview
+**Object Storage** in Oracle Cloud Infrastructure (OCI) is a highly scalable, durable, and cost-effective storage service used to store large amounts of unstructured data such as images, videos, backups, logs, and documents.
+
+Data is stored as **objects** inside **buckets**, instead of traditional file systems.
+
+---
+
+## Key Concepts
+
+- **Bucket**  
+  A logical container that stores objects.
+
+- **Object**  
+  The actual file/data (e.g., `.zip`, `.jpg`, `.log`).
+
+- **Namespace**  
+  A unique identifier assigned to each OCI tenancy.
+
+- **Storage Tier**  
+  - **Standard** (frequent access)  
+  - **Archive** (rare access, lower cost)
+
+---
+
+## Features
+
+- Highly durable and scalable  
+- Secure access using IAM policies  
+- Lifecycle management (auto move to archive)  
+- Accessible via Console, CLI, SDK, and API  
+
+---
+
+## Example (Use Case)
+
+### Backup Storage Example
+
+- **Bucket Name:** `app-backups`  
+- **Object:** `backup-01.zip`  
+- **Use:** Store daily backups of your application  
+
+---
+
+## Simple Analogy
+
+- **Bucket = Folder (like Google Drive)**  
+- **Object = File**
+
+---
+
+## When to Use Object Storage
+
+- Backup and restore  
+- Media storage (images/videos)  
+- Logs and analytics data  
+- Static website hosting  
+
+---
+
+## Summary
+
+Object Storage in OCI allows you to store unlimited unstructured data securely and cost-effectively. It is ideal for backups, media storage, and long-term data retention.
+
+
+# Pre-Authenticated Request (PAR) in OCI
+
+## Overview
+A **Pre-Authenticated Request (PAR)** in Oracle Cloud Infrastructure (OCI) allows you to grant access to objects in Object Storage without requiring users to log in or have IAM permissions.
+
+It generates a **unique URL** that can be shared with others to access specific resources securely.
+
+---
+
+## Key Features
+
+- Provides temporary access via a URL  
+- No OCI login required  
+- Can be time-limited (expiry date)  
+- Supports read, write, or read/write access  
+- Can be created for a single object or entire bucket  
+
+---
+
+## Types of Access
+
+- **Object Read** → Download a specific file  
+- **Object Write** → Upload a file  
+- **Object Read/Write** → Both upload and download  
+- **Bucket Access** → Access all objects in a bucket  
+
+---
+
+## Example (Use Case)
+
+### File Sharing Example
+
+- Object: `report.pdf`  
+- Create PAR with **Read Access**  
+- Share generated URL with user  
+
+➡️ User can download the file without logging into OCI  
+
+---
+
+
+## When to Use PAR
+
+- Share files without IAM access  
+- Temporary file uploads  
+- External user access  
+- Secure download links  
+
+---
+
+💼 Real-Time Scenarios (Very Important)
+1. Client File Sharing
+
+You need to send a report to a client:
+
+Upload file to Object Storage
+Create PAR (Read access)
+Share URL
+
+➡️ Client downloads file without OCI login
+
+## Summary
+
+Pre-Authenticated Request (PAR) in OCI is a simple and secure way to share Object Storage resources using a temporary URL without requiring user authentication.
+
+
+
+# Retention Rule in OCI Object Storage
+
+## Overview
+A **Retention Rule** in Oracle Cloud Infrastructure (OCI) Object Storage is used to **prevent objects from being modified or deleted for a specified period of time**.
+
+It ensures data protection by enforcing a **write-once-read-many (WORM)** model.
+
+---
+
+## Why Use Retention Rules?
+
+- Protect critical data from accidental deletion  
+- Meet compliance and regulatory requirements  
+- Ensure data integrity  
+- Prevent unauthorized modifications  
+
+---
+
+## Key Features
+
+- Time-based data protection  
+- Applies at the **bucket level**  
+- Objects cannot be deleted or overwritten during retention period  
+- Supports governance and compliance use cases  
+
+---
+
+## Types of Retention
+
+- **Time-Bound Retention**  
+  Objects are locked for a specific duration (e.g., 30 days, 1 year)
+
+- **Indefinite Retention**  
+  Objects are locked until the rule is manually removed (if allowed)
+
+---
+
+## Example (Use Case)
+
+### Compliance Data Protection
+
+- Bucket: `finance-records`  
+- Retention Rule: 90 days  
+
+➡️ Any file uploaded cannot be deleted or modified for 90 days  
+
+---
+
+
+## Important Notes
+
+- Once applied, objects **cannot be deleted or modified** until retention expires  
+- Retention rules can impact cost (data stays longer)  
+- Be careful while enabling — cannot be easily bypassed  
+
+---
+
+## When to Use
+
+- Financial records  
+- Legal documents  
+- Audit logs  
+- Backup data requiring protection  
+
+---
+
+## Summary
+
+Retention Rule in OCI is used to **lock objects for a defined period**, ensuring data cannot be deleted or modified, which helps in compliance and data protection.
+
+
+
+
+
+## Steps to configure object storage
+
+
 # Step 1 : Explore the Object Storage
 
 Click on the Burger Menu in left side, select storage than go to the object storage & archive storage.
