@@ -93,6 +93,9 @@ Object Storage API connectivity using OCI CLI allows Compute instances to direct
 👉
 “We can use OCI CLI from a compute instance to upload backup files to Object Storage using API calls, which helps in automation and real-time data transfer.”
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0dd40707-d3fc-4a72-9c69-4a1ec8c2416f" />
+
+
 # Steps to connect Object storage with compute
 
 In below screen, we want to upload scripts file to bucket. so, first we have to convert this file in .tar format(we have created a file scripts and inside that we have a file called random.txt)
