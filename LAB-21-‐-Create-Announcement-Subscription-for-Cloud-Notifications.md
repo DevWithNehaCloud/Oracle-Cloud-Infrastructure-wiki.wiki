@@ -49,6 +49,9 @@ In OCI Console:
 
 <img width="1917" height="655" alt="image" src="https://github.com/user-attachments/assets/b5b8c55a-124b-46f4-ac85-2672a6ddfea1" />
 
+<img width="1595" height="726" alt="image" src="https://github.com/user-attachments/assets/7028c05d-c583-4f39-aed7-418e841b28b8" />
+
+
 
 After creating the subscription, OCI notifications can be received through the configured notification method.
 
