@@ -1,4 +1,14 @@
-Steps to Detach Block Volume
+
+# Detach Block Volume from Instance
+Before detaching a block volume from an instance, it is important to safely unmount the file system from the operating system level.
+Unmounting ensures that all pending read/write operations are completed and prevents data corruption or file system issues.
+In this process, the volume was first unmounted from the Linux instance using PuTTY commands.
+After confirming that the volume was no longer in use, the block volume was detached from the OCI Console.
+This approach helps maintain data integrity and ensures the block volume can be safely reattached to another instance if required.
+
+
+
+## Steps to Detach Block Volume
 Before detaching the Block volume, Please use the steps below to confirm the block volume data on the new instance.
 
 Step 1: Run commands in puTTY to confirm the block volume data on the new instance.
