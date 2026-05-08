@@ -72,3 +72,24 @@ cat /etc/fstab
 
 <img width="1530" height="682" alt="image" src="https://github.com/user-attachments/assets/dbe630f8-09e7-41b7-97a2-c5250a46b156" />
 
+Step 2: Now detach BV using console
+
+Now, we will detach block volume in OCI
+
+<img width="1590" height="617" alt="image" src="https://github.com/user-attachments/assets/9469af6c-826a-4e1c-b66c-f417e5bc9153" />
+
+<img width="747" height="647" alt="image" src="https://github.com/user-attachments/assets/2b911098-cec9-42b3-be9a-a3e969c31bdd" />
+
+<img width="742" height="277" alt="image" src="https://github.com/user-attachments/assets/d942b1c5-b502-4d0b-b342-b37d6f5c811c" />
+
+<img width="1587" height="642" alt="image" src="https://github.com/user-attachments/assets/e7bcf13c-ceef-4365-b879-69d6c045bb90" />
+
+Now we can see, block volume has been detached.
+
+<img width="1595" height="747" alt="image" src="https://github.com/user-attachments/assets/c5d2de1a-06d9-47c1-937b-44726b4b8bea" />
+
+
+
+
+
+
