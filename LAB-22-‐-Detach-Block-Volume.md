@@ -1,6 +1,8 @@
 Steps to Detach Block Volume
 Before detaching the Block volume, Please use the steps below to confirm the block volume data on the new instance.
 
+Step 1: Run commands in puTTY to confirm the block volume data on the new instance.
+
 - Add a test file in the mounted folder /u01
 - Display the total size of the current directory
 
