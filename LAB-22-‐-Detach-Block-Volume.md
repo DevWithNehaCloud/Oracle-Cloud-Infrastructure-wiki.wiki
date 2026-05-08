@@ -42,7 +42,7 @@ Open that particular attached BV in OCI Go to three dots,
 <img width="1917" height="662" alt="image" src="https://github.com/user-attachments/assets/feef8718-a9ff-453e-88b2-aeee317ded12" />
 
 
-Select iSCSI commands & information and copy the detach commands.
+Select iSCSI commands & information and copy the detach commands and run in putty.
 
 <img width="1537" height="752" alt="image" src="https://github.com/user-attachments/assets/aa7769b6-a8c7-4d17-817c-3cb3c3a9dbb1" />
 
