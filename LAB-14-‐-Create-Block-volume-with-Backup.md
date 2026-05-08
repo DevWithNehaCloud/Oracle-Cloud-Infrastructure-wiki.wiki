@@ -265,7 +265,7 @@ The number 12799 represents the extent size in the volume group vg_u01. Each ext
 22. Now Create a logical volume and map it to our volume group. To check this run the command
 
 ~~~
-lsblk
+lvcreate -l 12799 -n lv_u01 vg_u01
 ~~~
 
 <img width="748" height="297" alt="image" src="https://github.com/user-attachments/assets/79474f36-cddc-4193-8db3-4398412cf1b7" />
@@ -299,7 +299,7 @@ mkdir /u01
 <img width="687" height="489" alt="image" src="https://github.com/user-attachments/assets/540f87ca-e594-4b22-a950-552d92674108" />
 
 ~~~
-mount –t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01
 ~~~
 
 <img width="805" height="271" alt="image" src="https://github.com/user-attachments/assets/3271d40c-3dea-4e4f-91c9-2462749eee35" />
