@@ -326,6 +326,9 @@ the fstab file will be open in vi editor add this line in the very last of file 
 
 to check the content of the file, if you want type the command cat /etc/fstab
 
+<img width="1172" height="653" alt="image" src="https://github.com/user-attachments/assets/aba63996-5c38-4e39-8cec-4d8fad94190a" />
+
+
 <img width="1126" height="140" alt="image" src="https://github.com/user-attachments/assets/79fa8a89-c977-4cc6-be72-c94ac256e021" />
 
 run mount –a command, if no error then volume is mounted successfully. Then run the command df -h
