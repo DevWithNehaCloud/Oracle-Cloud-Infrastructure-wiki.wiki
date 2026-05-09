@@ -19,7 +19,7 @@ An instance is a virtual machine in OCI used to run applications and workloads i
 
 🌐 Network – Connects using public/private IP
 
-🔹##  Types of Instances
+## 🔹  Types of Instances
 
 **Virtual Machine (VM)**
 
