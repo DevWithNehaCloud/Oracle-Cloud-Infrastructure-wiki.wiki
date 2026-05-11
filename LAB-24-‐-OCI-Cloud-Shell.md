@@ -206,47 +206,192 @@ In this lab, we successfully:
 
 
 
-# OCI Administration: Cloud Shell vs. PuTTY
+# OCI Cloud Shell vs PuTTY
 
-In a professional Cloud Architect role, it is essential to understand when to use **OCI Cloud Shell** versus a traditional SSH client like **PuTTY**. While both allow command execution, their use cases and capabilities differ significantly.
+## Overview
 
----
-
-## 1. Professional Comparison Table
-
-| Feature | OCI Cloud Shell | PuTTY / Local Terminal |
-| :--- | :--- | :--- |
-| **Primary Target** | **OCI Tenancy** (Managing Infrastructure) | **Guest OS** (Managing the Server/VM) |
-| **Setup Required** | None (Browser-based) | High (Requires IP, Keys, & Port 22) |
-| **Authentication** | **Automatic** (Via Console Login) | **Manual** (Via SSH Private Keys) |
-| **Pre-installed Tools** | CLI, Terraform, Ansible, Git, SQLPlus | None (Must install manually) |
-| **Network Access** | Port 443 (Works on any network) | Port 22 (Often blocked by Firewalls) |
+Both OCI Cloud Shell and PuTTY are used to run Linux commands, but OCI Cloud Shell provides additional cloud management and automation capabilities directly from the OCI Console.
 
 ---
 
-## 2. Why Use OCI Cloud Shell? (Professional Advantages)
+# Difference Between OCI Cloud Shell and PuTTY
 
-1. **Zero Configuration:** You don't need to install the OCI CLI or manage 'config' files. It is pre-authenticated to your tenancy.
-2. **DevOps Ready:** It comes out-of-the-box with **Terraform** and **Ansible**, making it the primary choice for Infrastructure as Code (IaC).
-3. **Data Persistence:** It provides **5GB of persistent storage** in the `$HOME` directory. Files saved here are available in every future session.
-4. **Security:** You can manage private instances without assigning them a Public IP or opening SSH ports on the internet.
+| OCI Cloud Shell | PuTTY |
+|-----------------|--------|
+| Browser-based terminal | Local SSH client |
+| No installation required | Requires installation |
+| OCI CLI pre-installed | OCI CLI must be installed manually |
+| Directly connected with OCI Console | Manual SSH connection required |
+| Accessible from anywhere | Depends on local system |
+| Secure Oracle-managed environment | Depends on local machine configuration |
+
+---
+
+# Professional Use of OCI Cloud Shell
+
+## 1. Quick OCI Resource Management
+
+Cloud engineers use OCI Cloud Shell to:
+- Manage compute instances
+- Create and manage buckets
+- Check networking resources
+- Run OCI CLI commands
+- Troubleshoot cloud resources
+
+without manually connecting to servers.
 
 ---
 
-## 3. When to use which tool? (Use Cases)
+## 2. OCI CLI Already Installed
 
-### Use Cloud Shell when:
-* You need to create/manage OCI resources like VCNs, Buckets, or Compartments.
-* You are running Terraform scripts to deploy infrastructure.
-* You need a quick terminal without setting up SSH keys.
-* You are behind a restricted corporate firewall.
+OCI Cloud Shell already contains OCI CLI.
 
-### Use PuTTY when:
-* You need to perform deep OS-level configuration (e.g., installing a Web Server).
-* You are managing an application that requires long-running terminal sessions.
-* You need to transfer large files directly into a specific Virtual Machine.
+Example:
+
+```bash
+oci --version
+```
+
+### Benefit
+No need to:
+- Install OCI CLI manually
+- Configure credentials locally
 
 ---
+
+# 3. Faster Troubleshooting
+
+Professionals use Cloud Shell for:
+- Checking VCN configuration
+- Verifying instance status
+- Testing network connectivity
+- Running scripts
+- Managing cloud resources
+
+Example:
+
+```bash
+oci compute instance list
+```
+
+---
+
+# 4. No SSH Key Setup Required
+
+In PuTTY:
+- SSH keys must be created
+- Keys must be configured manually
+
+In OCI Cloud Shell:
+- Login to OCI Console
+- Open Cloud Shell
+- Start working immediately
+
+---
+
+# 5. Automation and Scripting
+
+Cloud Shell is commonly used for:
+- Bash scripting
+- OCI automation
+- Terraform commands
+- Kubernetes management
+- DevOps operations
+
+---
+
+# 6. Secure Environment
+
+OCI Cloud Shell provides:
+- Oracle-managed secure environment
+- Temporary cloud session
+- No dependency on local machine setup
+
+This improves operational security in enterprise environments.
+
+---
+
+# Real Professional Scenario
+
+## Example
+
+A production server becomes unavailable.
+
+The cloud engineer:
+1. Opens OCI Console
+2. Launches OCI Cloud Shell
+3. Runs troubleshooting commands
+
+Example:
+
+```bash
+oci compute instance list
+```
+
+The engineer can quickly:
+- Verify instance status
+- Check networking
+- Validate attached volumes
+- Troubleshoot issues
+
+without configuring PuTTY or SSH manually.
+
+---
+
+# Simple Understanding
+
+| Tool | Main Purpose |
+|------|---------------|
+| PuTTY | Connect to Linux server using SSH |
+| OCI Cloud Shell | Full cloud management terminal inside OCI Console |
+
+---
+
+# Advantages of OCI Cloud Shell
+
+- No software installation required
+- OCI CLI already available
+- Browser-based access
+- Fast troubleshooting
+- Useful for automation
+- Secure cloud-managed environment
+- Ideal for DevOps and cloud administration
+
+---
+
+# Conclusion
+
+
+# Professional Usage
+
+## OCI Cloud Shell is Professionally Used For
+
+- OCI administration
+- Cloud automation
+- Troubleshooting OCI resources
+- Running OCI CLI commands
+- DevOps operations
+- Terraform and Kubernetes management
+- Managing cloud infrastructure directly from OCI Console
+
+---
+
+It saves time because everything is preconfigured inside the OCI Console.
+
+## PuTTY is Professionally Used For
+
+- Connecting to Linux servers using SSH
+- Remote server administration
+- Managing on-premises servers
+- Accessing virtual machines manually
+- Running Linux commands on remote systems
+- Troubleshooting server-level issues
+- Secure remote terminal access
+
+
+
+
+
 
 ## 4. Summary 
 
