@@ -130,7 +130,16 @@ Purpose:
 - Displays available storage in Cloud Shell
 
 ---
+The free -h command is used to display system memory usage information in a human-readable format.
 
+Purpose
+
+It shows:
+
+Total RAM
+Used memory
+Free memory
+Swap memory
 <img width="782" height="101" alt="image" src="https://github.com/user-attachments/assets/93400943-08d8-404c-a53a-c992ca0ef168" />
 
 
