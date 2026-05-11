@@ -271,3 +271,234 @@ User → Internet → Internet Gateway → Route Table → Security List/NSG →
 # Conclusion
 
 These networking concepts are fundamental in OCI and cloud environments. Understanding TCP/UDP, firewalls, routes, gateways, and protocols helps in designing secure and efficient cloud infrastructure.
+
+
+
+
+
+# Advanced Simple OCI Networking Diagrams
+
+---
+
+# 1. Complete OCI Network Flow
+
+```text
+                     User Request
+                           │
+                           ▼
+                     Internet
+                           │
+                           ▼
+                 Internet Gateway
+                           │
+                           ▼
+                    Route Table
+                           │
+                           ▼
+                 Security List / NSG
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+             ▼                           ▼
+      Public Subnet               Private Subnet
+             │                           │
+             ▼                           ▼
+      Web Server                  Database Server
+```
+
+---
+
+# 2. Public vs Private Subnet
+
+```text
+                     OCI VCN
+┌──────────────────────────────────────────────┐
+│                                              │
+│   Public Subnet                              │
+│   ┌──────────────────────┐                   │
+│   │  Web Server          │                   │
+│   │  Public IP Available │                   │
+│   └──────────────────────┘                   │
+│              │                               │
+│              ▼                               │
+│       Internet Access                        │
+│                                              │
+│----------------------------------------------│
+│                                              │
+│   Private Subnet                             │
+│   ┌──────────────────────┐                   │
+│   │  Database Server     │                   │
+│   │  No Public IP        │                   │
+│   └──────────────────────┘                   │
+│                                              │
+└──────────────────────────────────────────────┘
+```
+
+---
+
+# 3. Firewall Traffic Control
+
+```text
+                Incoming Traffic
+                        │
+                        ▼
+                 ┌────────────┐
+                 │ Firewall   │
+                 └─────┬──────┘
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+          ▼                         ▼
+   Allow Port 22              Block Unknown
+       SSH Traffic               Traffic
+          │
+          ▼
+     OCI Instance
+```
+
+---
+
+# 4. Internet Gateway vs NAT Gateway
+
+```text
+                      Internet
+                          │
+         ┌────────────────┴───────────────┐
+         │                                │
+         ▼                                ▼
+ Internet Gateway                  NAT Gateway
+         │                                │
+         ▼                                ▼
+ Public Subnet                    Private Subnet
+         │                                │
+         ▼                                ▼
+ Public Server                    Private Server
+(Accessible from Internet)     (No Direct Access)
+```
+
+---
+
+# 5. Service Gateway Architecture
+
+```text
+                Private Subnet
+                       │
+                       ▼
+               Service Gateway
+                       │
+                       ▼
+             OCI Object Storage
+
+       (Private Access Without Internet)
+```
+
+---
+
+# 6. DRG (Dynamic Routing Gateway)
+
+```text
+           On-Premises Data Center
+                      │
+                      ▼
+                    DRG
+                      │
+                      ▼
+                 OCI VCN
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+    Application Server      Database Server
+```
+
+---
+
+# 7. TCP Handshake Diagram
+
+```text
+Client                              Server
+  │                                    │
+  │ -------- SYN Request ----------->  │
+  │                                    │
+  │ <------ SYN-ACK Response --------  │
+  │                                    │
+  │ -------- ACK Response ---------->  │
+  │                                    │
+Connection Established Successfully
+```
+
+---
+
+# 8. UDP Communication Diagram
+
+```text
+Client                              Server
+  │                                    │
+  │ -------- Data Packet ----------->  │
+  │                                    │
+
+No Handshake
+No Acknowledgement
+Fast Communication
+```
+
+---
+
+# 9. OCI Security Layer Flow
+
+```text
+                 Internet
+                     │
+                     ▼
+            Internet Gateway
+                     │
+                     ▼
+               Route Table
+                     │
+                     ▼
+          Security List / NSG
+                     │
+                     ▼
+              OCI Instance
+                     │
+                     ▼
+               Application
+```
+
+---
+
+# 10. Simple OCI Architecture
+
+```text
+                    Internet
+                        │
+                        ▼
+                Load Balancer
+                        │
+        ┌───────────────┴───────────────┐
+        ▼                               ▼
+   Web Server 1                    Web Server 2
+        │                               │
+        └───────────────┬───────────────┘
+                        ▼
+                 Database Server
+                  (Private Subnet)
+```
+
+
+# OCI Networking Flow Explanation
+
+## Step-by-Step Traffic Flow
+
+1. User sends request from the Internet to access the application or server.
+
+2. The request first reaches the **Internet Gateway**, which allows communication between the Internet and OCI VCN.
+
+3. After entering the VCN, the traffic is checked by the **Route Table** to determine where the request should go.
+
+4. The Route Table forwards the traffic to the correct subnet (Public or Private Subnet).
+
+5. Before reaching the server, the traffic passes through **Security Lists or NSG (Firewall Rules)** for security checking.
+
+6. If the required port and protocol are allowed, the traffic reaches the **OCI Compute Instance** or application server.
+
+7. Finally, the application processes the request and sends the response back to the user through the same network path.
