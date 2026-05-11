@@ -47,10 +47,10 @@ Run basic Linux commands:
 
 ```bash
 pwd
-ls
 whoami
 date
 ```
+<img width="522" height="137" alt="image" src="https://github.com/user-attachments/assets/f2f1fe9b-9c35-4b57-ad8a-ac336ba9f027" />
 
 ---
 
@@ -64,6 +64,8 @@ oci --version
 
 This verifies that OCI CLI is already installed in Cloud Shell.
 
+<img width="472" height="71" alt="image" src="https://github.com/user-attachments/assets/1063a27d-3700-4509-91b6-7e0335877b94" />
+
 ---
 
 # Step 5: Check Current Region
@@ -75,6 +77,9 @@ oci iam region list
 ```
 
 This command displays available OCI regions.
+
+<img width="1131" height="570" alt="image" src="https://github.com/user-attachments/assets/195aa188-ba35-47a3-a174-8a5e1535913d" />
+
 
 ---
 
@@ -89,6 +94,10 @@ oci iam compartment list --all
 Purpose:
 - Displays available compartments in OCI tenancy
 
+<img width="1067" height="612" alt="image" src="https://github.com/user-attachments/assets/6820e7c9-858c-464b-b70c-b2c18da2b860" />
+<img width="692" height="161" alt="image" src="https://github.com/user-attachments/assets/18b64819-0fa0-438a-8da2-821a6c0467e3" />
+
+
 ---
 
 # Step 7: Create a Test File
@@ -99,6 +108,8 @@ Run:
 touch testfile.txt
 ls
 ```
+<img width="622" height="82" alt="image" src="https://github.com/user-attachments/assets/cec3bc41-bfc9-4d14-b64a-e057e0672193" />
+
 
 Purpose:
 - Creates a sample file in Cloud Shell
@@ -112,11 +123,16 @@ Run:
 ```bash
 df -h
 ```
+<img width="877" height="196" alt="image" src="https://github.com/user-attachments/assets/d8cf2a6e-0b96-4b28-a8fa-0839574ec5a3" />
+
 
 Purpose:
 - Displays available storage in Cloud Shell
 
 ---
+
+<img width="782" height="101" alt="image" src="https://github.com/user-attachments/assets/93400943-08d8-404c-a53a-c992ca0ef168" />
+
 
 # Step 9: Create Directory
 
@@ -130,6 +146,9 @@ pwd
 
 Purpose:
 - Creates and navigates into a new directory
+
+<img width="1095" height="97" alt="image" src="https://github.com/user-attachments/assets/e9ad69e1-6f46-44d8-8f0e-0830e72be0dc" />
+
 
 ---
 
