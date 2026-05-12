@@ -92,6 +92,10 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 <img width="1197" height="232" alt="image" src="https://github.com/user-attachments/assets/3a634389-1010-4433-a444-59cb4ed43729" />
 
 
+<img width="990" height="227" alt="image" src="https://github.com/user-attachments/assets/cea38f36-d4ef-4077-9f7f-b093ce3d0e4a" />
+
+
+
 # OCI Cloud Shell vs PuTTY
 
 ## Overview
