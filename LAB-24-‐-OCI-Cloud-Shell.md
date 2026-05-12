@@ -69,6 +69,8 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 
 <img width="1907" height="359" alt="image" src="https://github.com/user-attachments/assets/987fdb35-b6a3-4e39-861e-41ce4fc06583" />
 
+
+
 <img width="632" height="77" alt="image" src="https://github.com/user-attachments/assets/0250f102-45ac-47b8-9756-3d72ad732371" />
 
 
@@ -77,10 +79,13 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 <img width="647" height="142" alt="image" src="https://github.com/user-attachments/assets/e18fe2c3-2569-4bdb-8ea2-0e3f7a5e043a" />
 
 
+
 <img width="552" height="157" alt="image" src="https://github.com/user-attachments/assets/e5b268f4-0cdc-4286-a6d8-5b2e81217d9f" />
 
 
+
 <img width="1920" height="512" alt="image" src="https://github.com/user-attachments/assets/66b4b917-d19d-480f-bbd3-ae7562495d11" />
+
 
 
 <img width="756" height="291" alt="image" src="https://github.com/user-attachments/assets/8db74b72-a118-469b-a9d4-e62305cb0e8c" />
@@ -93,6 +98,106 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 
 
 <img width="990" height="227" alt="image" src="https://github.com/user-attachments/assets/cea38f36-d4ef-4077-9f7f-b093ce3d0e4a" />
+
+
+# OCI Network Types in Cloud Shell
+
+## 1. Public Network
+### Definition
+A **Public Network** allows resources to communicate with the internet using public IP addresses.
+
+### When We Use It
+- Accessing websites or APIs from the internet
+- SSH access to instances
+- Hosting public applications
+
+### Common Usage
+Most commonly used for:
+- Web servers
+- Bastion servers
+- Internet-facing applications
+
+---
+
+## 2. OCI Service Network
+### Definition
+An **OCI Service Network** provides private access to Oracle Cloud services without using the public internet.
+
+### When We Use It
+- Accessing Object Storage privately
+- Connecting OCI services securely
+- Avoiding internet traffic
+
+### Common Usage
+Used when:
+- Security is important
+- Traffic should stay inside OCI network
+
+---
+
+## 3. Private Network Definition List
+### Definition
+A **Private Network Definition List** is a saved configuration file that defines private networking settings and rules.
+
+### When We Use It
+- Reusing network configurations
+- Automating network setup
+- Exporting/importing network settings
+
+### Common Usage
+Mostly used in:
+- Automation
+- Infrastructure as Code
+- Cloud Shell networking configurations
+
+---
+
+## 4. Ephemeral Private Network Setup
+### Definition
+An **Ephemeral Private Network** is a temporary private network created for short-term communication and automatically removed after use.
+
+### When We Use It
+- Temporary testing
+- Short-lived sessions
+- Secure temporary connectivity
+
+### Common Usage
+Used for:
+- Temporary workloads
+- Testing environments
+- Session-based networking
+
+---
+
+# Quick Difference Table
+
+| Network Type | Internet Access | Private Communication | Temporary/Permanent | Common Use |
+|---|---|---|---|---|
+| Public Network | Yes | No | Permanent | Public apps, SSH |
+| OCI Service Network | No | Yes | Permanent | OCI services access |
+| Private Network Definition List | No | Yes | Permanent Config | Reusable configurations |
+| Ephemeral Private Network Setup | No | Yes | Temporary | Testing, short-term access |
+
+---
+
+# Which One is Used Most?
+
+| Network Type | Usage Frequency |
+|---|---|
+| Public Network | Most Common |
+| OCI Service Network | Very Common |
+| Private Network Definition List | Used in automation |
+| Ephemeral Private Network Setup | Less Common |
+
+
+
+
+
+
+
+
+
+
 
 
 
