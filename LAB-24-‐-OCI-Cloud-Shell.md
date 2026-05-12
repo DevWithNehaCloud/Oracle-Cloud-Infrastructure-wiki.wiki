@@ -73,6 +73,20 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 Now, first we create a directory and inside that directory we create a file then we download this file from OCI cloud shell to our local laptop.
 
 
+<img width="482" height="22" alt="image" src="https://github.com/user-attachments/assets/db6c65cc-f3ac-43a3-85fa-19493699b37d" />
+
+
+
+
+
+
+
+
+
+<img width="617" height="66" alt="image" src="https://github.com/user-attachments/assets/8a163682-fe9b-4bb9-85e4-9350058fe3ec" />
+
+
+
 
 <img width="632" height="77" alt="image" src="https://github.com/user-attachments/assets/0250f102-45ac-47b8-9756-3d72ad732371" />
 
