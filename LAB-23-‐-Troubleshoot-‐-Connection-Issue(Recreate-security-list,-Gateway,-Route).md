@@ -69,10 +69,6 @@ Now, let's try to login again
 <img width="1590" height="652" alt="image" src="https://github.com/user-attachments/assets/30f6cb6a-9b0c-4bfd-a7ea-a7553828ead3" />
 
 
-
-
-
-
 If we delete the route rule, we'll not be able to connect to internet
 
 <img width="1591" height="750" alt="image" src="https://github.com/user-attachments/assets/a4240cd0-021a-436d-9faf-9746a9f9b366" />
@@ -81,18 +77,25 @@ Now again we won't be able to login to putty.
 
 <img width="821" height="511" alt="image" src="https://github.com/user-attachments/assets/1a665de0-96a5-4b04-88ea-4b496140d6a6" />
 
+2. Navigate to HUB_NETWORK and select the gateway tab and scroll down to Internet Gateways
 
+<img width="1585" height="752" alt="image" src="https://github.com/user-attachments/assets/1b96e88f-9f9f-43f8-ad4f-486638d6d2f3" />
 
-
-
-2. Navigate to HUB_NETWORK and select the gateway tab
+<img width="1582" height="671" alt="image" src="https://github.com/user-attachments/assets/58470582-dd98-4d25-a849-c11f3829ddc8" />
 
 
 
 lets terminate the internet gateway
 
+<img width="1587" height="647" alt="image" src="https://github.com/user-attachments/assets/991800a2-e7c3-4470-a997-2995cd518cbc" />
 
-Now, we cannot login to putty
+<img width="742" height="272" alt="image" src="https://github.com/user-attachments/assets/5e2cc256-4ae0-4c10-85a2-bdc45caea00c" />
+
+
+Now, again we cannot login to putty
+
+<img width="821" height="512" alt="image" src="https://github.com/user-attachments/assets/14785338-4634-4d71-8f3f-0e6cf116cda0" />
+
 
 
 3. Let's create the route table back
