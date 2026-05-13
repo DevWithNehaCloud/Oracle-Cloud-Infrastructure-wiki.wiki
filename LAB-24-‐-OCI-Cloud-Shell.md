@@ -75,50 +75,17 @@ As you can see, now we are connected with our private network that is Sandbox-PN
 
 Now, first we create a directory and inside that directory we create a file then we download this file from OCI cloud shell to our local laptop.
 
-
-<img width="482" height="22" alt="image" src="https://github.com/user-attachments/assets/db6c65cc-f3ac-43a3-85fa-19493699b37d" />
-
-
-
-
-
-
-
-
-
-<img width="617" height="66" alt="image" src="https://github.com/user-attachments/assets/8a163682-fe9b-4bb9-85e4-9350058fe3ec" />
-
-
-
-
-<img width="632" height="77" alt="image" src="https://github.com/user-attachments/assets/0250f102-45ac-47b8-9756-3d72ad732371" />
-
-
-
-
-<img width="647" height="142" alt="image" src="https://github.com/user-attachments/assets/e18fe2c3-2569-4bdb-8ea2-0e3f7a5e043a" />
-
-
-
-<img width="552" height="157" alt="image" src="https://github.com/user-attachments/assets/e5b268f4-0cdc-4286-a6d8-5b2e81217d9f" />
-
-
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/f40f50a8-b3d1-48c1-b73e-ceab86c808d1" />
 
 <img width="1920" height="512" alt="image" src="https://github.com/user-attachments/assets/66b4b917-d19d-480f-bbd3-ae7562495d11" />
 
+<img width="750" height="282" alt="image" src="https://github.com/user-attachments/assets/073ccc47-1048-43d7-8cff-8f508c0f4d71" />
 
+<img width="651" height="162" alt="image" src="https://github.com/user-attachments/assets/82289702-f8c4-4493-96e5-e224b3ddbe0d" />
 
-<img width="756" height="291" alt="image" src="https://github.com/user-attachments/assets/8db74b72-a118-469b-a9d4-e62305cb0e8c" />
+<img width="1192" height="220" alt="image" src="https://github.com/user-attachments/assets/d493906a-06de-49f5-8a32-fed83c21725c" />
 
-
-<img width="681" height="185" alt="image" src="https://github.com/user-attachments/assets/732edd06-a6ee-426c-abe9-a394104a7067" />
-
-
-<img width="1197" height="232" alt="image" src="https://github.com/user-attachments/assets/3a634389-1010-4433-a444-59cb4ed43729" />
-
-
-<img width="990" height="227" alt="image" src="https://github.com/user-attachments/assets/cea38f36-d4ef-4077-9f7f-b093ce3d0e4a" />
-
+<img width="1002" height="201" alt="image" src="https://github.com/user-attachments/assets/59f2a249-44bb-442c-a0a0-e76c85e1b464" />
 
 # OCI Network Types in Cloud Shell
 
