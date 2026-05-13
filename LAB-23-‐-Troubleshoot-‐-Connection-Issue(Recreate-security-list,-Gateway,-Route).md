@@ -4,7 +4,7 @@
 
 <img width="1912" height="541" alt="image" src="https://github.com/user-attachments/assets/7350c5c9-4a4f-4c06-88f4-4f075bd0e964" />
 
-2. Select the compartment where our network(VCN) is created
+2. Select the compartment where our network is created
 
 <img width="1597" height="617" alt="image" src="https://github.com/user-attachments/assets/3959a1df-7ec4-45b7-b9c9-83eb32bd28b1" />
 
