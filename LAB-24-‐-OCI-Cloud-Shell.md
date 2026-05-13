@@ -45,9 +45,12 @@ Now click on Create private network definition.
 
 <img width="1265" height="477" alt="image" src="https://github.com/user-attachments/assets/eea46e74-a2ad-4af3-9d70-b09b9e447ffb" />
 
-# Step 3: Now select the compartment and give the name of the private network definition and then click on create.
+# Step 3: Now select the compartment(where you have created the VCN) and give the name of the private network definition, select use as active network and then click on create.
 
-<img width="622" height="752" alt="image" src="https://github.com/user-attachments/assets/498dc330-eece-4083-8dc0-542c2eb3dd7d" />
+<img width="772" height="822" alt="image" src="https://github.com/user-attachments/assets/26fa2840-ecf5-4e66-b69b-e89edd062b4c" />
+
+<img width="632" height="207" alt="image" src="https://github.com/user-attachments/assets/77ace349-547a-4505-8e63-8ce9563eac16" />
+
 
 As you can see now private network definition is created. click on close.
 
