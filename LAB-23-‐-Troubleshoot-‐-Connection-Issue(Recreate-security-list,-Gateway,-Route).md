@@ -100,18 +100,41 @@ Now, again we cannot login to putty
 
 3. Let's create the route table back
 
+<img width="1590" height="742" alt="image" src="https://github.com/user-attachments/assets/912f33bc-5528-4715-9298-324a79323f8f" />
+
+<img width="1915" height="740" alt="image" src="https://github.com/user-attachments/assets/7529d247-cd79-4f6b-bf7a-0f81eff6a3a3" />
+
+
+
 
 As there is no gateway, we can't create route table.
 
 
 4. As we know to land traffic, we need internet gateway, so let's create it
 
+<img width="1590" height="612" alt="image" src="https://github.com/user-attachments/assets/3304fa12-5bf1-4c18-ad87-b92c2088a8d0" />
+
+Scroll down for Internet Gateway and click on Create Internet Gateway
+
+<img width="1587" height="657" alt="image" src="https://github.com/user-attachments/assets/9065209f-cce0-4729-9338-ba041305e9a9" />
+
+<img width="1917" height="750" alt="image" src="https://github.com/user-attachments/assets/d12cbae9-bc8d-40f1-aca1-a82cc6809827" />
+
 
 
 5. As we have internet gateway, let's create route
 
+<img width="1590" height="707" alt="image" src="https://github.com/user-attachments/assets/ebb4bb6e-617c-46f8-ae2d-950be6027545" />
 
-6. Now let's try to reconnect via putty
+<img width="1917" height="746" alt="image" src="https://github.com/user-attachments/assets/586537e5-dad4-478a-9c0f-743793a9702c" />
+
+<img width="1590" height="747" alt="image" src="https://github.com/user-attachments/assets/26081065-3d86-477e-95dd-5dce33b47442" />
+
+
+6. Now let's try to reconnect via putty and it will be connected.
+
+<img width="821" height="208" alt="image" src="https://github.com/user-attachments/assets/e2e941b5-5dd4-45e0-af49-eb81b8d801e8" />
+
 
 
 
