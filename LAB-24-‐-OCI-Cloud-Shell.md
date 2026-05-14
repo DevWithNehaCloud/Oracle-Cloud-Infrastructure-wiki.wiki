@@ -17,21 +17,13 @@ It allows users to:
 
 ---
 
-# Pre-Requisites
-
-- OCI Account
-- Logged into OCI Console
-- Internet Connection
-
----
-
 # Step 1: Login to OCI Console then click on developer tools and then click on Cloud Shell.
 
 <img width="1915" height="202" alt="image" src="https://github.com/user-attachments/assets/b6f6c9e3-f062-45c6-bcc8-98fde1f43cbe" />
 
 <img width="1917" height="477" alt="image" src="https://github.com/user-attachments/assets/53fba283-f4da-4e2d-b569-16ac6b16255a" />
 
-Now by default as you can see you are connected with public network where you can run your basic linux commands.
+Now by default as you can see you are connected with public network where you can run your linux commands.
 
 <img width="1917" height="408" alt="image" src="https://github.com/user-attachments/assets/090d8774-a7e2-4e3b-a7c3-f3b19e0723e0" />
 
@@ -45,7 +37,7 @@ Now click on Create private network definition.
 
 <img width="1265" height="477" alt="image" src="https://github.com/user-attachments/assets/eea46e74-a2ad-4af3-9d70-b09b9e447ffb" />
 
-# Step 3: Now select the compartment(where you have created the VCN) and give the name of the private network definition, select use as active network and then click on create.
+# Step 3: Now select the compartment(where you have created the VCN/Subnet) and give the name of the private network definition, select use as active network and then click on create.
 
 <img width="772" height="822" alt="image" src="https://github.com/user-attachments/assets/26fa2840-ecf5-4e66-b69b-e89edd062b4c" />
 
@@ -78,6 +70,8 @@ Now, first we create a directory and inside that directory we create a file then
 <img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/f40f50a8-b3d1-48c1-b73e-ceab86c808d1" />
 
 <img width="1920" height="512" alt="image" src="https://github.com/user-attachments/assets/66b4b917-d19d-480f-bbd3-ae7562495d11" />
+
+There is no need to specify the Absolute Path (starting from /home). You only need to provide the path relative to your current directory, such as ParentFolder/FileName. ex. my-dir/sample.txt
 
 <img width="750" height="282" alt="image" src="https://github.com/user-attachments/assets/073ccc47-1048-43d7-8cff-8f508c0f4d71" />
 
