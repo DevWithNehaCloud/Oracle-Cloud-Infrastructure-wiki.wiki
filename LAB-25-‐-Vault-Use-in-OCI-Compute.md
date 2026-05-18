@@ -1,1 +1,371 @@
-b
+# OCI Vault – Complete Explanation
+
+# What is OCI Vault?
+
+In Oracle Cloud Infrastructure (OCI), **Vault** is a security service used to securely store and manage:
+
+- Encryption Keys
+- Secrets
+- Certificates
+
+OCI Vault helps protect sensitive data like:
+- Passwords
+- API Keys
+- Database Credentials
+- Encryption Keys
+- SSH Keys
+
+Instead of storing sensitive information directly inside applications or scripts, we store them securely in Vault.
+
+---
+
+# Why OCI Vault is Important
+
+Without Vault:
+- Passwords may be hardcoded in scripts
+- Secrets can be exposed
+- Data becomes less secure
+
+With Vault:
+- Secrets are encrypted
+- Access is controlled using IAM policies
+- Keys can be rotated for better security
+- Sensitive information stays protected
+
+---
+
+# Real-Life Example
+
+Suppose a company has:
+- A database password
+- API authentication token
+- SSH private key
+
+If these are stored in a normal text file, anyone with access can read them.
+
+Instead, the company stores them inside OCI Vault.
+
+## Application Flow
+
+1. Application requests secret from Vault
+2. Vault verifies permissions
+3. Secret is securely provided
+4. Application uses it safely
+
+This improves security and compliance.
+
+---
+
+# Main Components of OCI Vault
+
+# 1. Vault
+
+Vault is the main secure container that stores:
+- Keys
+- Secrets
+- Certificates
+
+Think of it like a secure digital locker.
+
+---
+
+# 2. Master Encryption Key (MEK)
+
+A Master Encryption Key is used to encrypt and decrypt data.
+
+## Types
+- Oracle Managed Key
+- Customer Managed Key
+
+## Example
+
+If you store a database password in Vault:
+- Vault encrypts the password using the encryption key
+- Only authorized users/services can decrypt it
+
+---
+
+# 3. Secret
+
+Secrets are confidential values stored securely.
+
+## Examples
+- Database Password
+- API Token
+- SSH Key
+- OAuth Credentials
+
+## Example Secret
+
+```text
+DB_PASSWORD = MySecurePass123
+```
+
+Instead of storing this in code:
+
+```python
+password = "MySecurePass123"
+```
+
+Applications fetch it securely from Vault.
+
+---
+
+# 4. Key Versioning
+
+OCI Vault allows multiple versions of a key.
+
+## Benefits
+- Key rotation
+- Improved security
+- Old encrypted data remains accessible
+
+---
+
+# Types of Vault in OCI
+
+# 1. Virtual Private Vault
+
+- Dedicated private vault
+- Higher isolation
+- Better security
+- Recommended for enterprise workloads
+
+## Use Case
+Banks or financial organizations.
+
+---
+
+# 2. Default Shared Vault
+
+- Shared infrastructure
+- Lower cost
+- Suitable for normal workloads
+
+## Use Case
+Learning, testing, small projects.
+
+---
+
+# OCI Vault Architecture
+
+```text
+Application
+     ↓
+OCI Vault
+     ↓
+Secrets / Encryption Keys
+     ↓
+Secure Access via IAM Policies
+```
+
+---
+
+
+# Practical Example
+
+# Scenario
+You have a web application connected to a database.
+
+## Without Vault
+
+```python
+db_password = "Admin@123"
+```
+
+### Risk
+Password exposed in source code.
+
+---
+
+## With Vault
+
+Application:
+
+```text
+Fetch password from OCI Vault
+```
+
+## Benefits
+- Secure
+- Centralized management
+- Easy rotation
+
+---
+
+# OCI Vault Features
+
+| Feature | Explanation |
+|---|---|
+| Encryption | Protects sensitive data |
+| Key Rotation | Creates new key versions |
+| IAM Integration | Access control using policies |
+| Secret Management | Stores confidential information |
+| Audit Logging | Tracks activities |
+| High Availability | Reliable access |
+
+---
+
+# IAM Policy Example
+
+```text
+Allow group Developers to manage secret-family in compartment Security
+```
+
+## Meaning
+Developers group can manage secrets in Security compartment.
+
+---
+
+# Common Use Cases of OCI Vault
+
+# 1. Database Password Protection
+Store DB passwords securely.
+
+---
+
+# 2. API Key Management
+Protect API credentials.
+
+---
+
+# 3. Boot Volume Encryption
+Encrypt OCI storage volumes.
+
+---
+
+# 4. Kubernetes Secret Management
+Secure container application credentials.
+
+---
+
+# 5. DevOps Pipelines
+Store CI/CD secrets safely.
+
+---
+
+# Difference Between Vault and Secret
+
+| Vault | Secret |
+|---|---|
+| Secure container | Actual confidential value |
+| Stores keys and secrets | Stores password/token |
+| Parent service | Child object |
+
+---
+
+# Difference Between Oracle Managed Key and Customer Managed Key
+
+| Oracle Managed | Customer Managed |
+|---|---|
+| Managed by OCI | Managed by customer |
+| Easier setup | More control |
+| Less customization | Full lifecycle control |
+
+---
+
+# Advantages of OCI Vault
+
+- Strong security
+- Centralized secret management
+- Prevents credential exposure
+- Easy integration with OCI services
+- Supports compliance requirements
+
+---
+
+# Limitations
+
+- Advanced vaults may increase cost
+- Requires IAM policy configuration
+- Key management needs planning
+
+---
+
+# Best Practices
+
+## Do
+- Rotate keys regularly
+- Use least privilege IAM policies
+- Store all secrets in Vault
+- Enable auditing
+
+## Avoid
+- Hardcoding passwords
+- Sharing keys manually
+- Using overly broad permissions
+
+---
+
+# Short Summary
+
+OCI Vault is a secure key and secret management service in OCI used to:
+- Protect sensitive information
+- Encrypt data
+- Manage passwords and API keys
+- Improve cloud security
+
+It helps organizations securely manage secrets instead of storing them directly inside applications or scripts.
+
+
+
+
+# How OCI Vault Works
+
+# Step-by-Step Process
+
+## Step 1: Create Vault
+
+Create a Vault from OCI Console.
+
+Click on the Burger Menu in left side, select Identity & Security than go to the Key Management and select vault
+
+<img width="1917" height="775" alt="image" src="https://github.com/user-attachments/assets/1b5fe5f6-fdda-4b16-a194-8b7027fc488a" />
+
+Click on Create Vault
+
+<img width="1591" height="697" alt="image" src="https://github.com/user-attachments/assets/a4330c06-4819-4d2c-a963-1ce756362d26" />
+
+
+select compartment, choose a name and click on create vault
+
+<img width="1917" height="755" alt="image" src="https://github.com/user-attachments/assets/210a1245-2556-48a6-83e2-d84dedc47a3e" />
+
+Vault is created (myapp-dev-vault)
+
+<img width="1590" height="702" alt="image" src="https://github.com/user-attachments/assets/58fb0795-a650-46fc-9e05-2dc48228de26" />
+
+<img width="1592" height="747" alt="image" src="https://github.com/user-attachments/assets/22a08614-d3eb-4fb5-ab14-9584c111c0dc" />
+
+
+## Step 2: Create Encryption Key
+Generate or import an encryption key.
+
+Open Vault information page and click on Master encryption keys then click on create key
+
+<img width="1592" height="746" alt="image" src="https://github.com/user-attachments/assets/b3d395a5-8921-4080-98aa-c0370d651ea6" />
+
+<img width="1592" height="622" alt="image" src="https://github.com/user-attachments/assets/990642d5-3317-4f77-b544-46fa23629626" />
+
+Select compartment, give the name of keys, select protection mode and click on Create key
+
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/a8bb7847-dc75-4417-aab0-0a5da6d0918d" />
+
+Now you can see Key is created (myapp-dev-vault-keys)
+
+<img width="1592" height="747" alt="image" src="https://github.com/user-attachments/assets/7d71c422-0e53-433a-b34f-11173d3a9f5d" />
+
+<img width="1587" height="607" alt="image" src="https://github.com/user-attachments/assets/8f1d9afd-a33d-4725-909d-78373ad2e269" />
+
+
+
+## Step 3: Store Secret
+Add password/API key as a secret.
+
+## Step 4: Configure IAM Policy
+Grant access permissions.
+
+## Step 5: Application Accesses Secret
+Application securely retrieves secret.
+
+---
