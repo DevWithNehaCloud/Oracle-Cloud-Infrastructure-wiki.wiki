@@ -175,7 +175,8 @@ To view the key details
 
 click on the option view key details by clicking on three dot in right side of vault keys 
 
-<img width="1592" height="597" alt="image" src="https://github.com/user-attachments/assets/d439ba3e-226c-4ff8-ab2d-f73bac2e5683" />
+<img width="1591" height="667" alt="image" src="https://github.com/user-attachments/assets/7ad81583-6e09-4cdd-b18c-96580fd71914" />
+
 
 Now click on versions
 
