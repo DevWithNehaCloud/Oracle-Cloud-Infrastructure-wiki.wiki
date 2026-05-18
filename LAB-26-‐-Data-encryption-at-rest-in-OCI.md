@@ -225,3 +225,25 @@ It is used to secure:
 - File Systems
 
 Encryption ensures stored data remains unreadable to unauthorized users.
+
+
+## Step 1: Steps to create Encryption Key
+Generate or import an encryption key.
+
+Open Vault information page and click on Master encryption keys then click on create key
+
+<img width="1592" height="746" alt="image" src="https://github.com/user-attachments/assets/b3d395a5-8921-4080-98aa-c0370d651ea6" />
+
+<img width="1592" height="622" alt="image" src="https://github.com/user-attachments/assets/990642d5-3317-4f77-b544-46fa23629626" />
+
+Select compartment, give the name of keys, select protection mode and click on Create key
+
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/a8bb7847-dc75-4417-aab0-0a5da6d0918d" />
+
+Now you can see Key is created (myapp-dev-vault-keys)
+
+<img width="1592" height="747" alt="image" src="https://github.com/user-attachments/assets/7d71c422-0e53-433a-b34f-11173d3a9f5d" />
+
+<img width="1587" height="607" alt="image" src="https://github.com/user-attachments/assets/8f1d9afd-a33d-4725-909d-78373ad2e269" />
+
+
