@@ -167,5 +167,26 @@ Click on three dot option in right side of vault keys and select Rotate key opti
 
 <img width="1580" height="737" alt="image" src="https://github.com/user-attachments/assets/ab7acc97-65e4-46b1-9141-0401d982787a" />
 
+Confirm the rotate key option
+
+<img width="1532" height="737" alt="image" src="https://github.com/user-attachments/assets/9cde9507-1347-4701-a0ba-e870555103e7" />
+
+To view the key details
+
+click on the option view key details by clicking on three dot in right side of vault keys 
+
+<img width="1592" height="597" alt="image" src="https://github.com/user-attachments/assets/d439ba3e-226c-4ff8-ab2d-f73bac2e5683" />
+
+Now click on versions
+
+<img width="1592" height="597" alt="image" src="https://github.com/user-attachments/assets/9f21963e-3213-4089-a5ad-84e04c84875c" />
+
+In below screen you can see the versions of keys
+
+<img width="1587" height="702" alt="image" src="https://github.com/user-attachments/assets/6623100e-51e0-462c-ae57-a844e715af82" />
+
+
+
+
 
 
