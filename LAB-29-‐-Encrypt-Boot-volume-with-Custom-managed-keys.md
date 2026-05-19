@@ -1,4 +1,4 @@
-# Replace oracle managed keys with vault(encrypted) keys
+# Replace oracle managed keys with vault(custom) keys
 
 we will encrypt boot volume oracle managed keys with our vault keys that we have already created.
 
