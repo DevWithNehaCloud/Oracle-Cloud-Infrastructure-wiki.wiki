@@ -30,6 +30,8 @@ allow service objectstorage-us-ashburn-1 to use keys in compartment Hub_compute_
 
 <img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/3c888e34-d900-4bf4-b4a0-a8bd30b2ed37" />
 
+I fogot to add the region identifier with the keyword object storage so editing the policy
+
 <img width="1536" height="741" alt="image" src="https://github.com/user-attachments/assets/cd923dfd-b2d6-41ac-8104-56585f6836e6" />
 
 
