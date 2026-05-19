@@ -35,7 +35,7 @@ Now we will try again to assign vault key in boot volume
 
 <img width="1537" height="747" alt="image" src="https://github.com/user-attachments/assets/c2a0b52c-7fde-4989-8262-7d85b34fa4f2" />
 
-Finally, vault key assigned to boot volume
+Finally, vault key has assigned to boot volume
 
 <img width="1917" height="767" alt="image" src="https://github.com/user-attachments/assets/243d5f77-0a82-4635-a643-be3778cf1f16" />
 
