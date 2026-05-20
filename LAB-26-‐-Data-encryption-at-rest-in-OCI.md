@@ -140,7 +140,7 @@ These keys are commonly assigned to:
 - Databases
 - File Storage
 
-When a custom key is assigned, OCI uses that key instead of the Oracle-managed key.
+**When a custom key is assigned, OCI uses that key instead of the Oracle-managed key.**
 
 ---
 
@@ -295,21 +295,25 @@ Vault
 3. Open your Vault
 4. Go to:
    ```text
-   Resources → Secrets
-   ```
+   Secrets Management
+       ```
+<img width="1912" height="816" alt="image" src="https://github.com/user-attachments/assets/fa27f057-bf80-42e7-a1a5-c0a42d44f303" />
+
+
 5. Click:
    ```text
    Create Secret
    ```
+<img width="1596" height="592" alt="image" src="https://github.com/user-attachments/assets/75044b8e-bb24-405a-93a1-6d03fc717f3f" />
 
----
+
 
 ## Secret Configuration
 
 ### Secret Name
 
 ```text
-db-password
+prod-db-password
 ```
 
 ### Encryption Key
@@ -322,7 +326,13 @@ Select the Vault Key that will encrypt the secret.
 MyPassword123
 ```
 
----
+<img width="1631" height="755" alt="image" src="https://github.com/user-attachments/assets/32694550-f096-4830-a162-5168e2bb4ff9" />
+
+<img width="1917" height="746" alt="image" src="https://github.com/user-attachments/assets/3720e7e1-dae3-4c35-891e-d39aa7107f0f" />
+
+<img width="1591" height="755" alt="image" src="https://github.com/user-attachments/assets/df8be6a2-57b5-4620-9cb3-bd3cf826a50c" />
+
+
 
 # Application Team Usage
 
