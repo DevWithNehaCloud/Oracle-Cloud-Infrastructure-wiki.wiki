@@ -290,12 +290,12 @@ Vault
 1. Open OCI Console
 2. Navigate to:
    ```text
-   Security → Vault
+   Identity & Security → Vault
    ```
 3. Open your Vault
-4. Go to:
+4. Click on:
    ```text
-   Secrets Management
+   Go to Secrets Management
        ```
 <img width="1912" height="816" alt="image" src="https://github.com/user-attachments/assets/fa27f057-bf80-42e7-a1a5-c0a42d44f303" />
 
