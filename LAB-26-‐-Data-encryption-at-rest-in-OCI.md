@@ -115,22 +115,425 @@ Using Encryption at Rest:
 - Even storage administrators cannot directly read raw data.
 
 ---
+# OCI Vault: Keys vs Secrets
 
-# Difference Between Encryption at Rest and Encryption in Transit
+## Overview
 
-| Encryption at Rest | Encryption in Transit |
-|---|---|
-| Protects stored data | Protects moving data |
-| Works on storage | Works during network transfer |
-| Example: Disk encryption | Example: HTTPS/SSL |
+In OCI Vault, there are two major components:
+
+1. **Keys (Master Encryption Keys)**
+2. **Secrets**
+
+Both are security-related services, but their purpose is completely different.
 
 ---
 
-# Steps to Configure Encryption at Rest Using OCI Vault
+# 1. Keys (Customer-Managed Keys)
 
-# Step 1: Create OCI Vault
+Keys are used for **encryption**.
 
-# Step 2: Create Encryption Key
+These keys are commonly assigned to:
+
+- Boot Volumes
+- Block Volumes
+- Object Storage Buckets
+- Databases
+- File Storage
+
+When a custom key is assigned, OCI uses that key instead of the Oracle-managed key.
+
+---
+
+## Example
+
+Create a key in OCI Vault:
+
+```text
+project-key
+```
+
+Assign it to:
+
+- Boot Volume
+- Block Volume
+- Object Storage Bucket
+
+Now OCI encrypts the resource using your custom Vault key.
+
+---
+
+## Primary Purpose
+
+### Data Encryption at Rest
+
+Used for:
+
+- Disk encryption
+- Storage encryption
+- Bucket encryption
+- Database encryption
+
+---
+
+# 2. Secrets
+
+Secrets are used to securely store sensitive values.
+
+Secrets can store:
+
+- Passwords
+- API Keys
+- Tokens
+- SSH Private Keys
+- Certificates
+- Database Credentials
+
+---
+
+## Example
+
+Application team has:
+
+```text
+DB Username: admin
+DB Password: MyPassword123
+```
+
+Storing passwords directly inside application code is a security risk.
+
+Instead, they store the password inside **OCI Vault Secrets**.
+
+---
+
+# Difference Between Keys and Secrets
+
+| Feature | Keys | Secrets |
+|---|---|---|
+| Purpose | Encrypt data | Store sensitive values |
+| Used For | Storage encryption | Passwords, API tokens |
+| Used By | OCI Services | Applications |
+| Example | Bucket encryption | DB password |
+| Data Stored | Encryption key material | Sensitive information |
+| Main Function | Encryption/Decryption | Secure secret storage |
+
+---
+
+# Real-World Examples
+
+## Case 1 — Storage Encryption
+
+Requirement:
+
+> "The bucket must use a customer-managed encryption key."
+
+### Solution
+
+- Create Vault Key
+- Assign key to Object Storage Bucket
+
+✅ Use **KEY**
+
+---
+
+## Case 2 — Application Password Storage
+
+Requirement:
+
+> "Store database password securely."
+
+### Solution
+
+- Create Vault Secret
+- Store password inside secret
+
+✅ Use **SECRET**
+
+---
+
+# How Secrets Work
+
+Secrets themselves are encrypted using Vault Keys.
+
+Architecture:
+
+```text
+Secret → Encrypted using Vault Key
+```
+
+This means:
+
+- Key provides encryption
+- Secret stores sensitive content
+
+---
+
+# OCI Vault Architecture
+
+```text
+Vault
+ ├── Keys
+ │     ├── bucket-key
+ │     ├── boot-volume-key
+ │
+ └── Secrets
+       ├── db-password
+       ├── api-token
+       ├── ssh-private-key
+```
+
+---
+
+# How to Create a Secret in OCI
+
+## Steps
+
+1. Open OCI Console
+2. Navigate to:
+   ```text
+   Security → Vault
+   ```
+3. Open your Vault
+4. Go to:
+   ```text
+   Resources → Secrets
+   ```
+5. Click:
+   ```text
+   Create Secret
+   ```
+
+---
+
+## Secret Configuration
+
+### Secret Name
+
+```text
+db-password
+```
+
+### Encryption Key
+
+Select the Vault Key that will encrypt the secret.
+
+### Secret Content
+
+```text
+MyPassword123
+```
+
+---
+
+# Application Team Usage
+
+## Use Vault Key When:
+
+- Encrypting Boot Volumes
+- Encrypting Block Volumes
+- Encrypting Buckets
+- Encrypting OCI resources
+
+---
+
+## Use Vault Secret When:
+
+- Storing passwords
+- Storing API keys
+- Storing tokens
+- Storing SSH keys
+- Storing certificates
+
+---
+
+# DevOps / Application Example
+
+A Kubernetes application needs:
+
+- Database password
+- API token
+
+Instead of hardcoding credentials in application code:
+
+- Store credentials in OCI Vault Secrets
+- Application fetches secrets securely using OCI SDK/CLI/API
+
+---
+
+# Interview Explanation
+
+```text
+OCI Vault Keys are used for encryption of OCI resources, while OCI Vault Secrets are used to securely store sensitive information such as passwords, API keys, and tokens.
+```
+
+---
+
+# Short Summary
+
+| Component | Purpose |
+|---|---|
+| Vault Key | Encrypt OCI resources |
+| Vault Secret | Store confidential data securely |
+
+---
+---
+---
+
+# Encryption at Rest vs Encryption in Transit
+
+## Overview
+
+Encryption protects data from unauthorized access.
+
+There are two major types of encryption:
+
+1. **Encryption at Rest**
+2. **Encryption in Transit**
+
+---
+
+# 1. Encryption at Rest
+
+Encryption at Rest means:
+
+> Data is encrypted while it is stored inside storage or disk.
+
+This protects stored data from unauthorized access if someone gains access to the physical storage.
+
+---
+
+## Where It Is Used
+
+- Boot Volumes
+- Block Volumes
+- Object Storage Buckets
+- Databases
+- File Storage
+
+---
+
+## OCI Example
+
+A Block Volume is encrypted using a Vault Key.
+
+Even if someone steals the disk/storage, they cannot read the data without the encryption key.
+
+---
+
+## Real-Life Example
+
+Think of a locked locker.
+
+- Data = valuables inside locker
+- Encryption key = locker key
+
+Even if someone reaches the locker, they still cannot open it.
+
+---
+
+## OCI Services Using Encryption at Rest
+
+- OCI Vault Keys
+- Block Volume Encryption
+- Bucket Encryption
+- Database Encryption
+
+---
+
+# 2. Encryption in Transit
+
+Encryption in Transit means:
+
+> Data is encrypted while traveling across a network.
+
+This protects data from hackers during communication between systems.
+
+---
+
+## Where It Is Used
+
+- Browser to Website
+- Application to Database
+- API Communication
+- SSH Connections
+- HTTPS Traffic
+
+---
+
+## OCI Example
+
+When a user uploads a file to Object Storage using HTTPS:
+
+```text
+User → HTTPS → OCI Object Storage
+```
+
+Data travels in encrypted format across the internet.
+
+---
+
+## Real-Life Example
+
+Think of sending a sealed envelope through courier service.
+
+Even if someone intercepts the package during delivery, they cannot read the content.
+
+---
+
+# Common Technologies Used
+
+| Encryption Type | Common Technology |
+|---|---|
+| Encryption at Rest | AES-256 |
+| Encryption in Transit | TLS / SSL / HTTPS |
+
+---
+
+# Key Difference
+
+| Feature | Encryption at Rest | Encryption in Transit |
+|---|---|---|
+| Protects Data | While stored | While moving |
+| Used In | Storage systems | Network communication |
+| Example | Encrypted bucket | HTTPS website |
+| OCI Example | Block Volume Encryption | HTTPS API calls |
+
+---
+
+# Simple End-to-End Example
+
+## Scenario
+
+A user uploads a file to OCI Object Storage.
+
+### Step 1 — During Upload
+
+```text
+Laptop → HTTPS → OCI Bucket
+```
+
+✅ Encryption in Transit
+
+Data is protected while moving through the internet.
+
+---
+
+### Step 2 — After Upload
+
+```text
+File Stored Inside Bucket
+```
+
+✅ Encryption at Rest
+
+Data is protected while stored in OCI storage.
+
+---
+
+# Interview Explanation
+
+```text
+Encryption at Rest protects stored data using storage-level encryption, while Encryption in Transit protects data while it is moving across a network using protocols such as HTTPS/TLS.
+```
 
 
 
