@@ -357,6 +357,220 @@ Now you can see Key is created (myapp-dev-vault-keys)
 
 <img width="1587" height="607" alt="image" src="https://github.com/user-attachments/assets/8f1d9afd-a33d-4725-909d-78373ad2e269" />
 
+# OCI Vault: Software-Protected Keys vs HSM-Protected Keys
+
+## Overview
+
+When creating a key in OCI Vault, OCI provides two protection modes:
+
+1. **Software-Protected Keys**
+2. **HSM-Protected Keys**
+
+These protection modes define **where and how the encryption keys are protected and stored**.
+
+---
+
+# 1. Software-Protected Keys
+
+Software-Protected Keys are protected using software-based security mechanisms.
+
+The key material is stored and protected by software within OCI infrastructure.
+
+---
+
+## Features
+
+- Lower cost
+- Faster provisioning
+- Suitable for most workloads
+- Easier to use
+- Good for development and general production environments
+
+---
+
+## Common Use Cases
+
+- Object Storage encryption
+- Block Volume encryption
+- Boot Volume encryption
+- General application encryption
+- Test/Dev environments
+
+---
+
+## Example
+
+A company wants to encrypt:
+
+- OCI Buckets
+- Boot Volumes
+- Block Volumes
+
+without strict compliance requirements.
+
+✅ Use **Software-Protected Key**
+
+---
+
+## Advantages
+
+- Cost-effective
+- Easy deployment
+- Good performance
+- Suitable for standard security requirements
+
+---
+
+## Limitation
+
+Security level is lower compared to dedicated hardware security modules (HSMs).
+
+---
+
+# 2. HSM-Protected Keys
+
+HSM stands for:
+
+```text
+Hardware Security Module
+```
+
+HSM-Protected Keys are stored inside dedicated tamper-resistant hardware devices.
+
+The key material never leaves the HSM hardware.
+
+---
+
+## Features
+
+- Highest security level
+- Hardware-based protection
+- FIPS 140-2 Level 3 certified
+- Designed for highly sensitive workloads
+- Used for strict compliance and regulatory requirements
+
+---
+
+## Common Use Cases
+
+- Banking systems
+- Financial applications
+- Government workloads
+- Healthcare systems
+- PCI-DSS compliance
+- Highly sensitive enterprise applications
+
+---
+
+## Example
+
+A banking application stores highly sensitive customer financial data and must meet compliance standards.
+
+✅ Use **HSM-Protected Key**
+
+---
+
+## Advantages
+
+- Very high security
+- Hardware isolation
+- Strong compliance support
+- Tamper-resistant protection
+
+---
+
+## Limitation
+
+- Higher cost
+- Slightly more complex management
+
+---
+
+# Main Difference
+
+| Feature | Software-Protected Key | HSM-Protected Key |
+|---|---|---|
+| Protection Type | Software-based | Hardware-based |
+| Security Level | Standard | Very High |
+| Cost | Lower | Higher |
+| Compliance Support | Basic | Advanced |
+| Performance | Faster provisioning | Slightly slower |
+| Best For | General workloads | Sensitive workloads |
+| Key Storage | OCI software layer | Dedicated HSM hardware |
+
+---
+
+# Real-World Analogy
+
+## Software-Protected Key
+
+Like storing valuables in a secure application locker protected by software security.
+
+---
+
+## HSM-Protected Key
+
+Like storing valuables inside a highly secure physical bank vault with hardware protection and tamper detection.
+
+---
+
+# OCI Recommendation
+
+## Use Software-Protected Keys When:
+
+- Standard encryption is enough
+- Cost optimization is important
+- General workloads
+- Learning and testing environments
+- Normal enterprise applications
+
+---
+
+## Use HSM-Protected Keys When:
+
+- Compliance is required
+- Financial or healthcare data is involved
+- Maximum security is needed
+- Enterprise security policies require HSM
+
+---
+
+# OCI Console Steps
+
+## While Creating a Key
+
+```text
+Security → Vault → Master Encryption Keys → Create Key
+```
+
+Under:
+
+```text
+Protection Mode
+```
+
+You will see:
+
+- Software
+- HSM
+
+---
+
+# Interview Explanation
+
+```text
+Software-Protected Keys are protected using OCI software-based security mechanisms, while HSM-Protected Keys are stored inside dedicated Hardware Security Modules for higher security and compliance requirements.
+```
+
+---
+
+# Short Summary
+
+| Key Type | Best Use |
+|---|---|
+| Software-Protected Key | General encryption workloads |
+| HSM-Protected Key | Highly sensitive and regulated workloads |
+
 
 
 
