@@ -359,13 +359,5 @@ Now you can see Key is created (myapp-dev-vault-keys)
 
 
 
-## Step 3: Store Secret
-Add password/API key as a secret.
 
-## Step 4: Configure IAM Policy
-Grant access permissions.
 
-## Step 5: Application Accesses Secret
-Application securely retrieves secret.
-
----
