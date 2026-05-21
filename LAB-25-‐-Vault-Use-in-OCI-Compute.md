@@ -552,6 +552,396 @@ Software-Protected Keys are protected using OCI software-based security mechanis
 | HSM-Protected Key | Highly sensitive and regulated workloads |
 
 
+# OCI Vault – Key Shape Algorithms (AES vs RSA vs ECDSA)
+
+## Overview
+
+When creating a key in :contentReference[oaicite:0]{index=0} Vault, we choose:
+
+- **Protection Mode**
+  - Software
+  - HSM
+
+and also choose the **Key Shape Algorithm**.
+
+The key shape algorithm defines:
+- how the key works,
+- whether it is symmetric or asymmetric,
+- and what operations it supports.
+
+---
+
+# 1. AES (Symmetric Key)
+
+## Definition
+
+**AES (Advanced Encryption Standard)** is a **symmetric key algorithm**.
+
+It uses:
+- the **same key** for encryption
+- and the **same key** for decryption.
+
+---
+
+## OCI Description
+
+```text
+AES (Symmetric Key) – Used for Encrypt and Decrypt
+```
+
+---
+
+## How It Works
+
+```text
+Plain Data
+   ↓
+Encrypt using AES Key
+   ↓
+Encrypted Ciphertext
+   ↓
+Decrypt using SAME AES Key
+   ↓
+Original Data
+```
+
+---
+
+## Main Purpose in OCI
+
+AES keys are mainly used for:
+
+- Encrypting block volumes
+- Encrypting object storage
+- Encrypting boot volumes
+- Encrypting databases
+- Encrypting secrets/data at rest
+
+---
+
+## OCI Real-Time Example
+
+### Example 1 – Encrypt Boot Volume
+
+When you enable:
+
+```text
+Encrypt Boot Volume using Customer Managed Key
+```
+
+OCI uses an **AES symmetric key** to:
+- encrypt the boot volume
+- and decrypt it when the instance starts.
+
+---
+
+### Example 2 – Encrypt Object Storage
+
+If sensitive files are stored in Object Storage:
+
+```text
+Documents → Encrypted using AES key
+```
+
+OCI automatically decrypts the files when authorized users access them.
+
+---
+
+## When to Use AES in OCI
+
+Use AES when:
+
+- You need fast encryption/decryption
+- You want to protect stored data
+- You are encrypting large amounts of data
+- You need encryption at rest
+
+---
+
+## Advantages
+
+- Very fast
+- Best for storage encryption
+- Efficient for large data
+- Most commonly used in OCI Vault
+
+---
+
+## Limitation
+
+Same key is used for:
+- encryption
+- decryption
+
+So the key must be protected carefully.
+
+---
+
+# 2. RSA (Asymmetric Key)
+
+## Definition
+
+**RSA** is an **asymmetric key algorithm**.
+
+It uses:
+- one **Public Key**
+- one **Private Key**
+
+---
+
+## OCI Description
+
+```text
+RSA (Asymmetric Key) – Used for Encrypt, Decrypt, Sign, and Verify
+```
+
+---
+
+## How It Works
+
+### Encryption Flow
+
+```text
+Public Key → Encrypt Data
+Private Key → Decrypt Data
+```
+
+### Digital Signature Flow
+
+```text
+Private Key → Sign
+Public Key → Verify
+```
+
+---
+
+## Main Purpose in OCI
+
+RSA keys are commonly used for:
+
+- Secure communication
+- API authentication
+- Digital signatures
+- SSL/TLS certificates
+- Encrypting small sensitive data
+- Identity verification
+
+---
+
+## OCI Real-Time Example
+
+### Example 1 – API Request Signing
+
+When OCI CLI or SDK sends API requests:
+
+```text
+Private RSA Key → Signs request
+OCI → Verifies using Public Key
+```
+
+This confirms:
+- the request is authentic
+- and not modified.
+
+---
+
+### Example 2 – Secure Data Sharing
+
+Suppose:
+- Application A wants to send secure data to Application B.
+
+Flow:
+
+```text
+Application B shares Public Key
+Application A encrypts data using Public Key
+Application B decrypts using Private Key
+```
+
+---
+
+## When to Use RSA in OCI
+
+Use RSA when:
+
+- Secure key exchange is needed
+- Digital signatures are required
+- Authentication is needed
+- Public/private key architecture is required
+
+---
+
+## Advantages
+
+- Very secure
+- Supports encryption + signatures
+- Ideal for authentication
+
+---
+
+## Limitation
+
+- Slower than AES
+- Not efficient for encrypting very large data
+
+---
+
+# 3. ECDSA (Elliptic Curve Digital Signature Algorithm)
+
+## Definition
+
+**ECDSA** is an **asymmetric algorithm** mainly used for:
+
+- Digital Signatures
+- Signature Verification
+
+It does **NOT** perform encryption/decryption like RSA.
+
+---
+
+## OCI Description
+
+```text
+ECDSA (Asymmetric Key) – Used for Sign and Verify
+```
+
+---
+
+## How It Works
+
+```text
+Private ECDSA Key → Sign Data
+Public ECDSA Key → Verify Signature
+```
+
+---
+
+## Main Purpose in OCI
+
+ECDSA is mainly used for:
+
+- Digital signatures
+- Certificate signing
+- Identity verification
+- High-security lightweight cryptography
+
+---
+
+## OCI Real-Time Example
+
+### Example 1 – Certificate Signing
+
+A service signs certificates using:
+
+```text
+ECDSA Private Key
+```
+
+Other systems verify using:
+
+```text
+ECDSA Public Key
+```
+
+---
+
+### Example 2 – Secure Authentication
+
+Modern lightweight secure systems may use ECDSA because:
+- it provides strong security
+- with smaller key size.
+
+---
+
+## When to Use ECDSA in OCI
+
+Use ECDSA when:
+
+- Only signing and verification are needed
+- High performance with strong security is required
+- Lightweight cryptography is preferred
+
+---
+
+## Advantages
+
+- Smaller key size
+- Faster than RSA for signatures
+- Strong security
+- Efficient performance
+
+---
+
+## Limitation
+
+- Cannot encrypt/decrypt data directly
+- Mainly used only for digital signatures
+
+---
+
+# Difference Between AES vs RSA vs ECDSA
+
+| Feature | AES | RSA | ECDSA |
+|---|---|---|---|
+| Key Type | Symmetric | Asymmetric | Asymmetric |
+| Keys Used | Same key | Public + Private | Public + Private |
+| Encrypt | Yes | Yes | No |
+| Decrypt | Yes | Yes | No |
+| Sign | No | Yes | Yes |
+| Verify | No | Yes | Yes |
+| Speed | Very Fast | Slower | Faster than RSA |
+| Best For | Data Encryption | Secure Communication | Digital Signatures |
+| OCI Common Usage | Volume/Object Encryption | API Signing/Auth | Certificate Signing |
+
+---
+
+# Simple OCI Usage Summary
+
+| OCI Scenario | Recommended Key |
+|---|---|
+| Encrypt Boot Volume | AES |
+| Encrypt Block Volume | AES |
+| Encrypt Object Storage | AES |
+| Encrypt Database | AES |
+| OCI API Request Signing | RSA |
+| SSL/TLS Authentication | RSA |
+| Digital Signature | RSA / ECDSA |
+| Lightweight Secure Signing | ECDSA |
+
+---
+
+# Final Quick Summary
+
+## AES
+
+```text
+Symmetric key
+Used for Encrypt + Decrypt
+Best for storage/data encryption
+Most commonly used in OCI Vault
+```
+
+---
+
+## RSA
+
+```text
+Asymmetric key
+Used for Encrypt + Decrypt + Sign + Verify
+Best for authentication and secure communication
+```
+
+---
+
+## ECDSA
+
+```text
+Asymmetric key
+Used only for Sign + Verify
+Best for lightweight high-security digital signatures
+```
+
+
 
 
 
