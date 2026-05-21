@@ -1,342 +1,276 @@
-# Heterogeneous Keys Per Vault vs Homogeneous Keys Per Vault in OCI
+# Heterogeneous Key Pair vs Homogeneous Key Pair
 
-# Introduction
+## Introduction
 
-In Oracle Cloud Infrastructure (OCI) Vault, encryption keys are used to secure sensitive resources such as Block Volumes, Boot Volumes, Object Storage, Databases, and more.
+In cryptography and cloud security, key pairs are used for encryption, decryption, signing, and authentication.
 
-While managing keys inside a Vault, organizations can choose different approaches for how keys are created and used.
+Key pairs are mainly categorized into:
 
-Two important concepts are:
-
-1. Heterogeneous Keys Per Vault
-2. Homogeneous Keys Per Vault
-
-These approaches define whether the Vault contains different types of keys or similar types of keys.
+1. Homogeneous Key Pair  
+2. Heterogeneous Key Pair  
 
 ---
 
-# What are Homogeneous Keys Per Vault?
+# Homogeneous Key Pair
 
 ## Definition
 
-Homogeneous Keys Per Vault means:
+A **Homogeneous Key Pair** means the same cryptographic algorithm family is used on both sides.
 
-> All keys inside the Vault are of the same type, same algorithm, and usually used for similar workloads.
+### Examples
+- RSA Public Key + RSA Private Key
+- ECC Public Key + ECC Private Key
 
-Example:
-- All AES-256 symmetric keys
-- All RSA keys
-- All keys created for Block Volume encryption only
-
----
-
-# Characteristics of Homogeneous Keys
-
-- Same encryption algorithm
-- Same key type
-- Consistent security configuration
-- Easier management
-- Standardized security policy
+Both keys belong to the same algorithm family.
 
 ---
 
-# Example of Homogeneous Vault
+## Example
 
-| Key Name | Key Type | Usage |
-|---|---|---|
-| Block-Key-1 | AES | Block Volume |
-| Block-Key-2 | AES | Boot Volume |
-| Block-Key-3 | AES | Object Storage |
+### RSA Homogeneous Key Pair
 
-All keys use:
-- Same algorithm (AES)
-- Similar encryption configuration
-
----
-
-# Use Cases of Homogeneous Keys
-
-Homogeneous Vaults are commonly used when:
-
-- Organization follows strict standardization
-- All workloads require same encryption method
-- Security policies are uniform
-- Simpler administration is needed
-
----
-
-# Benefits of Homogeneous Keys
-
-| Benefit | Description |
+| Component | Type |
 |---|---|
-| Easy Management | Similar keys are easier to monitor |
-| Consistency | Standardized encryption policies |
-| Simplified Auditing | Security audits become easier |
-| Predictable Security | Uniform encryption behavior |
+| Public Key | RSA |
+| Private Key | RSA |
 
 ---
 
-# Limitations of Homogeneous Keys
+## Workflow
+
+```text
+User Data
+   ↓
+Encrypt using RSA Public Key
+   ↓
+Encrypted Data
+   ↓
+Decrypt using RSA Private Key
+   ↓
+Original Data
+```
+
+---
+
+## Characteristics
+
+- Same algorithm family is used
+- Easier compatibility
+- Simpler implementation
+- Common in traditional encryption systems
+- Easier key management
+
+---
+
+## Advantages
+
+- Simple architecture
+- Better interoperability
+- Easy troubleshooting
+- Standardized security model
+
+---
+
+## Disadvantages
 
 - Less flexibility
-- Difficult to support mixed workloads
-- May not fit different application requirements
+- Single algorithm dependency
+- Performance optimization is limited
 
 ---
 
-# What are Heterogeneous Keys Per Vault?
+## Real-World Example
+
+### SSH Authentication
+
+When an SSH server uses:
+
+- RSA Public Key
+- RSA Private Key
+
+This is called a **Homogeneous Key Pair** setup.
+
+---
+
+# Heterogeneous Key Pair
 
 ## Definition
 
-Heterogeneous Keys Per Vault means:
+A **Heterogeneous Key Pair** means different cryptographic algorithms are combined together.
 
-> The Vault contains multiple types of keys with different algorithms, configurations, or purposes.
+### Examples
+- AES + RSA
+- ECC + RSA
+- AES encryption + RSA key wrapping
 
-Example:
-- AES symmetric keys
-- RSA asymmetric keys
-- Different key lengths
-- Keys for different OCI services
-
----
-
-# Characteristics of Heterogeneous Keys
-
-- Multiple key types
-- Different algorithms
-- Flexible encryption design
-- Supports multiple workloads
-- Different security requirements
+Different algorithms are used for different purposes.
 
 ---
 
-# Example of Heterogeneous Vault
+## Example
 
-| Key Name | Key Type | Usage |
+### RSA + AES Hybrid Encryption
+
+| Operation | Algorithm |
+|---|---|
+| Data Encryption | AES |
+| Key Protection | RSA |
+
+---
+
+## Workflow
+
+### Sender Side
+
+```text
+Plain Text Data
+      ↓
+Encrypt Data using AES Symmetric Key
+      ↓
+Encrypted Data
+      ↓
+Encrypt AES Key using RSA Public Key
+      ↓
+Secure Transmission
+```
+
+### Receiver Side
+
+```text
+Receive Encrypted AES Key
+        ↓
+Decrypt AES Key using RSA Private Key
+        ↓
+Use AES Key to Decrypt Data
+        ↓
+Original Data
+```
+
+---
+
+## Characteristics
+
+- Multiple algorithms are combined
+- Provides flexibility
+- Optimizes performance and security
+- Common in enterprise and cloud security
+
+---
+
+## Advantages
+
+- Strong layered security
+- Better performance optimization
+- Flexible architecture
+- Suitable for cloud environments
+
+---
+
+## Disadvantages
+
+- Complex implementation
+- Harder key management
+- More operational overhead
+- Requires compatibility planning
+
+---
+
+# Practical OCI Example
+
+# Homogeneous Example in OCI
+
+## Scenario
+
+Using only RSA keys in:
+
+- OCI Vault
+- Compute SSH Access
+- API Signing
+
+---
+
+## Flow
+
+```text
+RSA Public Key
+      ↓
+Encrypt / Verify
+      ↓
+RSA Private Key
+      ↓
+Decrypt / Sign
+```
+
+---
+
+# Heterogeneous Example in OCI
+
+## Scenario
+
+OCI Block Volume Encryption
+
+| Function | Algorithm |
+|---|---|
+| Volume Data Encryption | AES-256 |
+| Master Key Protection | RSA / HSM |
+
+---
+
+## Explanation
+
+- Data is encrypted using fast AES symmetric encryption
+- AES key is protected using RSA or HSM-backed master keys
+- This combines speed and strong security
+
+This is called a **Heterogeneous Cryptographic Design**.
+
+---
+
+# Main Difference Table
+
+| Feature | Homogeneous Key Pair | Heterogeneous Key Pair |
 |---|---|---|
-| Block-Key | AES | Block Volume Encryption |
-| API-Key | RSA | API Signing |
-| DB-Key | AES | Database Encryption |
-| SSL-Key | RSA | Certificates |
-
-This Vault contains:
-- Multiple algorithms
-- Multiple security purposes
-
----
-
-# Use Cases of Heterogeneous Keys
-
-Heterogeneous Vaults are used when:
-
-- Organization manages multiple applications
-- Different services require different encryption types
-- Flexible security architecture is needed
-- Enterprise environments support mixed workloads
+| Algorithms Used | Same | Different |
+| Complexity | Low | High |
+| Flexibility | Limited | High |
+| Performance Optimization | Moderate | Better |
+| Security Layers | Single | Multiple |
+| Common Usage | Basic systems | Enterprise & Cloud systems |
+| Example | RSA + RSA | AES + RSA |
 
 ---
 
-# Benefits of Heterogeneous Keys
+# Simple One-Line Difference
 
-| Benefit | Description |
-|---|---|
-| Flexibility | Supports multiple encryption needs |
-| Multi-Service Support | Different OCI services can use different keys |
-| Better Scalability | Easier for enterprise expansion |
-| Advanced Security Architecture | Allows customized encryption strategies |
+## Homogeneous Key Pair
+Same cryptographic algorithm is used.
 
----
-
-# Limitations of Heterogeneous Keys
-
-- More complex management
-- Security auditing becomes harder
-- Requires careful access control management
+## Heterogeneous Key Pair
+Multiple cryptographic algorithms are combined.
 
 ---
 
-# Difference Between Homogeneous and Heterogeneous Keys
+# Interview Answers
 
-| Feature | Homogeneous Keys | Heterogeneous Keys |
-|---|---|---|
-| Key Types | Same | Different |
-| Algorithms | Same | Multiple |
-| Flexibility | Low | High |
-| Management | Easy | Complex |
-| Use Case | Standard workloads | Mixed enterprise workloads |
-| Security Configuration | Uniform | Customized |
+## What is Homogeneous Key Pair?
+
+A homogeneous key pair uses the same cryptographic algorithm family for both public and private keys, such as RSA public key and RSA private key.
 
 ---
 
-# Practical Steps in OCI Console
+## What is Heterogeneous Key Pair?
 
-# Create Homogeneous Keys Per Vault
-
-## Step 1: Open OCI Console
-
-- Login to OCI Console
-- Open:
-  
-```text
-Identity & Security → Vault
-```
-
----
-
-## Step 2: Create or Open Vault
-
-- Create a Vault or open existing Vault
-
----
-
-## Step 3: Create Keys
-
-- Click:
-  
-```text
-Master Encryption Keys → Create Key
-```
-
----
-
-## Step 4: Configure Same Type Keys
-
-Example configuration:
-
-| Setting | Value |
-|---|---|
-| Algorithm | AES |
-| Key Shape | 256-bit |
-| Protection Mode | HSM |
-
-Create multiple keys with same configuration.
-
----
-
-## Result
-
-All keys inside the Vault become homogeneous because:
-- Same algorithm
-- Same key type
-- Same configuration
-
----
-
-# Create Heterogeneous Keys Per Vault
-
-## Step 1: Open OCI Vault
-
-```text
-Identity & Security → Vault
-```
-
----
-
-## Step 2: Open Existing Vault
-
-Open any Vault.
-
----
-
-## Step 3: Create Different Types of Keys
-
-Create keys with different configurations.
-
-### Example 1
-
-| Setting | Value |
-|---|---|
-| Algorithm | AES |
-| Key Shape | 256-bit |
-
----
-
-### Example 2
-
-| Setting | Value |
-|---|---|
-| Algorithm | RSA |
-| Key Shape | 2048-bit |
-
----
-
-### Example 3
-
-| Setting | Value |
-|---|---|
-| Algorithm | RSA |
-| Key Shape | 4096-bit |
-
----
-
-## Result
-
-The Vault becomes heterogeneous because:
-- Different algorithms
-- Different key shapes
-- Different encryption purposes
-
----
-
-# Real-Time Enterprise Example
-
-## Banking Environment
-
-A bank may use:
-
-| Service | Key Type |
-|---|---|
-| Database Encryption | AES |
-| API Authentication | RSA |
-| SSL Certificates | RSA |
-| Storage Encryption | AES |
-
-This is a heterogeneous Vault setup because multiple key types are used together.
-
----
-
-# Professional Industry Usage
-
-## Homogeneous Vaults
-
-Used in:
-- Small organizations
-- Standardized cloud environments
-- Simple security architectures
-
----
-
-## Heterogeneous Vaults
-
-Used in:
-- Large enterprises
-- Banking systems
-- Government cloud
-- Multi-application environments
-- Hybrid cloud architectures
-
----
-
-# Best Practice Recommendation
-
-| Scenario | Recommended Approach |
-|---|---|
-| Simple environment | Homogeneous Keys |
-| Enterprise workloads | Heterogeneous Keys |
-| Compliance-heavy systems | Heterogeneous Keys |
-| Easy management required | Homogeneous Keys |
+A heterogeneous key pair combines different cryptographic algorithms together, such as AES for data encryption and RSA for key protection.
 
 ---
 
 # Conclusion
 
-Homogeneous and Heterogeneous Keys Per Vault are two approaches for organizing encryption keys inside OCI Vault.
+Homogeneous key pairs are simple and easy to manage.
 
-- Homogeneous Vaults use similar keys for consistency and simplicity.
-- Heterogeneous Vaults use multiple key types for flexibility and enterprise-scale security.
+Heterogeneous key pairs provide:
+- Better flexibility
+- Layered security
+- Better performance optimization
 
-Choosing the correct approach depends on:
-- Security requirements
-- Application architecture
-- Compliance needs
-- Operational complexity
+Modern cloud platforms like Oracle Cloud Infrastructure commonly use heterogeneous cryptographic architectures for secure and efficient encryption systems.
