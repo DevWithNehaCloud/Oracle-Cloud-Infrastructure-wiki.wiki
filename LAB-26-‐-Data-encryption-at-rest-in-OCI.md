@@ -53,6 +53,9 @@ Authorized User Decrypts Data
 
 ---
 
+<img width="957" height="637" alt="image" src="https://github.com/user-attachments/assets/b5a9f411-0187-4a61-889e-11b648563006" />
+
+
 # Types of Encryption Keys Used
 
 # 1. Oracle Managed Key
