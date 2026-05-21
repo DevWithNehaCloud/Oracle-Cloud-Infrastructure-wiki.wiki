@@ -556,7 +556,7 @@ Software-Protected Keys are protected using OCI software-based security mechanis
 
 ## Overview
 
-When creating a key in :contentReference[oaicite:0]{index=0} Vault, we choose:
+When creating a key in Vault, we choose:
 
 - **Protection Mode**
   - Software
