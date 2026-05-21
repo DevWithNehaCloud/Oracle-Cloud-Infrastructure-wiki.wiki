@@ -535,26 +535,6 @@ Like storing valuables inside a highly secure physical bank vault with hardware 
 
 ---
 
-# OCI Console Steps
-
-## While Creating a Key
-
-```text
-Security → Vault → Master Encryption Keys → Create Key
-```
-
-Under:
-
-```text
-Protection Mode
-```
-
-You will see:
-
-- Software
-- HSM
-
----
 
 # Interview Explanation
 
