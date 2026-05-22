@@ -217,29 +217,21 @@ Developers group can manage secrets in Security compartment.
 
 ---
 
-# Common Use Cases of OCI Vault
+## Common Use Cases of OCI Vault
 
-# 1. Database Password Protection
+### 1. Database Password Protection
 Store DB passwords securely.
 
----
-
-# 2. API Key Management
+### 2. API Key Management
 Protect API credentials.
 
----
-
-# 3. Boot Volume Encryption
+### 3. Boot Volume Encryption
 Encrypt OCI storage volumes.
 
----
-
-# 4. Kubernetes Secret Management
+### 4. Kubernetes Secret Management
 Secure container application credentials.
 
----
-
-# 5. DevOps Pipelines
+### 5. DevOps Pipelines
 Store CI/CD secrets safely.
 
 ---
