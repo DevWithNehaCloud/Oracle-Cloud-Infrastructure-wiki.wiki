@@ -255,6 +255,55 @@ Owner = Neha
 
 > OCI Tags are metadata labels attached to cloud resources for organization, cost tracking, automation, and governance. OCI provides two types of tags: Defined Tags and Free-form Tags. Defined Tags are namespace-based and standardized, while Free-form Tags are flexible key-value pairs.
 
+# Difference Between Tag Namespace and Tags
+
+| Feature | Tag Namespace | Tags |
+|---|---|---|
+| Purpose | Container for tags | Metadata attached to resources |
+| Level | Higher-level grouping | Actual tagging information |
+| Contains | Multiple tags | Key-value pair |
+| Used For | Organization and governance | Resource tracking and management |
+| Example | Finance | Environment = Production |
+
+---
+
+# Example
+
+## Tag Namespace
+
+```text
+Operations
+```
+
+## Tags
+
+```text
+Environment = PROD
+Owner = Neha
+```
+
+## Final Result
+
+```text
+Operations.Environment = PROD
+Operations.Owner = Neha
+```
+
+---
+
+# Simple Understanding
+
+- **Tag Namespace** = Folder
+- **Tags** = Labels inside the folder
+
+---
+
+# Short Interview Answer
+
+> A Tag Namespace is a container used to organize related tags, while Tags are key-value metadata labels attached to OCI resources for tracking, management, and cost monitoring.
+
+
+
 
 Steps to Create Tag Namespaces
 1. Click on burger menu navigate to Governance & Administration and select the option Tag Namespaces
