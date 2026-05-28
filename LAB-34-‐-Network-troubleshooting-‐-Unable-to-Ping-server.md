@@ -88,16 +88,32 @@ Navigate to the custom Security List (SL) and add the required ingress rule.
 
 14. Now, let's try reconnecting using PuTTY. As shown below, the connectivity is working successfully.
 
+<img width="813" height="511" alt="image" src="https://github.com/user-attachments/assets/2eef0dd7-7880-44ac-b945-0472991e249a" />
+
+
 15. Let's try to ping Google. As shown below, the request is failing because only inbound traffic has been allowed, while outbound traffic is still blocked.
+
+<img width="816" height="517" alt="image" src="https://github.com/user-attachments/assets/449a3442-a863-46e2-a4f5-2a173092acce" />
 
 
 16. Now, let's add an egress rule to allow outgoing traffic.
 
 Set the Destination CIDR to `0.0.0.0/0` to allow traffic to all IP addresses, and select the ICMP protocol to permit ping traffic.
 
+<img width="1590" height="742" alt="image" src="https://github.com/user-attachments/assets/44005eb1-d9f8-4592-b8aa-5bb2fbf0d3f8" />
+
+<img width="1918" height="750" alt="image" src="https://github.com/user-attachments/assets/633f2dc2-19f0-44ac-a0fd-96fedcb61473" />
+
+
 17. Now, let's try pinging Google again. As shown below, the connectivity is working successfully. However, some packet loss can be observed because the network connection was temporarily interrupted when outbound traffic was blocked.
 
+<img width="817" height="518" alt="image" src="https://github.com/user-attachments/assets/89de3bad-9b87-4f05-b52f-2669fd86a82b" />
+
+
 18. Now, let's try pinging again. As shown below, there is no packet loss because outbound traffic is already allowed, resulting in uninterrupted network connectivity.
+
+<img width="1660" height="908" alt="image" src="https://github.com/user-attachments/assets/af9b5e28-6b84-4963-b650-d165b2733808" />
+
 
 
 
