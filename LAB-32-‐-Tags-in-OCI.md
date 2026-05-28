@@ -305,6 +305,38 @@ Steps to Create Tags
 
 <img width="1597" height="817" alt="image" src="https://github.com/user-attachments/assets/bab274fc-7ec3-4ef4-8665-bc29222c8ab2" />
 
+# Steps to Attach Tags to OCI Resources
+
+
+1. Navigate to the compute-instances and click on the instance that you created then click on the Tags option then click on Add
+
+<img width="1601" height="722" alt="image" src="https://github.com/user-attachments/assets/7487864e-f11c-4ca5-b3d3-e46c92533654" />
+
+2. Select the namespace tag key and value which you have created and click on Add tags
+
+<img width="1532" height="750" alt="image" src="https://github.com/user-attachments/assets/943f67c5-ab48-4fa5-a574-69bc9e60dbb7" />
+
+<img width="1601" height="752" alt="image" src="https://github.com/user-attachments/assets/6734e70e-54e8-45eb-9930-f85f5b38a794" />
+
+Now you can see that this instance has been tagged under the **Prod** team and with the owner name **Neha**. In the future, if we need to perform cost tracking or identify services created by owner Neha, we can easily filter and track those resources using tags.
+
+Now let's attach tags to another OCI service called **Block Volume**.
+
+<img width="1602" height="753" alt="image" src="https://github.com/user-attachments/assets/956721d7-8af5-4804-9be9-8f8870bcc691" />
+
+<img width="1537" height="753" alt="image" src="https://github.com/user-attachments/assets/cc7b3052-3723-47b3-97db-c44271879094" />
+
+<img width="1597" height="760" alt="image" src="https://github.com/user-attachments/assets/0847285c-7a37-4966-be3c-4ab57616467b" />
+
+Now the Block Volume has also been tagged with the application owner details, where the owner name is set to **Mallory**. Using these tags, we can easily filter and identify resources associated with the owner, perform cost tracking, and manage related services more efficiently.
+
+
+
+
+
+
+ 
+
 
 
 
