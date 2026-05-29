@@ -18,7 +18,7 @@ Compartment | Select your compartment
 </html>
 
 Steps to create security list
-1. Go to VCN and click on security list
+1. Go to Networking click on VCN select the network compartment and click on security option
 
 <img width="1918" height="530" alt="image" src="https://github.com/user-attachments/assets/cab34d00-1a06-4657-b8d0-7f627579cc41" />
 
