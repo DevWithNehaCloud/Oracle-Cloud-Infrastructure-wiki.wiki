@@ -32,13 +32,13 @@ Steps to create security list
 
 <img width="1918" height="753" alt="image" src="https://github.com/user-attachments/assets/5e5ac691-206d-4b85-86cc-2dcb29d00d22" />
 
-3. A custom SL has been created
+3. A custom Security List (SL) has been created successfully.
 
 <img width="1590" height="752" alt="image" src="https://github.com/user-attachments/assets/dfbe8e25-8a56-42d8-b26a-423daf77843c" />
 
-4. Now add custom SL and remove default SL from public subnet
+4. Now attach the custom Security List (SL) to the public subnet and remove the default Security List. This helps avoid conflicts, as the subnet may otherwise have multiple security rules applied and it can become unclear which rules are allowing or blocking the traffic. Using only the required custom Security List makes the network configuration cleaner and easier to manage.
 
-Under Hub Network go to subnet tab and select the option Public Subnet Hub-Network
+Under the Hub Network, go to the Subnets tab and select the subnet named Public Subnet Hub-Network
 
 <img width="1592" height="762" alt="image" src="https://github.com/user-attachments/assets/eda25908-aa77-4a7a-85e8-059d6c0ab0b9" />
 
