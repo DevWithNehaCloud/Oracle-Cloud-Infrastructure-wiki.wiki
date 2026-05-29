@@ -75,6 +75,30 @@ Now the ping command is working successfully, which means the instances can comm
 
 ## Now We will perform a Telnet test from bastion-server to bastion-test-server to verify private connectivity and confirm that the required application port is reachable.
 
+1. Let's try to perform a Telnet test on {target_server_ip} to check port connectivity. As we can see, the connection fails because the required ingress rule has not been added yet to allow inbound traffic on that port.
+
+
+<img width="551" height="67" alt="image" src="https://github.com/user-attachments/assets/c0bdc931-558d-41cb-8147-2e4b71e531fb" />
+
+2. Let's add an ingress rule by specifying the source CIDR as the source server IP and allowing the TCP protocol on destination port 22 to permit SSH connectivity.
+
+<img width="1918" height="753" alt="image" src="https://github.com/user-attachments/assets/871578ba-bfae-4024-9776-986a03749b7c" />
+
+3. We can see the connection still does not work because the target IP has not been allowed in the egress rule. Outbound traffic from the source instance must also be permitted, 
+
+<img width="602" height="65" alt="image" src="https://github.com/user-attachments/assets/53a1c484-a50f-4071-845d-d70cc0886a0a" />
+
+so let's add the target IP to the egress rule.
+
+<img width="1918" height="752" alt="image" src="https://github.com/user-attachments/assets/f8e1e897-d674-4fe7-bd2d-9caefce4e10f" />
+
+4. Now we can see that the Telnet command works successfully using the target IP, which validates both the IP reachability and port connectivity.
+
+<img width="752" height="131" alt="image" src="https://github.com/user-attachments/assets/cf589f6e-7bb1-4fdd-bf85-3e452f8ac753" />
+
+
+
+
 
 
 
