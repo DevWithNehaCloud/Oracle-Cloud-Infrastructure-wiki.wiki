@@ -100,6 +100,28 @@ Public Subnet → Custom Route Table → Route Rules in Custom Route Table
 
 This ensures that the Public Subnet uses the routing configuration you explicitly defined in the custom route table.
 
+# Default Route Table vs Custom Route Table (OCI)
+
+| Feature | Default Route Table | Custom Route Table |
+|----------|-------------------|-------------------|
+| Creation | Automatically created with the VCN | Manually created by the administrator |
+| Management | Managed as the default routing option | Fully customizable based on requirements |
+| Association | Used by subnets unless another route table is assigned | Must be explicitly associated with a subnet |
+| Flexibility | Limited to common routing needs | Supports different routing policies for different subnets |
+| Use Case | Simple network environments | Complex or segmented network architectures |
+
+## Why Use a Custom Route Table if a Default Route Table Already Exists?
+
+A custom route table allows different subnets to have different routing behaviors within the same VCN. This provides greater control, security, and network segmentation.
+
+### Example
+- **Public Subnet:** Route traffic to an Internet Gateway for internet access.
+- **Private Subnet:** Route traffic to a NAT Gateway without exposing resources directly to the internet.
+- **Hub-and-Spoke Network:** Different subnets can route traffic through different gateways or DRGs based on business requirements.
+
+### Key Benefit
+Custom route tables provide **granular routing control**, while the default route table is suitable only for **basic routing requirements**.
+
 
 
 
