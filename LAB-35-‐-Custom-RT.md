@@ -86,9 +86,19 @@ Scroll down and also select tag and finally click on Create
 
 <img width="1591" height="797" alt="image" src="https://github.com/user-attachments/assets/3950950e-bddf-40a9-9c35-d8030b9989b9" />
 
-## Note:-  Explanation
+## Explanation:-  
 
 ### When a subnet is created, it is typically associated with the VCN's default route table. By updating the subnet to use a custom route table, the subnet will follow the routing rules defined in the custom route table rather than the default one. This allows you to control how traffic is routed, such as directing internet-bound traffic through a specific Internet Gateway, NAT Gateway, or other network target.
+
+Traffic Flow Before:
+
+Public Subnet → Default Route Table → Route Rules in Default Route Table
+
+Traffic Flow After:
+
+Public Subnet → Custom Route Table → Route Rules in Custom Route Table
+
+This ensures that the Public Subnet uses the routing configuration you explicitly defined in the custom route table.
 
 
 
