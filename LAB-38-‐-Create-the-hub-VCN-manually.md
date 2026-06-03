@@ -1,0 +1,71 @@
+# Create a Custom VCN
+
+Since the VCN that was automatically created by OCI has been deleted, we will now create our own custom VCN.
+
+1. Navigate to Networking → Virtual Cloud Networks (VCN) and click Create VCN.
+
+<img width="1588" height="640" alt="image" src="https://github.com/user-attachments/assets/c4fbdabd-62b5-411a-be4d-ea9b265d22d6" />
+
+2. Enter the VCN Name and IPv4 CIDR Block, then click Create VCN to provision the Virtual Cloud Network.
+
+<img width="1918" height="757" alt="image" src="https://github.com/user-attachments/assets/d2290245-3068-4e55-9745-40046eea2e5a" />
+
+Add tag also
+
+<img width="1918" height="757" alt="image" src="https://github.com/user-attachments/assets/ec692ad2-a43a-4cbd-a0bc-c619e0ad7478" />
+
+3. As shown below, the hub-network VCN has been successfully created.
+
+<img width="1591" height="797" alt="image" src="https://github.com/user-attachments/assets/92b34b50-87f3-4003-8b83-5763fbf85e9e" />
+
+4. Now, we will add all the networking components required for the server to communicate within and outside the VCN.
+
+Create Networking Components
+Create a Custom Internet Gateway
+Create a Custom Route Table (RT)
+Create a Custom Security List (SL)
+Create a Custom Internet Gateway
+
+
+5. The first step is to create a custom Internet Gateway, which will enable internet connectivity for resources deployed within the VCN.
+<img width="1588" height="428" alt="image" src="https://github.com/user-attachments/assets/3b9340f9-0abe-4ad1-858a-785dc1e7345b" />
+
+<img width="1918" height="747" alt="image" src="https://github.com/user-attachments/assets/14927e54-0dd0-4985-80c2-2bc56b21016c" />
+
+<img width="1592" height="707" alt="image" src="https://github.com/user-attachments/assets/e3b4b296-905c-459c-b990-fb6b2d0b641b" />
+
+6. After creating the Internet Gateway, the next step is to create a Custom Security List (SL). The Security List acts as a virtual firewall and controls the inbound (Ingress) and outbound (Egress) traffic for resources within the subnet.
+
+Navigate to Networking → Virtual Cloud Networks (VCN) → hub-network → Security Lists, and click Create Security List. Enter the required details and create the Security List.
+
+<img width="1587" height="673" alt="image" src="https://github.com/user-attachments/assets/b37bfd50-4365-42c2-a918-0b35fd99e3e6" />
+
+<img width="1918" height="827" alt="image" src="https://github.com/user-attachments/assets/a25dfd19-af81-49d3-bf8a-d3db2c304a56" />
+
+Create a Custom Route Table (RT)
+
+After creating the Custom Security List, the next step is to create a Custom Route Table (RT). A Route Table defines how traffic is routed from the subnet to destinations inside or outside the VCN.
+
+7. Navigate to Networking → Virtual Cloud Networks (VCN) → hub-network → Route Tables, and click Create Route Table. Provide the required details and create the Route Table. Once created, you can add route rules to direct traffic through the appropriate gateway, such as the Internet Gateway.
+
+<img width="1591" height="720" alt="image" src="https://github.com/user-attachments/assets/23017029-7915-43ba-9ec8-1d602555c237" />
+
+<img width="1911" height="756" alt="image" src="https://github.com/user-attachments/assets/0275d6bc-95cb-41b6-9615-edc4402c3254" />
+
+custom RT has been created.
+
+<img width="1590" height="712" alt="image" src="https://github.com/user-attachments/assets/c2336da9-553d-474e-ad80-c61095819831" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
