@@ -66,6 +66,30 @@ The route rule has been successfully added to the custom route table, and the cu
 
 <img width="1587" height="752" alt="image" src="https://github.com/user-attachments/assets/59b6d3b9-120f-4d1a-acc5-9096de7955ee" />
 
+## Create a Public Subnet
+
+After creating the Internet Gateway, Security List, and Route Table, the next step is to create a Public Subnet.
+
+8. Navigate to hub-network VCN → Subnets, and click Create Subnet. Provide the required subnet details and proceed with the subnet creation. Once created, the subnet can be associated with the appropriate Route Table and Security List to enable public connectivity.
+
+
+<img width="1592" height="696" alt="image" src="https://github.com/user-attachments/assets/63001edc-a004-444d-825b-a573b5506f4e" />
+
+<img width="1916" height="655" alt="image" src="https://github.com/user-attachments/assets/3c274936-9c74-4906-acf5-8db535eecc54" />
+
+<img width="1912" height="550" alt="image" src="https://github.com/user-attachments/assets/d063d8d0-0f6a-44fb-af22-5363773d82c2" />
+
+<img width="1918" height="545" alt="image" src="https://github.com/user-attachments/assets/91f0735b-35a9-400a-b572-64f2a2670716" />
+
+<img width="1913" height="642" alt="image" src="https://github.com/user-attachments/assets/fe1ae379-3a63-4a96-b510-c5fa9c20ebb7" />
+
+public subnet has been created successfully now.
+
+<img width="1587" height="748" alt="image" src="https://github.com/user-attachments/assets/a2ddcffe-0378-4d25-b362-b5e47791d165" />
+
+
+
+
 
 
 
