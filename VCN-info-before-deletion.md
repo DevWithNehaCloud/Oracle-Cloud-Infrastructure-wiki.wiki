@@ -107,7 +107,7 @@ Safe Termination: Since the private subnet was already deleted, these remaining 
 <img width="1533" height="757" alt="image" src="https://github.com/user-attachments/assets/7057131e-6456-49c6-aa1c-f14894126947" />
 
 
-6. our vcn is successfully deleted now
+6. our VCN has been successfully deleted now
 
 <img width="1595" height="756" alt="image" src="https://github.com/user-attachments/assets/9abb5777-076b-4434-bd38-9ee82f25d0f2" />
 
