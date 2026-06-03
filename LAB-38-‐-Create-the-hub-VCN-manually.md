@@ -87,6 +87,34 @@ public subnet has been created successfully now.
 
 <img width="1587" height="748" alt="image" src="https://github.com/user-attachments/assets/a2ddcffe-0378-4d25-b362-b5e47791d165" />
 
+Configure Security Rules and Validate the VCN
+
+Next, we need to add the required Ingress and Egress security rules to the Security List so that traffic from the source can reach the server and the server can communicate with external networks.
+
+9. Adding Ingress and Egress security rules
+
+<img width="1918" height="561" alt="image" src="https://github.com/user-attachments/assets/d2389aca-77d7-4286-85ac-6657076a1152" />
+
+<img width="1918" height="645" alt="image" src="https://github.com/user-attachments/assets/f11df37b-d821-485c-b555-3b6c33ef6c74" />
+
+<img width="1910" height="737" alt="image" src="https://github.com/user-attachments/assets/51d33690-83ec-4b89-b22b-b7dca6ff34d9" />
+
+Ingress and Egress security rules has been defined
+
+
+<img width="1591" height="767" alt="image" src="https://github.com/user-attachments/assets/e5c46f14-98d7-4621-bbb6-aadb49d45a0f" />
+
+Once the security rules are configured:
+
+Create a compute instance in the public subnet.
+Verify that the instance is associated with the correct Security List and Route Table.
+Test network connectivity to validate that the VCN has been configured correctly.
+
+This validation can be performed using connectivity tests such as ping, SSH, or telnet (for specific ports), depending on the security rules that have been configured.
+
+
+
+
 
 
 
