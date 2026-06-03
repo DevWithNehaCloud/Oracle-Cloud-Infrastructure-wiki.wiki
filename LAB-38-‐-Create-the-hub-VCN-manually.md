@@ -112,6 +112,12 @@ Test network connectivity to validate that the VCN has been configured correctly
 
 This validation can be performed using connectivity tests such as ping, SSH, or telnet (for specific ports), depending on the security rules that have been configured.
 
+<img width="1595" height="632" alt="image" src="https://github.com/user-attachments/assets/a6b5d5dd-e600-4734-bede-8fd373ab31d6" />
+
+<img width="867" height="640" alt="image" src="https://github.com/user-attachments/assets/83530b90-d000-477b-9d18-08f8352a6fa8" />
+
+
+
 
 
 
