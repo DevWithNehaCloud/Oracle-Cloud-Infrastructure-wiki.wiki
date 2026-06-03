@@ -1,0 +1,68 @@
+<img width="1592" height="868" alt="image" src="https://github.com/user-attachments/assets/5596bc0b-3ae0-4e4b-bdab-e67dc54cdb0c" />
+
+<img width="1593" height="758" alt="image" src="https://github.com/user-attachments/assets/7842ae52-fc53-453b-9a61-069d6a8f9bf8" />
+
+<img width="1588" height="531" alt="image" src="https://github.com/user-attachments/assets/f52acdc1-bc6c-42a0-a88d-13bceb4e3f39" />
+
+<img width="1602" height="801" alt="image" src="https://github.com/user-attachments/assets/6af93b00-3e75-49ec-953c-c9bc9e9665f7" />
+
+public subnet info
+
+<img width="1595" height="792" alt="image" src="https://github.com/user-attachments/assets/f17a265c-4b5b-4ad1-b327-aa9ed10099e0" />
+
+<img width="1587" height="586" alt="image" src="https://github.com/user-attachments/assets/2cd4bbc1-8bdb-4367-88c3-88ea7888126b" />
+
+<img width="1585" height="777" alt="image" src="https://github.com/user-attachments/assets/294b8f72-d4bd-4565-a365-8dfb5eb15bf5" />
+
+<img width="1591" height="510" alt="image" src="https://github.com/user-attachments/assets/de7967ab-65b9-420c-a53a-ca8bcca02a1b" />
+
+<img width="1595" height="608" alt="image" src="https://github.com/user-attachments/assets/44e2a364-3475-453d-a168-f274578782e3" />
+
+<img width="1578" height="497" alt="image" src="https://github.com/user-attachments/assets/f89229a6-1086-476c-9378-da5b61a5e4f4" />
+private subnet info
+
+<img width="1606" height="762" alt="image" src="https://github.com/user-attachments/assets/6fa09de3-46c5-4edb-a950-02fad8d10a87" />
+
+<img width="1576" height="308" alt="image" src="https://github.com/user-attachments/assets/5b60c7a4-4600-410e-9ef9-73401692bf59" />
+
+<img width="1577" height="400" alt="image" src="https://github.com/user-attachments/assets/1c329e84-8e31-49b2-bb55-07e1225e1f23" />
+
+<img width="1583" height="497" alt="image" src="https://github.com/user-attachments/assets/2e97f8a2-397c-4b87-bbc6-bfaaa1e81f6c" />
+
+sl info
+
+<img width="1592" height="650" alt="image" src="https://github.com/user-attachments/assets/f28aea76-e7f9-4a8a-9a7a-2f6f53bd4ed6" />
+
+
+<img width="1601" height="802" alt="image" src="https://github.com/user-attachments/assets/987b68e1-d03e-4f35-b5cf-7a325b95581d" />
+
+<img width="1590" height="613" alt="image" src="https://github.com/user-attachments/assets/a6326fb3-d5d3-4100-9848-d545acb4611e" />
+
+IG info
+
+<img width="1590" height="738" alt="image" src="https://github.com/user-attachments/assets/a1ef75b3-6909-48f8-832f-1ed92d9bd9f6" />
+
+routing info
+
+<img width="1591" height="770" alt="image" src="https://github.com/user-attachments/assets/d684424b-aed2-4a4f-8427-519724284d7a" />
+
+now deleting both the instances first attach with this VCN
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
