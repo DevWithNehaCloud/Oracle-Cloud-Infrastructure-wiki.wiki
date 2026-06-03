@@ -1,3 +1,10 @@
+
+
+# VCN Manual Setup: Public Subnet, Security Configuration, Internet Gateway, Route Table, and Instance Deployment
+
+### This lab demonstrates how to manually configure a VCN from scratch by creating and integrating all the required networking components, including a Public Subnet, Security List, Internet Gateway, Route Table, and Compute Instance. Once the setup is complete, connectivity tests are performed to validate the network configuration and ensure the instance is accessible.
+
+
 # Create a Custom VCN
 
 Since the VCN that was automatically created by OCI has been deleted, we will now create our own custom VCN.
