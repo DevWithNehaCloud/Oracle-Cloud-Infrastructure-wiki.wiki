@@ -46,7 +46,7 @@ Create a Custom Route Table (RT)
 
 After creating the Custom Security List, the next step is to create a Custom Route Table (RT). A Route Table defines how traffic is routed from the subnet to destinations inside or outside the VCN.
 
-7. Navigate to Networking → Virtual Cloud Networks (VCN) → hub-network → Route Tables, and click Create Route Table. Provide the required details and create the Route Table. Once created, you can add route rules to direct traffic through the appropriate gateway, such as the Internet Gateway.
+7. Navigate to Networking → Virtual Cloud Networks (VCN) → hub-network → Route Tables, and click Create Route Table. Provide the required details and create the Route Table. 
 
 <img width="1591" height="720" alt="image" src="https://github.com/user-attachments/assets/23017029-7915-43ba-9ec8-1d602555c237" />
 
@@ -55,6 +55,19 @@ After creating the Custom Security List, the next step is to create a Custom Rou
 custom RT has been created.
 
 <img width="1590" height="712" alt="image" src="https://github.com/user-attachments/assets/c2336da9-553d-474e-ad80-c61095819831" />
+
+Once created, you can add route rules to direct traffic through the appropriate gateway, such as the Internet Gateway.
+
+<img width="1590" height="707" alt="image" src="https://github.com/user-attachments/assets/da00c334-0aa0-4e94-ab19-c62bd3f5280f" />
+
+<img width="1918" height="751" alt="image" src="https://github.com/user-attachments/assets/2421cd47-6f4c-4028-b54c-bcdf092617fb" />
+
+The route rule has been successfully added to the custom route table, and the custom route table is now configured to route traffic according to the specified destination and target.
+
+<img width="1587" height="752" alt="image" src="https://github.com/user-attachments/assets/59b6d3b9-120f-4d1a-acc5-9096de7955ee" />
+
+
+
 
 
 
