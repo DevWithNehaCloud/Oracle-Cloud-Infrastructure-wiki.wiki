@@ -46,7 +46,15 @@ routing info
 
 <img width="1591" height="770" alt="image" src="https://github.com/user-attachments/assets/d684424b-aed2-4a4f-8427-519724284d7a" />
 
-now deleting both the instances first attach with this VCN
+1.now deleting both the instances first attach with this VCN
+
+<img width="1596" height="587" alt="image" src="https://github.com/user-attachments/assets/eb3d2c6b-69e6-47b7-b3c7-fab07998c6f6" />
+
+2. now deleted both subnets public and private
+
+<img width="1596" height="790" alt="image" src="https://github.com/user-attachments/assets/1369d5f7-f8e5-47f6-bc0f-1b24bf3a78af" />
+
+
 
 
 
