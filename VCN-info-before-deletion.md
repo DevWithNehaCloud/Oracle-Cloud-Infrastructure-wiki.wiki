@@ -67,6 +67,38 @@ no custom route table is showing because i have deleted that
 
 <img width="1592" height="728" alt="image" src="https://github.com/user-attachments/assets/d6863c3f-0983-4dba-a0b8-dc850e424ce0" />
 
+5. now delete your custom internet gateway that you have created
+
+
+
+<img width="751" height="355" alt="image" src="https://github.com/user-attachments/assets/3efab5f3-7282-4d88-8a27-9ca8af219201" />
+
+
+it is not allowing to delete because my custom ig is attached in Route Rules of default route table for HUB_NETWORK
+
+<img width="1595" height="750" alt="image" src="https://github.com/user-attachments/assets/393f96d8-bcef-4430-bf8f-d22b7cb97c5a" />
+
+so first i have to remove my custom ig from this route rule
+
+as we can see below it is deleted now
+
+<img width="1590" height="717" alt="image" src="https://github.com/user-attachments/assets/be6b6e3c-8796-4be9-87b8-b9452947c470" />
+
+now we can delete our custom ig
+
+no custom internet gateway is showing because i have deleted that
+
+
+<img width="1592" height="547" alt="image" src="https://github.com/user-attachments/assets/9b631429-9ba6-4222-80ca-669bfe2afe1a" />
+
+
+
+
+
+
+
+
+
 
 
 
