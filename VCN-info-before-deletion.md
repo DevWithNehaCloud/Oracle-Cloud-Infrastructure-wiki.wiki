@@ -54,6 +54,23 @@ routing info
 
 <img width="1596" height="790" alt="image" src="https://github.com/user-attachments/assets/1369d5f7-f8e5-47f6-bc0f-1b24bf3a78af" />
 
+3. now delete your custom security list that you have created.
+
+no custom security list is showing because i have deleted that
+
+<img width="1587" height="660" alt="image" src="https://github.com/user-attachments/assets/9550ebcf-0a5a-4f94-ba73-b0a4a450f981" />
+
+4. now delete your custom route table that you have created
+
+no custom route table is showing because i have deleted that
+
+
+<img width="1592" height="728" alt="image" src="https://github.com/user-attachments/assets/d6863c3f-0983-4dba-a0b8-dc850e424ce0" />
+
+
+
+
+
 
 
 
