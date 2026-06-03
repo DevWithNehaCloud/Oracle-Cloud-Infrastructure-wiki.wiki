@@ -5,6 +5,15 @@
 ### This lab demonstrates how to manually configure a VCN from scratch by creating and integrating all the required networking components, including a Public Subnet, Security List, Internet Gateway, Route Table, and Compute Instance. Once the setup is complete, connectivity tests are performed to validate the network configuration and ensure the instance is accessible.
 
 
+
+### 📌 Important Architectural Note: Resource Lifecycle Management
+
+* **Deletion (Bottom-Up Approach):** When destroying the infrastructure, always follow a **bottom-up approach** (delete from the most dependent resource to the independent one). 
+  * *Sequence:* Compute Instance ➡️ Subnets ➡️ Custom Security Lists / Route Tables ➡️ Internet Gateway ➡️ VCN.
+* **Creation (Top-Down Approach):** When provisioning the infrastructure from scratch, always follow a **top-down approach** (create independent foundational resources first so they can be attached to subsequent ones).
+  * *Sequence:* VCN ➡️ Internet Gateway ➡️ Custom Security List ➡️ Custom Route Table (with rules) ➡️ Public Subnet ➡️ Compute Instance.
+
+
 # Create a Custom VCN
 
 Since the VCN that was automatically created by OCI has been deleted, we will now create our own custom VCN.
