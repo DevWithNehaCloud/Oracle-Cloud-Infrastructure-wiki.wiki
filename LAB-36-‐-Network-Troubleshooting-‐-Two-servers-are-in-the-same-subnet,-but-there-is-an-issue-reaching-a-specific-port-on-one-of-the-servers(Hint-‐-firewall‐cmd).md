@@ -45,6 +45,8 @@ Use tools such as Telnet or Netcat (nc) to test connectivity to the target port.
 ~~~
 telnet <Server-B-IP> port
 ~~~
+<img width="670" height="90" alt="image" src="https://github.com/user-attachments/assets/27263b1d-2eb7-4c20-abc8-e5b4f97f0d15" />
+
 <img width="746" height="123" alt="image" src="https://github.com/user-attachments/assets/d39f0274-df32-453f-8202-4a999621cbe6" />
 
 3. To check the current status of the firewalld service on the target server, run the following command:
@@ -108,6 +110,101 @@ Now, verify the firewall configuration again to ensure that the required port ha
 We can see that the required port is now listed in the firewalld configuration, which confirms that traffic to this port is allowed by the Linux firewall.
 
 6. Now, let's test the port connectivity again to verify that the newly added firewall rule is allowing traffic to reach the target service.
+
+<img width="615" height="62" alt="image" src="https://github.com/user-attachments/assets/477ade14-a135-4002-9319-117cca087521" />
+
+## Troubleshooting: Telnet on Port 80 Showing "Connection Refused"
+
+While testing connectivity to Port 80 using the `telnet` command, the connection was failing with the following error:
+
+```bash
+telnet <target-private-ip> 80
+```
+
+Output:
+
+```text
+Connection refused
+```
+
+Even though Port 80 was already allowed in the OCI Security List and Linux firewall (`firewalld`), the connection was still being refused.
+
+### Root Cause
+
+A **"Connection refused"** error indicates that the network path is reachable, but there is **no application or service listening on the target port**.
+
+To verify this, the following command was executed on the target server:
+
+```bash
+ss -tulnp | grep :80
+```
+
+The command returned no output, confirming that no service was listening on Port 80.
+
+### Resolution
+
+An Apache Web Server (`httpd`) was installed on the target server:
+
+```bash
+sudo yum install httpd -y
+```
+
+This command downloads and installs the Apache HTTP Server package.
+
+After installation, the Apache service was started:
+
+```bash
+sudo systemctl start httpd
+```
+
+Optionally, the service can be enabled to start automatically after a reboot:
+
+```bash
+sudo systemctl enable httpd
+```
+
+### Verification
+
+Verify that the Apache service is running:
+
+```bash
+systemctl status httpd
+```
+
+Check that Port 80 is now listening:
+
+```bash
+ss -tulnp | grep :80
+```
+
+Expected output:
+
+```text
+LISTEN 0 511 *:80 *:* users:(("httpd",pid=xxxx))
+```
+
+### Result
+
+Once the Apache service started listening on Port 80, the Telnet connectivity test succeeded:
+
+```bash
+telnet <target-private-ip> 80
+```
+
+### Key Learning
+
+Allowing a port in the Security List, NSG, or Linux firewall only permits traffic to reach the server. A successful connection also requires an application or service to be actively listening on that port. If no service is listening, the connection will be refused even when all firewall rules are configured correctly.
+
+
+
+<img width="1918" height="995" alt="image" src="https://github.com/user-attachments/assets/e9b5cfdd-8d24-460d-8c20-b6d887106a6c" />
+
+<img width="1918" height="451" alt="image" src="https://github.com/user-attachments/assets/c3b69136-1c26-4742-aebe-4dcd0d9504b2" />
+
+<img width="795" height="130" alt="image" src="https://github.com/user-attachments/assets/fb30e132-0e13-4003-ad2f-9fec96ffc63b" />
+
+
+
 
 
 
