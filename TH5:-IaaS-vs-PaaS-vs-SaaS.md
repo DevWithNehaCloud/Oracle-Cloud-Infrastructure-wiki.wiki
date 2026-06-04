@@ -1,5 +1,11 @@
 # IaaS vs PaaS vs SaaS
 
+<img width="1136" height="705" alt="image" src="https://github.com/user-attachments/assets/4dc61a7f-1a6d-4a5c-814f-8c1759bdb300" />
+
+<img width="1458" height="632" alt="image" src="https://github.com/user-attachments/assets/729f233c-76e8-46e3-ad6d-02bbd5ffef0a" />
+
+
+
 Cloud services are commonly divided into three models:
 
 - **IaaS (Infrastructure as a Service)**
@@ -291,3 +297,4 @@ If your company uses Oracle Fusion ERP, you simply log in and use the applicatio
 ### Is Oracle Fusion ERP IaaS or PaaS?
 
 **Answer:** Oracle Fusion ERP is a **SaaS service** because it is a complete business application that users consume directly.
+
