@@ -45,7 +45,7 @@ Use tools such as Telnet or Netcat (nc) to test connectivity to the target port.
 ~~~
 telnet <Server-B-IP> port
 ~~~
-<img width="670" height="90" alt="image" src="https://github.com/user-attachments/assets/27263b1d-2eb7-4c20-abc8-e5b4f97f0d15" />
+
 
 <img width="746" height="123" alt="image" src="https://github.com/user-attachments/assets/d39f0274-df32-453f-8202-4a999621cbe6" />
 
