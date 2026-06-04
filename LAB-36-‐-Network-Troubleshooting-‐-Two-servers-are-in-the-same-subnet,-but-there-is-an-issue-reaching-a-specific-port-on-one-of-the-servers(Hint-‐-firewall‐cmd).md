@@ -47,7 +47,7 @@ telnet <Server-B-IP> port
 ~~~
 <img width="746" height="123" alt="image" src="https://github.com/user-attachments/assets/d39f0274-df32-453f-8202-4a999621cbe6" />
 
-To check the current status of the firewalld service on the target server, run the following command:
+3. To check the current status of the firewalld service on the target server, run the following command:
 
 ~~~
 systemctl status firewalld
@@ -71,6 +71,47 @@ To stop firewalld
 ~~~
 systemctl stop firewalld
 ~~~
+
+4.To view the ports currently allowed by the Linux firewall (firewalld), run the following command:
+
+~~~
+firewall-cmd --list-ports
+~~~
+
+<img width="826" height="87" alt="image" src="https://github.com/user-attachments/assets/0dfea949-bd4e-478a-9317-b722a575aa0c" />
+
+If the required port does not appear in the list of allowed ports, it has not been permitted through the Linux firewall (firewalld). As a result, traffic to that port may be blocked until an appropriate firewall rule is added.
+
+5. To allow a specific port through the Linux firewall (firewalld), add a firewall rule for the required port and protocol.
+
+~~~
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+~~~
+
+<img width="1083" height="125" alt="image" src="https://github.com/user-attachments/assets/32bcf465-4911-4539-a3bf-cb037e73eba1" />
+
+After adding a new port or firewall rule, reload the firewalld configuration to apply the changes without interrupting the running service.
+
+~~~
+firewall-cmd --reload
+~~~
+
+<img width="520" height="72" alt="image" src="https://github.com/user-attachments/assets/09b92928-f957-4464-bcaf-e7809e23488b" />
+
+
+Note: A firewall reload is generally preferred over a restart because it applies the updated rules without stopping the firewall service.
+
+Now, verify the firewall configuration again to ensure that the required port has been successfully added.
+
+<img width="872" height="157" alt="image" src="https://github.com/user-attachments/assets/05d4cc86-41a3-4e61-a15a-f4a39fef3e69" />
+
+We can see that the required port is now listed in the firewalld configuration, which confirms that traffic to this port is allowed by the Linux firewall.
+
+6. Now, let's test the port connectivity again to verify that the newly added firewall rule is allowing traffic to reach the target service.
+
+
+
+
 
 
 
