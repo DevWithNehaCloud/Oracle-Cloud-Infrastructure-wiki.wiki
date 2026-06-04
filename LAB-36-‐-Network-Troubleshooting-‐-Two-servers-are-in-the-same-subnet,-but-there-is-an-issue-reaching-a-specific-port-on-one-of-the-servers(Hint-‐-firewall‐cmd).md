@@ -127,7 +127,12 @@ Output:
 Connection refused
 ```
 
-Even though Port 80 was already allowed in the OCI Security List and Linux firewall (`firewalld`), the connection was still being refused.
+Even though Port 80 was already allowed in the OCI Security List(in Ingress rule) and Linux firewall (`firewalld`), the connection was still being refused.
+
+<img width="1587" height="498" alt="image" src="https://github.com/user-attachments/assets/9487f819-41ce-40d2-9cdb-4b1c6be15808" />
+
+<img width="629" height="66" alt="image" src="https://github.com/user-attachments/assets/28230ffb-df92-42f5-b996-3e4208c8082c" />
+
 
 ### Root Cause
 
@@ -202,25 +207,6 @@ Allowing a port in the Security List, NSG, or Linux firewall only permits traffi
 <img width="1918" height="451" alt="image" src="https://github.com/user-attachments/assets/c3b69136-1c26-4742-aebe-4dcd0d9504b2" />
 
 <img width="795" height="130" alt="image" src="https://github.com/user-attachments/assets/fb30e132-0e13-4003-ad2f-9fec96ffc63b" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### What Does a Successful Ping Confirm?
 
