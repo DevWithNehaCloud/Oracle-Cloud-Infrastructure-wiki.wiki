@@ -57,6 +57,25 @@ systemctl status firewalld
 
 <img width="1160" height="581" alt="image" src="https://github.com/user-attachments/assets/128313de-f812-4017-98d5-582c4f7c299f" />
 
+
+## 3. Understanding Systemd Service States (The Core Logic)
+
+When managing services like `firewalld` using `systemctl status firewalld`, the combinations of **Current State** and **Future State** determine how the server behaves:
+
+* **Active / Inactive:** Defines the **Present** (Is the service running *right now*?).
+* **Enabled / Disabled:** Defines the **Future** (Will the service start automatically *after a reboot*?).
+
+### Case 1: `Enabled` and `Active (running)`
+* **Current State:** The firewall is currently active and protecting the server right now.
+* **After Reboot:** The OS will **automatically start** the firewall upon booting. No manual intervention is needed.
+* **Production Environment:** This is the standard best practice for live/real working environments to ensure continuous security.
+
+### Case 2: `Disabled` and `Active (running)`
+* **Current State:** The firewall is currently active because it was started manually (`sudo systemctl start firewalld`).
+* **After Reboot:** The firewall **will not start automatically** and will move to an `Inactive (dead)` state after the server restarts.
+* **Use Case:** Ideal for temporary network troubleshooting or testing environments where you don't want a misconfigured firewall to lock you out permanently if the system reboots.
+
+
 To enable firewalld
 ~~~
 systemctl enable firewalld
@@ -227,6 +246,49 @@ Even when ping works successfully, port connectivity may still fail due to:
 - Linux firewall (`firewalld`)
 - Application/service not running
 - Application not listening on the required port
+
+
+
+# Linux and Cloud Networking: Firewall Management Guide
+
+When deploying applications in a cloud environment (like Oracle Cloud Infrastructure, AWS, etc.), securing network traffic is handled at two distinct levels: the **Cloud Console Level** and the **OS/Server Level**. Understanding the difference between these two layers is critical for a Cloud Architect.
+
+---
+
+## 1. The Two-Layer Security Model
+
+Think of your Cloud Instance (VM) as a high-security building:
+* **Cloud Console (Security Lists / NSGs):** Acts as the **Main Gate** of the building (Outside Security).
+* **OS Level (PuTTY / `firewalld`):** Acts as the **Room Door** inside the building (Inside Security).
+
+Traffic must pass through **both** gates to successfully reach an application. If either gate is locked, the connection will fail.
+
+### Scenario Analysis from Labs
+
+#### Scenario A: Port 22 (SSH) works without explicit OS configuration
+* **Console:** Allowed in Ingress Rules (Main Gate Open).
+* **OS Level (Linux):** By default, cloud images come with Port 22 pre-allowed in `firewalld` so users can connect via PuTTY initially (Room Door Open).
+* **Result:** **Connection Successful.**
+
+#### Scenario B: Port 80 (HTTP) fails even after adding to Console and OS
+* **Console:** Allowed in Ingress Rules (Main Gate Open).
+* **OS Level:** Port 80 added to `firewalld` (Room Door Open).
+* **Missing Component:** No Web Server (like Apache or Nginx) was installed or running to "Listen" on Port 80.
+* **Result:** **Connection Refused (No service inside the room).**
+
+---
+
+## 2. Key Differences: Console vs. Server Level
+
+| Feature | Cloud Console Level (Security List / NSG) | Server Level (`firewall-cmd` / PuTTY) |
+| :--- | :--- | :--- |
+| **Layer** | Cloud Network Level (Outside the Server) | Operating System Level (Inside the Server) |
+| **Managed By** | Cloud Administrator / Infrastructure Team | System Administrator / Root User |
+| **Mechanism** | Drops traffic before it hits the VM VNIC | Drops traffic at the OS Kernel level |
+| **Default State** | Deny All (Strictly Blocked for security) | Essential ports open (e.g., 22), others blocked |
+| **Best Use Case** | Broad network access control | Granular control (e.g., blocking a specific IP on a single host) |
+
+---
 
 
 
