@@ -132,6 +132,8 @@ This validation can be performed using connectivity tests such as ping, SSH, or 
 
 <img width="867" height="640" alt="image" src="https://github.com/user-attachments/assets/83530b90-d000-477b-9d18-08f8352a6fa8" />
 
+We have successfully completed the VCN setup, created an instance, and verified the configuration by logging in to the server.
+
 
 
 
