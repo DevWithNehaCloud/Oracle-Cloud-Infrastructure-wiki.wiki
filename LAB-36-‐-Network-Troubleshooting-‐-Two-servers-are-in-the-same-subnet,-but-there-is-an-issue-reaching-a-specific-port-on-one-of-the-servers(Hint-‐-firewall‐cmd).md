@@ -36,7 +36,7 @@ Successful output:
 
 The ping test is successful, indicating that the target host IP is reachable and Layer 3 network connectivity has been established between the source and destination servers.
 
-2. Verify Port Connectivity
+ ## 2. Verify Port Connectivity
 
 After confirming that the target server is reachable via ping, the next step is to verify whether the required application port is accessible from the source server.
 
