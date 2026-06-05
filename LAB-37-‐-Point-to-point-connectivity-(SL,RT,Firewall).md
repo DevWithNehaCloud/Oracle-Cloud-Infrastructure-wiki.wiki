@@ -160,7 +160,16 @@ Share the results of the troubleshooting performed:
 
 ### Example Explanation
 
-> OCI Security Rules are configured to allow incoming connections to the server (Inbound Traffic). However, your local firewall, corporate network policy, or ISP may be blocking outbound connections from your device (Outbound Traffic).
+> The OCI Security Rules are configured correctly and allow inbound traffic to reach the server. However, the connection may still fail if outbound traffic from your local machine is being blocked by a local firewall, corporate network security policy, proxy, or ISP restrictions. In such cases, the request never reaches the OCI instance, even though the server is configured to accept the connection.
+
+
+
+
+#### Standard Resolution Message for Support Tickets:
+"Our diagnostics confirm that the OCI Instance is running normally and its firewalls are actively configured to accept your incoming connection (**Inbound Traffic Allowed**). However, your connection attempt is being dropped before it reaches the cloud. This indicates that your local device firewall, corporate network policy, or ISP security suite is restricting your device from making outbound connections to external public IPs on this specific port (**Outbound Traffic Restricted**). 
+
+**Next Steps:** **Please reach out to your local IT infrastructure or network security team to whitelist outbound traffic targeting the OCI destination IP on the required port."**
+
 
 ### Possible Client-Side Causes
 
