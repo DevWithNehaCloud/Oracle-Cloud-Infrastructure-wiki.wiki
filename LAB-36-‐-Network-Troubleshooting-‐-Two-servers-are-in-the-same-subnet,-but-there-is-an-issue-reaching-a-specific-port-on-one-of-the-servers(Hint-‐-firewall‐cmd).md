@@ -49,6 +49,11 @@ telnet <Server-B-IP> port
 
 <img width="746" height="123" alt="image" src="https://github.com/user-attachments/assets/d39f0274-df32-453f-8202-4a999621cbe6" />
 
+
+
+
+
+
 3. To check the current status of the firewalld service on the target server, run the following command:
 
 ~~~
@@ -102,6 +107,23 @@ firewall-cmd --list-ports
 <img width="826" height="87" alt="image" src="https://github.com/user-attachments/assets/0dfea949-bd4e-478a-9317-b722a575aa0c" />
 
 If the required port does not appear in the list of allowed ports, it has not been permitted through the Linux firewall (firewalld). As a result, traffic to that port may be blocked until an appropriate firewall rule is added.
+
+
+## Understanding `firewalld` Port Rules
+
+`firewalld` allows traffic either by **port number** (for example, `80/tcp`) or by **service name** (for example, `ssh`, `http`).
+
+The following command:
+
+```bash
+firewall-cmd --list-ports
+```
+
+shows only the ports that have been explicitly added using port numbers.
+
+If the output is empty, it simply means that no ports have been added directly by port number. It does **not** mean that the server is inaccessible, as access may still be allowed through service-based rules.
+
+For example, **port 22** does not appear in the `--list-ports` output, but SSH connectivity still works because the **`ssh` service** is enabled in `firewalld`, which automatically allows traffic on **22/TCP**.
 
 5. To allow a specific port through the Linux firewall (firewalld), add a firewall rule for the required port and protocol.
 
@@ -264,6 +286,8 @@ Think of your Cloud Instance (VM) as a high-security building:
 Traffic must pass through **both** gates to successfully reach an application. If either gate is locked, the connection will fail.
 
 ### Scenario Analysis from Labs
+
+
 
 #### Scenario A: Port 22 (SSH) works without explicit OS configuration
 * **Console:** Allowed in Ingress Rules (Main Gate Open).
