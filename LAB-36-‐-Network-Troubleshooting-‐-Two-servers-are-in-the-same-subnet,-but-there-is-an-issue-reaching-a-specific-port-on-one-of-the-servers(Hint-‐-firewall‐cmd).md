@@ -187,6 +187,9 @@ Even though Port 80 was already allowed in the OCI Security List(in Ingress and 
 
 ### This is generally acceptable because egress rules are typically more permissive than ingress rules, allowing outbound traffic to reach any destination while still maintaining control through ingress restrictions and other security mechanisms.
 
+<img width="1675" height="737" alt="image" src="https://github.com/user-attachments/assets/4d4eda71-18f3-478f-8eb4-e4db17cdbe87" />
+
+
 
 ### Root Cause
 
