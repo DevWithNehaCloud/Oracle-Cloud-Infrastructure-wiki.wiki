@@ -82,7 +82,7 @@ telnet 10.0.0.152 80
 
 If not, proceed to the next step.
 
-Step 2: Verify Network Firewall Rules
+# Step 2: Verify Network Firewall Rules
 
 Check the subnet's Security List and confirm that an ingress rule for TCP port 80 exists on the destination server.
 
@@ -99,7 +99,7 @@ This completes the second troubleshooting step. Ask the user to run the Telnet c
 If not, proceed to the next step
 
 
-Step 3: Review the Application Server Firewall
+# Step 3: Review the Application Server Firewall
 
 Run the following command to verify whether port 80 is allowed through the server firewall.
 
