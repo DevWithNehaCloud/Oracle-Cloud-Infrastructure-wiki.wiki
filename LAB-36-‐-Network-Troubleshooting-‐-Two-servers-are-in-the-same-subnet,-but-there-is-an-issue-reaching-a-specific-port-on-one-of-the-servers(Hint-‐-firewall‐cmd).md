@@ -189,6 +189,8 @@ Even though Port 80 was already allowed in the OCI Security List(in Ingress and 
 
 <img width="1675" height="737" alt="image" src="https://github.com/user-attachments/assets/4d4eda71-18f3-478f-8eb4-e4db17cdbe87" />
 
+### Note: Using only the private IP addresses in the egress rule is sufficient for connectivity tests such as ping (ICMP) and telnet (TCP) between the servers. However, if the server needs to access external repositories or download packages (for example, installing Apache), outbound internet access is required. In such cases, configure the egress rule with 0.0.0.0/0 to allow traffic to reach internet-hosted resources. Otherwise, package downloads and updates may fail.
+
 
 
 ### Root Cause
