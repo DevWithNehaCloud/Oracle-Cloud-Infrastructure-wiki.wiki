@@ -183,6 +183,10 @@ Even though Port 80 was already allowed in the OCI Security List(in Ingress and 
 
 <img width="629" height="66" alt="image" src="https://github.com/user-attachments/assets/28230ffb-df92-42f5-b996-3e4208c8082c" />
 
+### Note:- For the Egress Rule, instead of specifying the private IP addresses of the Bastion Server and Bastion Test Server, you can use 0.0.0.0/0 as the destination CIDR for both TCP and ICMP traffic.
+
+### This is generally acceptable because egress rules are typically more permissive than ingress rules, allowing outbound traffic to reach any destination while still maintaining control through ingress restrictions and other security mechanisms.
+
 
 ### Root Cause
 
