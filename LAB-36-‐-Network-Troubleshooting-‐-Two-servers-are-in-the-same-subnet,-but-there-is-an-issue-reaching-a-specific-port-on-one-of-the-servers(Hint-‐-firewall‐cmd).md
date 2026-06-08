@@ -177,9 +177,9 @@ Output:
 Connection refused
 ```
 
-Even though Port 80 was already allowed in the OCI Security List(in Ingress rule) and Linux firewall (`firewalld`), the connection was still being refused.
+Even though Port 80 was already allowed in the OCI Security List(in Ingress and Egress rule) and Linux firewall (`firewalld`), the connection was still being refused.
 
-<img width="1587" height="498" alt="image" src="https://github.com/user-attachments/assets/9487f819-41ce-40d2-9cdb-4b1c6be15808" />
+<img width="1675" height="810" alt="image" src="https://github.com/user-attachments/assets/c530adaa-334e-4c8c-b6b8-b59fa931d3f3" />
 
 <img width="629" height="66" alt="image" src="https://github.com/user-attachments/assets/28230ffb-df92-42f5-b996-3e4208c8082c" />
 
