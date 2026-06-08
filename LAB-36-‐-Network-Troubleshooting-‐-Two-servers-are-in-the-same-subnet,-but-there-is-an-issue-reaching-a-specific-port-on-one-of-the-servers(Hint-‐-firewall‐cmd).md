@@ -8,6 +8,11 @@
 - However, specific ports such as **22 (SSH)**, **80 (HTTP)**, **443 (HTTPS)**, or **8080 (Application Port)** are not accessible.
 - Since network connectivity and OCI-level security are working as expected, the issue may be related to the Linux firewall (**firewalld**) running on the target server.
 
+<img width="1593" height="592" alt="image" src="https://github.com/user-attachments/assets/1c2904ca-46a3-45c6-aa10-70dc6c15f7ec" />
+
+<img width="590" height="220" alt="image" src="https://github.com/user-attachments/assets/847eab5d-ce9a-49bf-a852-4ea5555ec8f3" />
+
+
 ---
 
 ## 1. Verify Basic Connectivity
