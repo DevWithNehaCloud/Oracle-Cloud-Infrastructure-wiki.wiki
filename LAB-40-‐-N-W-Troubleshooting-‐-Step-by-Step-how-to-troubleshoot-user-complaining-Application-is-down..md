@@ -1,0 +1,141 @@
+Steps to Troubleshoot a Down Application
+Suppose there are two servers:
+
+one serves as the application server and the other as the user's server
+
+The application server is referred to as Test_Instance, while the user's server is called test2_instance
+
+
+
+
+
+
+In this scenario, the user is unable to connect to the application server using its IP address on port 80.
+
+As part of the troubleshooting process, the OCI Administrator should request the output of a Telnet test to verify connectivity to the target application server's IP address and port 80. This helps determine whether the port is reachable and assists in identifying potential network, firewall, or security rule issues.
+
+
+
+
+
+Note: Before performing any troubleshooting steps, check the Network Path Analyzer to identify where the connectivity issue is occurring.
+
+There are three main steps to resolve this issue:
+
+
+
+# Step 1: Verify Application Status
+
+First, check whether the application is running and actively listening on port 80 on the server. This confirms that the service is available and ready to accept incoming connections.
+
+
+
+
+~~~
+netstat -plan | grep -i 80
+~~~
+
+As we can see, the application is not running and is not listening on port 80.
+
+
+
+
+Next, we'll contact the application team to verify whether the application service is running and functioning correctly.
+
+
+
+
+~~~
+systemctl status httpd
+~~~
+
+If not, we'll ask them to start the application.
+
+
+~~~
+systemctl start httpd
+~~~
+~~~
+systemctl status httpd
+~~~
+
+The application is now active.
+
+
+
+Now, verify again whether the application is listening on port 80.
+
+
+~~~
+netstat -plan | grep -i 80
+~~~
+
+The application is now listening on port 80.
+
+
+This completes the first troubleshooting step. Ask the user to run a Telnet command to verify whether the application server's IP address is reachable on the specified port.
+
+
+~~~
+telnet 10.0.0.152 80
+~~~
+
+If not, proceed to the next step.
+
+Step 2: Verify Network Firewall Rules
+
+Check the subnet's Security List and confirm that an ingress rule for TCP port 80 exists on the destination server.
+
+If the rule is missing, add:
+
+An Ingress Rule on the destination subnet allowing TCP port 80 from the source subnet CIDR.
+An Egress Rule on the source subnet allowing traffic to the destination subnet on TCP port 80.
+
+This ensures that traffic is permitted in both directions.
+
+This completes the second troubleshooting step. Ask the user to run the Telnet command again to verify whether the application server's IP address is now reachable on the specified port.
+
+
+If not, proceed to the next step
+
+
+Step 3: Review the Application Server Firewall
+
+Run the following command to verify whether port 80 is allowed through the server firewall.
+
+
+~~~
+firewall-cmd --list-ports
+~~~
+
+As we can see, 80 port is not added
+
+
+Now, add port 80 to firewall and reload the firewall configuration.
+
+~~~
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+~~~
+~~~
+systemctl reload firewalld
+~~~
+
+
+Now, run the firewall status command again to verify that port 80 has been successfully added and is allowed.
+
+~~~
+firewall-cmd --list-ports
+~~~
+
+Finally, ask the user to run the Telnet command again to confirm that the application server's IP address is reachable on port 80.
+
+~~~
+telnet 10.0.0.152 80
+~~~
+
+the user's server can now successfully connect to the destination server's application on port 80.
+
+
+
+
+
