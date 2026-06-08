@@ -212,6 +212,9 @@ The command returned no output, confirming that no service was listening on Port
 
 An Apache Web Server (`httpd`) was installed on the target server:
 
+### Note: Since the current session is connected to the Bastion Server, running sudo yum install httpd -y here would install Apache on the Bastion Server. To install Apache on the target server, first connect to the Bastion Test Server using its public IP, and then run the command. Once Apache is installed and listening on port 80, Telnet connectivity from the Bastion Server to the Bastion Test Server's private IP on port 80 should succeed.
+
+
 ```bash
 sudo yum install httpd -y
 ```
@@ -257,6 +260,7 @@ Once the Apache service started listening on Port 80, the Telnet connectivity te
 ```bash
 telnet <target-private-ip> 80
 ```
+
 
 ### Key Learning
 
