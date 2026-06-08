@@ -36,6 +36,10 @@ Successful output:
 ```bash
 64 bytes from 10.0.0.10: icmp_seq=1 ttl=64 time=0.5 ms
 ```
+
+<img width="1671" height="802" alt="image" src="https://github.com/user-attachments/assets/02a74fab-5ec9-4ae0-9a91-6b2801fddf23" />
+
+
 <img width="820" height="427" alt="image" src="https://github.com/user-attachments/assets/3e1318b2-e4fd-4e2e-ae52-1e05bac0270d" />
 
 
