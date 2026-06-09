@@ -90,8 +90,11 @@ This completes the first troubleshooting step. Ask the user to run a Telnet comm
 
 
 ~~~
-telnet 10.0.0.152 80
+telnet 10.0.0.126 80
 ~~~
+
+<img width="550" height="91" alt="image" src="https://github.com/user-attachments/assets/51becef2-a5e8-4f6d-af1a-ad6595cd502a" />
+
 
 If not, proceed to the next step.
 
@@ -103,6 +106,11 @@ If the rule is missing, add:
 
 An Ingress Rule on the destination subnet allowing TCP port 80 from the source subnet CIDR.
 An Egress Rule on the source subnet allowing traffic to the destination subnet on TCP port 80.
+
+<img width="1586" height="445" alt="image" src="https://github.com/user-attachments/assets/4bc7f6a1-0940-4ac0-b205-f4c52801ac41" />
+<img width="1586" height="379" alt="image" src="https://github.com/user-attachments/assets/8b44b009-e138-4bb6-b48d-b36a16a80b9b" />
+
+
 
 This ensures that traffic is permitted in both directions.
 
