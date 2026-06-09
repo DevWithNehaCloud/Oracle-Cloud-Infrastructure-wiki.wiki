@@ -3,10 +3,14 @@ Suppose there are two servers:
 
 one serves as the application server and the other as the user's server
 
-The application server is referred to as Test_Instance, while the user's server is called test2_instance
+The application server is referred to as bastion-server, while the user's server is called bastion-test-server
+
+
+                   Application server                                          User's server
 
 
 
+<img width="1408" height="381" alt="image" src="https://github.com/user-attachments/assets/652e148d-58e5-459c-a522-493093e03f8f" />
 
 
 
@@ -14,6 +18,7 @@ In this scenario, the user is unable to connect to the application server using 
 
 As part of the troubleshooting process, the OCI Administrator should request the output of a Telnet test to verify connectivity to the target application server's IP address and port 80. This helps determine whether the port is reachable and assists in identifying potential network, firewall, or security rule issues.
 
+<img width="711" height="417" alt="image" src="https://github.com/user-attachments/assets/b7114f04-bf9d-4142-8af0-2228163a6a3e" />
 
 
 
@@ -37,6 +42,9 @@ netstat -plan | grep -i 80
 
 As we can see, the application is not running and is not listening on port 80.
 
+<img width="965" height="799" alt="image" src="https://github.com/user-attachments/assets/08a32f18-ed91-471e-a7e0-672ca4221504" />
+
+<img width="976" height="847" alt="image" src="https://github.com/user-attachments/assets/e2506990-40fa-4708-aa86-d768acd80a41" />
 
 
 
@@ -50,6 +58,7 @@ systemctl status httpd
 ~~~
 
 If not, we'll ask them to start the application.
+<img width="1020" height="130" alt="image" src="https://github.com/user-attachments/assets/21b07a6d-11ef-4edb-a102-ce56f8ea335a" />
 
 
 ~~~
@@ -61,6 +70,7 @@ systemctl status httpd
 
 The application is now active.
 
+<img width="1276" height="452" alt="image" src="https://github.com/user-attachments/assets/16d96208-26c9-48a6-89ae-f1fe8b22aeb7" />
 
 
 Now, verify again whether the application is listening on port 80.
@@ -71,6 +81,9 @@ netstat -plan | grep -i 80
 ~~~
 
 The application is now listening on port 80.
+
+<img width="1637" height="629" alt="image" src="https://github.com/user-attachments/assets/91f7a124-2245-4cd5-b113-14f272fefdda" />
+
 
 
 This completes the first troubleshooting step. Ask the user to run a Telnet command to verify whether the application server's IP address is reachable on the specified port.
