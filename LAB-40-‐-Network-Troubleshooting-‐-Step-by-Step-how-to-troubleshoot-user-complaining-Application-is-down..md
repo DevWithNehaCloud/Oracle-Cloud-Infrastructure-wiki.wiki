@@ -116,6 +116,9 @@ This ensures that traffic is permitted in both directions.
 
 This completes the second troubleshooting step. Ask the user to run the Telnet command again to verify whether the application server's IP address is now reachable on the specified port.
 
+<img width="671" height="92" alt="image" src="https://github.com/user-attachments/assets/a45760e3-d629-42b8-b5c7-2b6425ea1226" />
+
+
 
 If not, proceed to the next step
 
@@ -131,16 +134,23 @@ firewall-cmd --list-ports
 
 As we can see, 80 port is not added
 
+<img width="591" height="66" alt="image" src="https://github.com/user-attachments/assets/879f0fdc-7345-4401-9e80-4e1fd891753c" />
+
+
 
 Now, add port 80 to firewall and reload the firewall configuration.
 
 ~~~
 firewall-cmd --permanent --zone=public --add-port=80/tcp
 ~~~
+<img width="1006" height="77" alt="image" src="https://github.com/user-attachments/assets/54db32f3-b5ac-4c5f-9448-9d4f2c88b01d" />
+
+
 ~~~
 systemctl reload firewalld
 ~~~
 
+<img width="574" height="66" alt="image" src="https://github.com/user-attachments/assets/f050f389-3535-416a-b4be-ec0aa291e1cb" />
 
 Now, run the firewall status command again to verify that port 80 has been successfully added and is allowed.
 
@@ -148,15 +158,19 @@ Now, run the firewall status command again to verify that port 80 has been succe
 firewall-cmd --list-ports
 ~~~
 
+<img width="631" height="68" alt="image" src="https://github.com/user-attachments/assets/e8f6eae7-5f60-4fcd-bea2-e089ae54fffa" />
+
+
 Finally, ask the user to run the Telnet command again to confirm that the application server's IP address is reachable on port 80.
 
 ~~~
-telnet 10.0.0.152 80
+telnet 10.0.0.126 80
 ~~~
 
 the user's server can now successfully connect to the destination server's application on port 80.
 
 
+<img width="759" height="130" alt="image" src="https://github.com/user-attachments/assets/828ca2d6-3a52-4a96-88fe-d57d89757f91" />
 
 
 
