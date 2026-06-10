@@ -28,7 +28,11 @@ Security Hardening is the process of **securing a server by reducing its vulnera
 * Restricting root access and enforcing strict password/SSH policies.
 
 ### Hardened Server / Hardened Image
-A **Hardened Server** is an instance where all these security best practices have been successfully applied. The server your mentor created—named **"Server with Hardened Image"**—refers to a baseline VM that has been fortified against security threats and fully complies with corporate security standards.
+A **Hardened Server** is an instance where all security best practices have been successfully applied. 
+
+For example, suppose we create a new server and name it **"Server with Hardened Image"**. This server will serve as our baseline VM—one that has been thoroughly fortified against security threats and fully complies with corporate security standards. Once this baseline server is validated, we capture its state to create our master **Hardened Image**, ensuring every future instance launched from it is automatically secure.
+
+This image serves as a golden template for provisioning new instances, ensuring that every server launched from it starts with the same approved security configuration, reducing deployment time and maintaining security consistency across the environment.
 
 ---
 
