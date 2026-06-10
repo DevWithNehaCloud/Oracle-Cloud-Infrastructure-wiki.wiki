@@ -1,1 +1,67 @@
-a
+# Topic: Understanding Custom Images & Server Hardening in Cloud Architecture
+
+## 1. Default Image vs. Custom Image
+
+### Default Image (OS Provided)
+When you provision a new Virtual Machine (VM) or instance in a cloud environment (such as OCI, AWS, or Azure), you typically start with a **Default Image** (e.g., Oracle Linux, Ubuntu, Windows Server). 
+
+* This is a "Plain Vanilla" or baseline operating system configuration.
+* It contains only the core components and essential files required to run the OS.
+* It **does not** include your organization's specific security policies, custom tools, or required packages (such as `httpd`, `unzip`, or monitoring agents).
+
+### Custom Image
+A **Custom Image** is a personalized template created from an existing VM that already contains your specific configurations, software installations, and security patches.
+
+* It acts as a "Golden Image" or a blueprint.
+* Instead of configuring every new server from scratch, you capture the state of a fully configured VM and save it as a template. 
+* Any new VM launched from this Custom Image will instantly inherit all the pre-installed software and settings.
+
+---
+
+## 2. What is Security Hardening & a Hardened Server?
+
+### Security Hardening
+Security Hardening is the process of **securing a server by reducing its vulnerability surface (Attack Surface).** A default operating system is built for general utility and may contain open ports, unnecessary services, or default credentials that pose security risks. Hardening involves:
+
+* Disabling unnecessary services, daemons, and network ports.
+* Installing and updating critical security patches and software (e.g., enterprise tools, firewalls, `httpd`, `unzip`).
+* Restricting root access and enforcing strict password/SSH policies.
+
+### Hardened Server / Hardened Image
+A **Hardened Server** is an instance where all these security best practices have been successfully applied. The server your mentor created—named **"Server with Hardened Image"**—refers to a baseline VM that has been fortified against security threats and fully complies with corporate security standards.
+
+---
+
+## 3. The Purpose of Creating a Custom Image
+
+Manually installing software and verifying security compliance on every single server is time-consuming, inefficient, and highly prone to human error. We create Custom Images for two primary reasons:
+
+### A. Automation & Validation
+The core objective of making a Custom Image is **Validation**. 
+* Instead of running manual checks on every new instance, you manually install the required security software (`httpd`, `unzip`, etc.) on a single master VM **just once**.
+* You validate that everything works perfectly and meets compliance standards.
+* Once validated, you take a snapshot to create the Custom Image. This eliminates the need for manual validation on subsequent servers.
+
+### B. Scalability & Reusability
+Once the **Hardened Custom Image** is ready, it becomes reusable at scale. No matter how many web servers or application servers you need to deploy in the future, you simply attach this specific Custom Image to the new VMs. This guarantees absolute consistency and uniform security across your entire cloud infrastructure.
+
+---
+
+## 4. Understanding the "Billable Size" (e.g., 8GB Billable)
+
+When working with Custom Images in the cloud, you will often notice a metric like **"8GB Billable"** associated with your image. 
+
+> 📘 **Note on Cloud Billing:** 
+> While standard default OS images are often provided at no extra cost by the cloud vendor, storing a Custom Image requires dedicated cloud storage. When you install additional packages (like Apache/`httpd`, utilities, and security tools), the total footprint of the OS increases. The **Billable Size** represents the exact amount of data storage you are utilizing to save that custom configuration. You are billed for the storage space this template occupies in the cloud repository.
+
+---
+
+## 5. Comparison: Default Image vs. Custom (Hardened) Image
+
+| Feature | Default Image | Custom (Hardened) Image |
+| :--- | :--- | :--- |
+| **Source** | Provided by Cloud Vendor (Oracle, Ubuntu, etc.) | Created by You / Your Organization |
+| **Security Status** | Out-of-the-box settings (Not Hardened) | Highly Secure (Fully Hardened) |
+| **Pre-installed Software**| Only Core OS files | Custom Tools installed (`httpd`, `unzip`, etc.) |
+| **Deployment Time** | High (Requires post-creation manual setup) | Instant (Ready for production immediately) |
+| **Validation Requirement** | Must be manually validated on every server | Validated once during the master image creation |
