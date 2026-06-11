@@ -137,6 +137,10 @@ Log in to the newly created instance and verify that all required software packa
 
 Validate the setup by checking the installed packages and confirming that the required services are available and functioning as expected.
 
+~~~
+yum list installed httpd curl telnet unzip firewalld
+~~~
+
 <img width="1924" height="288" alt="image" src="https://github.com/user-attachments/assets/e48c82ea-4a29-4031-9975-df85db47d87b" />
 
 
