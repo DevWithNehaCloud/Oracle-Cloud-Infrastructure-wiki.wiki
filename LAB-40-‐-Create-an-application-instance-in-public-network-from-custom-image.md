@@ -123,4 +123,26 @@ After installing and configuring all required applications on the source instanc
 
 Once the custom image is available, create a new instance using the image as the source. This allows the new instance to inherit the same operating system, installed applications, configurations, and security settings captured in the custom image, ensuring consistent and repeatable deployments.
 
+<img width="1918" height="753" alt="image" src="https://github.com/user-attachments/assets/f689ef32-62a8-4c11-a4f8-6b8f6965cf0f" />
+
+<img width="1912" height="652" alt="image" src="https://github.com/user-attachments/assets/c79f5dbc-1636-4749-976a-87d40910afa3" />
+
+<img width="1532" height="782" alt="image" src="https://github.com/user-attachments/assets/23e11ca5-aa7e-4927-8e69-0bbc92736fcd" />
+
+<img width="1606" height="637" alt="image" src="https://github.com/user-attachments/assets/7d932880-e601-4e47-9145-6fc9ba946b7d" />
+
+### Step 4: Verify the Custom Image Configuration
+
+Log in to the newly created instance and verify that all required software packages and configurations are already present. Since the instance was launched from the custom image, the pre-installed applications and system settings should be inherited automatically, eliminating the need for any additional installation or configuration.
+
+Validate the setup by checking the installed packages and confirming that the required services are available and functioning as expected.
+
+<img width="1924" height="288" alt="image" src="https://github.com/user-attachments/assets/e48c82ea-4a29-4031-9975-df85db47d87b" />
+
+
+
+
+
+
+
 
