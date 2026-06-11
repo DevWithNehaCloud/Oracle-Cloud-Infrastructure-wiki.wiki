@@ -76,10 +76,10 @@ When working with Custom Images in the cloud, you will often notice a metric lik
 ### Step 1: Before creating a custom image, install and configure all required applications, packages, and system settings on the source instance. This ensures that every new instance launched from the custom image will inherit the same pre-configured environment, reducing manual setup time and maintaining consistency across deployments.
 
 ~~~
-sudo yum install -y curl zip telnet
+sudo yum install -y curl zip telnet httpd
 ~~~
 
-<img width="836" height="187" alt="image" src="https://github.com/user-attachments/assets/978cc8d6-1277-4c39-9b4c-469ffa7d3692" />
+<img width="952" height="247" alt="image" src="https://github.com/user-attachments/assets/8a0d7d37-8c7e-42a1-9987-23f29d214b3f" />
 
 To verify the installation:
 ~~~
