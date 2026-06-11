@@ -73,7 +73,20 @@ When working with Custom Images in the cloud, you will often notice a metric lik
 
 # Steps to create custom image
 
-Before creating a custom image, install and configure all required applications, packages, and system settings on the source instance. This ensures that every new instance launched from the custom image will inherit the same pre-configured environment, reducing manual setup time and maintaining consistency across deployments.
+### Step 1: Before creating a custom image, install and configure all required applications, packages, and system settings on the source instance. This ensures that every new instance launched from the custom image will inherit the same pre-configured environment, reducing manual setup time and maintaining consistency across deployments.
+
+~~~
+sudo yum install -y curl zip telnet
+~~~
+
+<img width="836" height="187" alt="image" src="https://github.com/user-attachments/assets/978cc8d6-1277-4c39-9b4c-469ffa7d3692" />
+
+To verify the installation:
+~~~
+yum list installed httpd curl telnet unzip firewalld
+~~~
+
+<img width="1211" height="220" alt="image" src="https://github.com/user-attachments/assets/93e06e20-ee95-46c1-bebc-f3bd714ede6e" />
 
 
 
@@ -87,3 +100,27 @@ Before creating a custom image, install and configure all required applications,
 
 - **telnet**  
   Network troubleshooting tool commonly used to verify Layer 4 (TCP) port reachability and test connectivity to remote services during diagnostic and triage activities.
+
+- **httpd**  
+  Apache HTTP Server package used to host and serve web content over HTTP/HTTPS. It is one of the most widely used web server applications for delivering websites and web applications.
+
+
+
+### Step 2: Create the Custom Image via OCI Console
+
+After installing and configuring all required applications on the source instance, create a custom image from the OCI Console. The custom image captures the current state of the instance's boot volume, including the operating system, installed packages, configurations, and application setup. This image can then be used to quickly launch new instances with the same pre-configured environment.
+
+
+<img width="1607" height="795" alt="image" src="https://github.com/user-attachments/assets/74a80e56-fbe5-4f5d-81f6-3dc05ac1cbd1" />
+
+<img width="1918" height="740" alt="image" src="https://github.com/user-attachments/assets/2678730e-b5b6-4c5b-94aa-619929db9d93" />
+
+<img width="1918" height="681" alt="image" src="https://github.com/user-attachments/assets/b5cca248-b3dc-4b0d-a989-07d8746dc248" />
+
+<img width="1610" height="717" alt="image" src="https://github.com/user-attachments/assets/f18af1a8-5c8d-45e3-ae7d-c823413b1763" />
+
+### Step 3: Now create a New Instance from the Custom Image
+
+Once the custom image is available, create a new instance using the image as the source. This allows the new instance to inherit the same operating system, installed applications, configurations, and security settings captured in the custom image, ensuring consistent and repeatable deployments.
+
+
