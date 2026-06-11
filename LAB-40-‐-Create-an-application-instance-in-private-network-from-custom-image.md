@@ -69,3 +69,21 @@ When working with Custom Images in the cloud, you will often notice a metric lik
 | **Pre-installed Software**| Only Core OS files | Custom Tools installed (`httpd`, `unzip`, etc.) |
 | **Deployment Time** | High (Requires post-creation manual setup) | Instant (Ready for production immediately) |
 | **Validation Requirement** | Must be manually validated on every server | Validated once during the master image creation |
+
+
+# Steps to create custom image
+
+Before creating a custom image, install and configure all required applications, packages, and system settings on the source instance. This ensures that every new instance launched from the custom image will inherit the same pre-configured environment, reducing manual setup time and maintaining consistency across deployments.
+
+
+
+### Package Breakdown
+
+- **curl**  
+  Command-line utility used to transfer data and interact with services over network protocols such as HTTP, HTTPS, and FTP.
+
+- **zip**  
+  File compression and archiving utility used to package multiple files and directories into a single compressed archive.
+
+- **telnet**  
+  Network troubleshooting tool commonly used to verify Layer 4 (TCP) port reachability and test connectivity to remote services during diagnostic and triage activities.
