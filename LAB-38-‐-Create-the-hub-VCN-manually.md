@@ -109,7 +109,7 @@ Next, we need to add the required Ingress and Egress security rules to the Secur
 
 9. Adding Ingress and Egress security rules
 
-<img width="1918" height="561" alt="image" src="https://github.com/user-attachments/assets/d2389aca-77d7-4286-85ac-6657076a1152" />
+<img width="1532" height="630" alt="image" src="https://github.com/user-attachments/assets/91d73d04-d040-4ba9-b435-934958ac4f12" />
 
 <img width="1918" height="645" alt="image" src="https://github.com/user-attachments/assets/f11df37b-d821-485c-b555-3b6c33ef6c74" />
 
@@ -117,8 +117,12 @@ Next, we need to add the required Ingress and Egress security rules to the Secur
 
 Ingress and Egress security rules has been defined
 
+<img width="1585" height="392" alt="image" src="https://github.com/user-attachments/assets/8005c181-27b6-42e4-84ae-63b7a600ca1b" />
+<img width="1507" height="57" alt="image" src="https://github.com/user-attachments/assets/b57d69e0-f3c3-46d9-bf93-821004786645" />
 
-<img width="1591" height="767" alt="image" src="https://github.com/user-attachments/assets/e5c46f14-98d7-4621-bbb6-aadb49d45a0f" />
+
+<img width="1222" height="367" alt="image" src="https://github.com/user-attachments/assets/dc81b279-93b1-48e8-93bc-f44d958ac1df" />
+
 
 Once the security rules are configured:
 
