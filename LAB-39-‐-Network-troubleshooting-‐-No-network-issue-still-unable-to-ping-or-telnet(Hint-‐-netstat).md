@@ -137,7 +137,7 @@ An Egress Rule on the source subnet allowing traffic to the destination subnet o
 
 This ensures that traffic is permitted in both directions.
 
-This completes the second troubleshooting step. Ask the user to run the Telnet command again to verify whether the application server's IP address is now reachable on the specified port.
+This completes the second troubleshooting step. Now run the telnet command again to verify whether the application server's IP address is now reachable on the specified port.
 
 <img width="671" height="92" alt="image" src="https://github.com/user-attachments/assets/a45760e3-d629-42b8-b5c7-2b6425ea1226" />
 
