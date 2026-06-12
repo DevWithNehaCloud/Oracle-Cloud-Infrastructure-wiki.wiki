@@ -1,22 +1,45 @@
-Steps to Troubleshoot a Down Application
-Suppose there are two servers:
+---
 
-one serves as the application server and the other as the user's server
+## 📋 1. Scenario Overview
+The lab environment consists of two cloud instances configured to test network connectivity and application accessibility:
 
-The application server is referred to as bastion-server, while the user's server is called bastion-test-server
+* **Source Server (User App Server):** Used to access the application and initiate connectivity tests.
+* **Destination Server (Prod App Server):** Hosts the web application and services requests on Port 80.
 
+---
 
-                   Application server                                          User's server
+## ❌ 2. Issue Description
+* **Problem:** The User App Server is unable to establish a connection to the Prod App Server over **Port 80**.
+* **Initial Symptom:** Running a `telnet` command from the source server resulted in a **"Connection Refused"** error:
+    ```bash
+    telnet <Destination_IP> 80
+    # Output: Connection refused
+    ```
 
+---
 
+## 🔍 3. Troubleshooting Workflow & Root Cause Analysis
+To resolve the issue, a systematic troubleshooting approach was followed to identify whether the blocker was at the **Application layer**, **OS Firewall layer**, or **Network/Cloud Security layer**.
 
+### Summary of Actions Taken:
+1.  **Service Verification:** Checked if any application was actively listening on Port 80 using the `netstat` command.
+2.  **Service Remediation:** Discovered no web service was running; installed and started **Apache Web Server (HTTPD)** to listen on Port 80.
+3.  **Cloud Security Alignment:** Configured OCI **Ingress and Egress Security Rules** to permit traffic over Port 80.
+4.  **OS-Level Firewall Update:** Added Port 80 to the Linux host firewall (`firewalld`) to allow incoming connections.
+5.  **Final Validation:** Verified that the `telnet` connection successfully established from the source to the destination server.
+
+---
+
+## 🚀 4. Step-by-Step Implementation & Commands
+
+                   
 <img width="1408" height="381" alt="image" src="https://github.com/user-attachments/assets/652e148d-58e5-459c-a522-493093e03f8f" />
 
 
 
 In this scenario, the user is unable to connect to the application server using its IP address on port 80.
 
-As part of the troubleshooting process, the OCI Administrator should request the output of a Telnet test to verify connectivity to the target application server's IP address and port 80. This helps determine whether the port is reachable and assists in identifying potential network, firewall, or security rule issues.
+
 
 <img width="711" height="417" alt="image" src="https://github.com/user-attachments/assets/b7114f04-bf9d-4142-8af0-2228163a6a3e" />
 
@@ -48,7 +71,7 @@ As we can see, the application is not running and is not listening on port 80.
 
 
 
-Next, we'll contact the application team to verify whether the application service is running and functioning correctly.
+Next, we will check whether the application service is running and functioning correctly.
 
 
 
@@ -57,7 +80,7 @@ Next, we'll contact the application team to verify whether the application servi
 systemctl status httpd
 ~~~
 
-If not, we'll ask them to start the application.
+If not, we will start the application.
 <img width="1020" height="130" alt="image" src="https://github.com/user-attachments/assets/21b07a6d-11ef-4edb-a102-ce56f8ea335a" />
 
 
@@ -68,7 +91,7 @@ systemctl start httpd
 systemctl status httpd
 ~~~
 
-The application is now active.
+Now application is active.
 
 <img width="1276" height="452" alt="image" src="https://github.com/user-attachments/assets/16d96208-26c9-48a6-89ae-f1fe8b22aeb7" />
 
@@ -80,13 +103,13 @@ Now, verify again whether the application is listening on port 80.
 netstat -plan | grep -i 80
 ~~~
 
-The application is now listening on port 80.
+application is now listening on port 80.
 
 <img width="1637" height="629" alt="image" src="https://github.com/user-attachments/assets/91f7a124-2245-4cd5-b113-14f272fefdda" />
 
 
 
-This completes the first troubleshooting step. Ask the user to run a Telnet command to verify whether the application server's IP address is reachable on the specified port.
+This completes the first troubleshooting step. Now run the Telnet command again to verify whether the application server's IP address is reachable on the specified port.
 
 
 ~~~
@@ -161,13 +184,13 @@ firewall-cmd --list-ports
 <img width="631" height="68" alt="image" src="https://github.com/user-attachments/assets/e8f6eae7-5f60-4fcd-bea2-e089ae54fffa" />
 
 
-Finally, ask the user to run the Telnet command again to confirm that the application server's IP address is reachable on port 80.
+Finally, run the telnet command again to confirm that the application server's IP address is reachable on port 80.
 
 ~~~
 telnet 10.0.0.126 80
 ~~~
 
-the user's server can now successfully connect to the destination server's application on port 80.
+Now successfully connect to the destination server's application on port 80.
 
 
 <img width="759" height="130" alt="image" src="https://github.com/user-attachments/assets/828ca2d6-3a52-4a96-88fe-d57d89757f91" />
