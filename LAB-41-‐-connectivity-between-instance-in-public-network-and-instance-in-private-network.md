@@ -85,6 +85,16 @@ As we can see ping is working now
 
 <img width="737" height="382" alt="image" src="https://github.com/user-attachments/assets/de5c1c93-5202-4547-ad95-cd233cbdda6e" />
 
+Now for telnet to connect on port 22 we need to add just one Ingress rule in private subnet(sl-private-subnet)
+
+here we have given the source CIDR as IPv4 CIDR Block of public subnet with the protocol TCP and destination port 22
+
+As we can see telnet on port 22 is working now
+
+<img width="593" height="130" alt="image" src="https://github.com/user-attachments/assets/0c08716f-f5e0-49bd-8041-a3463f3254ca" />
+
+
+
 
 
 
