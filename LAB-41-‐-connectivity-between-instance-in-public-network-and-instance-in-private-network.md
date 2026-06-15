@@ -1,9 +1,3 @@
-<img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/4d52e7a4-a547-49d4-bea5-c02de213e8c6" />
-<img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/9f231769-4f97-4c6a-9cb4-5a2a2373b8bd" />
-<img width="1590" height="750" alt="image" src="https://github.com/user-attachments/assets/2df689c9-7ef9-4a1b-8772-c7503150153a" />
-<img width="1672" height="781" alt="image" src="https://github.com/user-attachments/assets/f77f152a-a318-4169-a9dc-ade2590ee9aa" />
-
-
 # Lab: Network Configuration for Bi-directional Traffic Connectivity
 
 ## Objective
@@ -46,6 +40,14 @@ Before starting the configuration, ensure you have:
 * SSH Key pairs generated for instance access.
 
 ---
+
+First we will create private subnet as public subnet has been already created for the Jump Server(bastion-server)
+
+<img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/4d52e7a4-a547-49d4-bea5-c02de213e8c6" />
+<img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/9f231769-4f97-4c6a-9cb4-5a2a2373b8bd" />
+<img width="1590" height="750" alt="image" src="https://github.com/user-attachments/assets/2df689c9-7ef9-4a1b-8772-c7503150153a" />
+<img width="1672" height="781" alt="image" src="https://github.com/user-attachments/assets/f77f152a-a318-4169-a9dc-ade2590ee9aa" />
+
 
 Now we can see our Public and Private subnets are created, we can see the Jump Server(bastion-server) is already running in the public subnet
 
