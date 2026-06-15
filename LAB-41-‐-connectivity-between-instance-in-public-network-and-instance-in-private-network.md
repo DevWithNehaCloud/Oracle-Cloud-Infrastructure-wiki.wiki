@@ -63,4 +63,8 @@ As we can see, the app-server has been successfully created in the Private Subne
 
 
 ## Configuration Steps
+Step 1 : Check connectivity
+
+First, we login to jump server (bastion-server) via public key
+
 
