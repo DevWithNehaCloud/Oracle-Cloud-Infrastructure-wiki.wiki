@@ -47,4 +47,18 @@ Before starting the configuration, ensure you have:
 
 ---
 
+Now we can see our Public and Private subnets are created, we can see the Jump Server(bastion-server) is already running in the public subnet
+
+<img width="1591" height="727" alt="image" src="https://github.com/user-attachments/assets/a32eeb87-1976-4e07-8e52-21f9836d70db" />
+<img width="1592" height="562" alt="image" src="https://github.com/user-attachments/assets/41f3dc5d-0402-4448-9182-af985e6f71fe" />
+
+and we will now create the Application Server in the private subnet.
+
+<img width="1592" height="488" alt="image" src="https://github.com/user-attachments/assets/3d1ebb6a-52e5-4cd6-994c-2e757ec01c54" />
+
+As we can see, the app-server has been successfully created in the Private Subnet, with only a Private IP address assigned and no Public IP address.
+
+
+
 ## Configuration Steps
+
