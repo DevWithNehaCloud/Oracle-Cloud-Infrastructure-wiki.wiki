@@ -1,7 +1,7 @@
 # Lab: Network Configuration for Bi-directional Traffic Connectivity
 
 ## Objective
-The main goal of this lab is to establish **bi-directional traffic connectivity** between an instance located in a Public Subnet (acting as a Jump Server) and an instance located in a Private Subnet (acting as an Application Server) within the **same Virtual Cloud Network (VCN)**.
+The main goal of this lab is to establish **bi-directional traffic connectivity** between an instance located in a Public Subnet (acting as a Jump Server) **bastion-server** and an instance located in a Private Subnet (acting as an Application Server) **app-server** within the **same Virtual Cloud Network (VCN)**.
 
 ---
 
