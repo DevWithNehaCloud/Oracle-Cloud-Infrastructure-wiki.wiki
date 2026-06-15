@@ -1,1 +1,50 @@
-a
+<img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/4d52e7a4-a547-49d4-bea5-c02de213e8c6" />
+<img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/9f231769-4f97-4c6a-9cb4-5a2a2373b8bd" />
+<img width="1590" height="750" alt="image" src="https://github.com/user-attachments/assets/2df689c9-7ef9-4a1b-8772-c7503150153a" />
+<img width="1672" height="781" alt="image" src="https://github.com/user-attachments/assets/f77f152a-a318-4169-a9dc-ade2590ee9aa" />
+
+
+# Lab: Network Configuration for Bi-directional Traffic Connectivity
+
+## Objective
+The main goal of this lab is to establish **bi-directional traffic connectivity** between an instance located in a Public Subnet (acting as a Jump Server) and an instance located in a Private Subnet (acting as an Application Server) within the **same Virtual Cloud Network (VCN)**.
+
+---
+
+## Architecture Overview
+In a secure cloud architecture, production workloads (like Application Servers or Databases) are isolated inside a **Private Subnet** to protect them from direct internet access. To manage, configure, or troubleshoot these private instances safely, we use a bridge known as a **Jump Server** located in a **Public Subnet**.
+
+
+
+---
+
+## Key Concepts
+
+### What is a Jump Server (Bastion Host)?
+A **Jump Server** (sometimes referred to as a Bastion Host) is a hardened, public-facing virtual machine deployed in a Public Subnet. 
+
+* **Purpose:** It acts as a single, controlled entry point to access instances located inside private subnets.
+* **How it works:** Instead of exposing your Private Application Server directly to the internet, you first SSH/RDP into the Jump Server (which has a Public IP). From inside the Jump Server, you then connect to the Private Server using its Private IP.
+* **Security Benefit:** It minimizes the attack surface. You only need to open security ports (like Port 22 for SSH) for one public instance rather than all your internal servers.
+
+---
+
+## Lab Components
+
+| Component | Subnet Type | IP Address Type Allowed | Role |
+| :--- | :--- | :--- | :--- |
+| **VCN** | N/A | Internal CIDR Block | Network Boundary |
+| **Jump Server VM** | Public Subnet | Public & Private IP | Gateway for Admins |
+| **Application Server VM** | Private Subnet | Private IP Only | Hosts Secure Workloads |
+
+---
+
+## Prerequisites
+Before starting the configuration, ensure you have:
+* A registered Oracle Cloud Infrastructure (OCI) Account.
+* A VCN created with both a Public and a Private Subnet.
+* SSH Key pairs generated for instance access.
+
+---
+
+## Configuration Steps
