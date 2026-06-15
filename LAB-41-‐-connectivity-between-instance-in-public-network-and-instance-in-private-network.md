@@ -81,17 +81,81 @@ Note-(Here if we don't define anything in egress rule still ping will work)
 
 <img width="1675" height="815" alt="image" src="https://github.com/user-attachments/assets/9d1e9000-41a2-4a02-b79e-bb4708ce8c87" />
 
-As we can see ping is working now
+Now, attempt to ping the application server from the jump server using the command ping
 
 <img width="737" height="382" alt="image" src="https://github.com/user-attachments/assets/de5c1c93-5202-4547-ad95-cd233cbdda6e" />
+
+as we can see ping is working means connection is established
 
 Now for telnet to connect on port 22 we need to add just one Ingress rule in private subnet(sl-private-subnet)
 
 here we have given the source CIDR as IPv4 CIDR Block of public subnet with the protocol TCP and destination port 22
 
-As we can see telnet on port 22 is working now
+As we can see telnet on port 22 is working now means connection is established to an application server
 
 <img width="593" height="130" alt="image" src="https://github.com/user-attachments/assets/0c08716f-f5e0-49bd-8041-a3463f3254ca" />
+
+Step 2 : Generating keys
+
+Now create a directory named Keys
+
+~~~
+mkdir keys
+~~~
+
+~~~
+ls -lrth
+~~~
+
+<img width="601" height="110" alt="image" src="https://github.com/user-attachments/assets/d2352898-3fe8-4d7c-bca2-9ab5174f0000" />
+
+go to the Keys directory
+
+~~~
+cd keys
+~~~
+<img width="437" height="47" alt="image" src="https://github.com/user-attachments/assets/13b2454f-b806-47d9-8a84-cf4386b3ac40" />
+
+now create a file named private key in pem format (like privatekey.pem)
+
+~~~
+vi privatekey.pem
+~~~
+press esc i then paste the private key in pem format then save and exit
+<img width="900" height="607" alt="image" src="https://github.com/user-attachments/assets/364a9864-9bdf-4eda-9469-1a9885e68052" />
+
+again press esc then type :wq! and press enter for save and exit
+
+<img width="1917" height="1022" alt="image" src="https://github.com/user-attachments/assets/4e24f51e-f0d6-46c3-b922-cfac42eaf1aa" />
+
+<img width="851" height="85" alt="image" src="https://github.com/user-attachments/assets/fb6f7c65-5b0c-48a1-9cd0-00440029bf1b" />
+
+next change the access permissions of privatekey.pem file
+
+~~~
+chmod 600 privatekey.pem
+~~~
+
+<img width="562" height="42" alt="image" src="https://github.com/user-attachments/assets/edc5ae11-242f-4889-ae74-63d6280a158b" />
+
+first check the path where your key is?
+~~~
+pwd
+~~~
+
+<img width="381" height="66" alt="image" src="https://github.com/user-attachments/assets/3bb4f90f-31fd-4926-9ec7-95fcff86ba4c" />
+
+Now, attempt to access the private application server(app-server) by executing the following command.
+
+~~~
+ssh -i /home/opc/keys/privatekey.pem opc@10.0.0.158
+~~~
+
+As we can see, we have successfully configured and established connectivity between the public(jump server) to  private server(app-server).
+
+<img width="1200" height="173" alt="image" src="https://github.com/user-attachments/assets/95dbf815-5024-4b78-8941-b7720bbb9a5c" />
+
+<img width="396" height="27" alt="image" src="https://github.com/user-attachments/assets/c598cdd2-15cd-4429-954e-cf5128fb4a04" />
 
 
 
