@@ -67,7 +67,7 @@ As we can see, the app-server has been successfully created in the Private Subne
 
 
 ## Configuration Steps
-Step 1 : Check connectivity
+## Step 1 : Check connectivity
 
 First, we login to jump server (bastion-server) via public key
 
@@ -102,7 +102,7 @@ As we can see telnet on port 22 is working now means connection is established t
 
 <img width="593" height="130" alt="image" src="https://github.com/user-attachments/assets/0c08716f-f5e0-49bd-8041-a3463f3254ca" />
 
-Step 2 : Generating keys
+## Step 2 : Generating keys
 
 Now create a directory named Keys
 
