@@ -163,6 +163,69 @@ Policy has been updated now click on Create path analysis
 <img width="1702" height="786" alt="image" src="https://github.com/user-attachments/assets/d394c170-44bf-4ab0-86bf-48a353e9ba7d" />
 
 
+🛠️ Scenario: Troubleshooting Network Connectivity using OCI Network Path Analyzer
+Problem: Bastion server was unable to communicate with the App server on Port 22.
+
+Analysis: Ran the OCI Network Path Analyzer, which accurately pinpointed that the traffic was blocked at the Application Subnet's Security List (Missing Ingress Rule). [यहाँ एरर वाला स्क्रीनशॉट]
+
+<img width="1587" height="302" alt="image" src="https://github.com/user-attachments/assets/d0106500-c13f-46b7-b0bf-fabeefa0ead4" />
+
+<img width="1591" height="720" alt="image" src="https://github.com/user-attachments/assets/c65b5560-2744-416d-aea2-8d472740f3b7" />
+
+<img width="1585" height="455" alt="image" src="https://github.com/user-attachments/assets/4b521d6e-4f94-452f-adf4-4afc4ca7c5d5" />
+
+<img width="1532" height="752" alt="image" src="https://github.com/user-attachments/assets/505110c8-fc88-42ce-a55f-2bbab4a5a28c" />
+
+
+## 🛠️ Lab Scenario: Network Troubleshooting with OCI Network Path Analyzer
+
+### 🎯 Objective
+To simulate a real-world network connectivity issue and verify how the **OCI Network Path Analyzer** pinpoints the exact root cause of a failure.
+
+### 🛑 Simulated Issue
+Deliberately deleted the **Ingress Rule for Port 22 (SSH)** in the Private Subnet's Security List (which was configured to allow traffic from the Bastion Subnet CIDR). This was done to simulate a scenario where a DevOps engineer or developer forgets to open the required firewall ports.
+
+---
+
+### 📊 Analysis Findings (The Error Log)
+
+| Parameter | Observation / Result |
+| :--- | :--- |
+| **Forward Path Result** | `Unreachable` |
+| **Return Path Result** | `-` *(No return path evaluated as forward path failed)* |
+| **Security Status** | `Denied` |
+| **Routing Status** | `Forwarded based on implicit routing` |
+
+#### **Detailed Path Hop Breakdown:**
+* **Segment:** From `Bastion-Server` To `App-Server`
+* **Routing Action:** Forwarded *(Based on implicit VCN routing rules)*
+* **Security Action:** **Denied** *(Blocked by the destination subnet security posture)*
+
+---
+
+### 🔍 💡 Root Cause Identified
+
+> **Analysis Summary:** 
+> The OCI Network Path Analyzer clearly demonstrated that while internal VCN routing was functional (`Forwarded based on implicit routing`), the traffic was blocked at the destination layer (`Security Status: Denied`). 
+> 
+> This explicitly confirms a **missing or misconfigured Ingress Rule** in the destination (Application Server) Subnet's Security List.
+
+### 🔧 Resolution & Verification
+1. Re-added the missing Ingress Rule in the Private Subnet Security List:
+   * **Source Type:** CIDR (Bastion Subnet CIDR Block)
+   * **IP Protocol:** TCP
+   * **Destination Port Range:** 22
+2. Re-ran the analysis path, and the status successfully changed to **`Reachable`** for both Forward and Return paths.
+
+Resolution: Added the missing Ingress rule for Port 22 allowing traffic from the Bastion private IP. Re-ran the analyzer, and the path became successfully Reachable. [यहाँ पहले वाला सक्सेस स्क्रीनशॉट]
+
+<img width="1590" height="427" alt="image" src="https://github.com/user-attachments/assets/af9e320b-16e1-4353-893a-7273e1c4f19e" />
+
+<img width="1530" height="775" alt="image" src="https://github.com/user-attachments/assets/7254fb4f-1326-498c-8f22-575dc30bb10c" />
+
+
+
+
 
 
 
