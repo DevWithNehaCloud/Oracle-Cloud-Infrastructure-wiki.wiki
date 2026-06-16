@@ -44,9 +44,13 @@ Before starting the configuration, ensure you have:
 First we will create private subnet as public subnet has been already created for the Jump Server(bastion-server)
 
 <img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/4d52e7a4-a547-49d4-bea5-c02de213e8c6" />
-<img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/9f231769-4f97-4c6a-9cb4-5a2a2373b8bd" />
+
+<img width="1917" height="710" alt="image" src="https://github.com/user-attachments/assets/36782ae6-266f-455b-bf08-dd14499eabbd" />
+
 <img width="1590" height="750" alt="image" src="https://github.com/user-attachments/assets/2df689c9-7ef9-4a1b-8772-c7503150153a" />
-<img width="1672" height="781" alt="image" src="https://github.com/user-attachments/assets/f77f152a-a318-4169-a9dc-ade2590ee9aa" />
+
+<img width="1656" height="775" alt="image" src="https://github.com/user-attachments/assets/4b1bcd20-d6c2-4266-8218-5009c2fee937" />
+
 
 
 Now we can see our Public and Private subnets are created, we can see the Jump Server(bastion-server) is already running in the public subnet
@@ -90,6 +94,9 @@ as we can see ping is working means connection is established
 Now for telnet to connect on port 22 we need to add just one Ingress rule in private subnet(sl-private-subnet)
 
 here we have given the source CIDR as IPv4 CIDR Block of public subnet with the protocol TCP and destination port 22
+
+<img width="1592" height="692" alt="image" src="https://github.com/user-attachments/assets/5baa1b55-7c2c-4b89-930a-d50afb4cf50e" />
+
 
 As we can see telnet on port 22 is working now means connection is established to an application server
 
