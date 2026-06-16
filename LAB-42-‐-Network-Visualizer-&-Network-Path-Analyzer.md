@@ -126,3 +126,14 @@ This immediately identifies the component blocking the traffic, reducing trouble
 > **Network Visualizer** helps you understand **how the network is designed** by displaying a graphical topology.
 >
 > **Network Path Analyzer** helps you understand **why connectivity is failing** by analyzing the complete network path between a source and destination.
+
+
+
+
+<img width="1902" height="770" alt="image" src="https://github.com/user-attachments/assets/fbd05a76-b163-4a36-8e37-43efb2bf42b6" />
+
+<img width="1917" height="756" alt="image" src="https://github.com/user-attachments/assets/e3b90947-419e-45c7-99a8-4555b7a8f442" />
+
+<img width="1882" height="735" alt="image" src="https://github.com/user-attachments/assets/37b87d55-97ef-4579-ae4a-b3751e4809a0" />
+
+
