@@ -134,6 +134,40 @@ This immediately identifies the component blocking the traffic, reducing trouble
 
 <img width="1917" height="756" alt="image" src="https://github.com/user-attachments/assets/e3b90947-419e-45c7-99a8-4555b7a8f442" />
 
+Error because there is no network in hub-compute-and-storage-compartment
+
 <img width="1882" height="735" alt="image" src="https://github.com/user-attachments/assets/37b87d55-97ef-4579-ae4a-b3751e4809a0" />
+
+<img width="1917" height="767" alt="image" src="https://github.com/user-attachments/assets/0980c6e4-a502-43d8-8e9f-123680bd83cc" />
+
+<img width="1592" height="746" alt="image" src="https://github.com/user-attachments/assets/5d3f655f-9ad0-47e8-b379-8510370db1f0" />
+
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/fa5a1d04-070d-453e-996f-a516cd8302ee" />
+
+Policy has been updated now click on Create path analysis
+
+<img width="1590" height="556" alt="image" src="https://github.com/user-attachments/assets/d4a5ce27-0422-47b9-8fa9-8b96c087bc50" />
+
+<img width="1917" height="612" alt="image" src="https://github.com/user-attachments/assets/4daa34e0-84ff-4056-aa33-fb9a0615d4e5" />
+
+<img width="1917" height="580" alt="image" src="https://github.com/user-attachments/assets/b9feb6b7-9544-4501-ac02-8ac7a8111d78" />
+
+<img width="1917" height="692" alt="image" src="https://github.com/user-attachments/assets/8ee18a2b-9a8b-4fe8-aa1c-908658f2cf20" />
+
+<img width="1917" height="670" alt="image" src="https://github.com/user-attachments/assets/4fd9e6eb-b242-4196-a390-1829299cc2fa" />
+
+<img width="1912" height="432" alt="image" src="https://github.com/user-attachments/assets/c501e505-248b-497c-9419-6579c09aef62" />
+
+<img width="1600" height="687" alt="image" src="https://github.com/user-attachments/assets/20d7977c-9090-4511-b6c9-1f9076024fb9" />
+
+<img width="1702" height="786" alt="image" src="https://github.com/user-attachments/assets/d394c170-44bf-4ab0-86bf-48a353e9ba7d" />
+
+
+
+
+
+
+
+
 
 
