@@ -1,0 +1,128 @@
+# Network Visualizer vs Network Path Analyzer in OCI
+
+Both tools are available under OCI Networking and help with network troubleshooting, but they serve different purposes.
+
+| Feature | Network Visualizer | Network Path Analyzer |
+|----------|-------------------|----------------------|
+| Purpose | Visualize network topology | Troubleshoot connectivity issues |
+| Focus | Understand the network design | Identify why traffic is not reaching the destination |
+| Output | Graphical network diagram | Detailed path analysis report |
+| Traffic Required | No | No |
+| Checks Routing | Shows routes visually | Validates routing decisions |
+| Checks Security Rules | Limited visibility | Identifies exact Security List or NSG blocks |
+| Best For | Understanding architecture | Troubleshooting connectivity |
+
+## Network Visualizer
+
+Network Visualizer provides a graphical view of your OCI network resources and their relationships.
+
+It can display:
+
+- VCNs
+- Subnets
+- DRGs
+- LPGs
+- Internet Gateways
+- NAT Gateways
+- Service Gateways
+- Route relationships
+
+### Example Topology
+
+```text
+On-Premises
+      |
+     DRG
+      |
+    Hub VCN
+   /       \
+Spoke1    Spoke2
+```
+
+Using Network Visualizer, you can easily see how all components are connected and understand the overall network architecture.
+
+### Common Use Cases
+
+- Understanding Hub-and-Spoke architectures
+- Reviewing network design
+- Verifying VCN connectivity
+- Creating network documentation
+- Exporting topology diagrams
+
+## Network Path Analyzer (NPA)
+
+Network Path Analyzer is a troubleshooting tool that validates network connectivity between a source and destination without sending actual traffic.
+
+It analyzes:
+
+- Route Tables
+- Security Lists
+- Network Security Groups (NSGs)
+- Gateways
+- VCN Routing
+- DRG Routing
+
+### Example Scenario
+
+Suppose you cannot SSH from a Jump Server to an Application Server.
+
+```text
+Jump Server (10.0.1.10)
+        |
+        X
+        |
+App Server (10.0.2.10)
+```
+
+Create an NPA test with:
+
+- Source: Jump Server
+- Destination: App Server
+- Protocol: TCP
+- Port: 22
+
+### Sample Result
+
+```text
+Path Found
+↓
+Route Table: Allowed
+↓
+NSG Rule: Denied
+↓
+Connectivity Failed
+```
+
+This immediately identifies the component blocking the traffic, reducing troubleshooting time.
+
+### Common Use Cases
+
+- SSH (Port 22) connectivity issues
+- HTTP (Port 80) connectivity issues
+- HTTPS (Port 443) connectivity issues
+- Connectivity between subnets
+- Hub-and-Spoke troubleshooting
+- OCI to On-Premises connectivity validation
+- Security List and NSG validation
+
+## When to Use Which?
+
+### Use Network Visualizer When
+
+- You want to understand the network architecture.
+- You need a graphical representation of network resources.
+- You are documenting the environment.
+- You want to verify how VCNs and gateways are connected.
+
+### Use Network Path Analyzer When
+
+- A connection is failing.
+- SSH, HTTP, or HTTPS traffic is not working.
+- You need to identify blocked routes or security rules.
+- You want to validate end-to-end connectivity.
+
+## Quick Summary
+
+> **Network Visualizer** helps you understand **how the network is designed** by displaying a graphical topology.
+>
+> **Network Path Analyzer** helps you understand **why connectivity is failing** by analyzing the complete network path between a source and destination.
