@@ -224,6 +224,12 @@ Resolution: Added the missing Ingress rule for Port 22 allowing traffic from the
 <img width="1530" height="775" alt="image" src="https://github.com/user-attachments/assets/7254fb4f-1326-498c-8f22-575dc30bb10c" />
 
 
+### 🌐 What is a "Hop" in Networking?
+In computer networking, a **Hop** represents one leg of the journey that a data packet takes from its source to its destination. Every time a packet is passed from one network device (like a router, gateway, or virtual firewall) to the next, it is counted as one hop.
+
+* **In this Lab:** The OCI Network Path Analyzer breaks down the traffic route into specific **Path Hops** (e.g., from `Bastion-Server` to `App-Server` segment) to show exactly at which checkpoint the packet was allowed or denied.
+
+
 
 
 
