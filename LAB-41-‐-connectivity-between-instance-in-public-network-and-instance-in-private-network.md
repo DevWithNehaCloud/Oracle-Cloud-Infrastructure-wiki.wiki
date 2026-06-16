@@ -128,7 +128,8 @@ now create a file named private key in pem format (like privatekey.pem)
 ~~~
 vi privatekey.pem
 ~~~
-press esc i then paste the private key in pem format then save and exit
+press esc i then paste the private key content(that we have downloaded earlier in pem format before converting into .ppk) then save and exit
+
 <img width="900" height="607" alt="image" src="https://github.com/user-attachments/assets/364a9864-9bdf-4eda-9469-1a9885e68052" />
 
 again press esc then type :wq! and press enter for save and exit
