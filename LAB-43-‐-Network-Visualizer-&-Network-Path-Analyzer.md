@@ -152,7 +152,13 @@ Policy has been updated now click on Create path analysis
 
 <img width="1590" height="556" alt="image" src="https://github.com/user-attachments/assets/d4a5ce27-0422-47b9-8fa9-8b96c087bc50" />
 
+Enter the Name, select the Compartment, and choose the Protocol.
+
 <img width="1917" height="612" alt="image" src="https://github.com/user-attachments/assets/4daa34e0-84ff-4056-aa33-fb9a0615d4e5" />
+
+In the Source section, select IP Address and enter the private IP address of the bastion-server(in my case). No source port configuration is required.
+
+In the Destination section, enter the private IP address of the app-server and specify Port 22. Since we are validating connectivity using the Telnet utility through the OCI Network Path Analyzer GUI, both the destination IP address and destination port must be provided.
 
 <img width="1917" height="580" alt="image" src="https://github.com/user-attachments/assets/b9feb6b7-9544-4501-ac02-8ac7a8111d78" />
 
