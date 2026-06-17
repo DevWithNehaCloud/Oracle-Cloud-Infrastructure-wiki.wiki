@@ -49,7 +49,19 @@ Using Network Visualizer, you can easily see how all components are connected an
 - Creating network documentation
 - Exporting topology diagrams
 
-## Network Path Analyzer (NPA)
+## 🗺️ Lab Scenario: Infrastructure Verification using OCI Network Visualizer
+
+### 🎯 Objective
+To visually audit the entire VCN topology and ensure all subnets, compute instances, route tables, and security lists are correctly mapped according to the architecture design.
+
+### 🔍 Troubleshooting / Audit Use-Case
+Unlike Path Analyzer which tests live traffic, **Network Visualizer** was used to perform a architectural audit:
+1. **Verifying Isolation:** Confirmed that the `App-Server` is strictly sitting inside the Private Subnet and has no direct connections to the Internet Gateway.
+2. **Checking Associations:** Verified that the newly created custom Route Tables and Security Lists are successfully attached to their respective subnets (no orphaned configurations found).
+
+
+## Network Path Analyzer
+
 
 Network Path Analyzer is a troubleshooting tool that validates network connectivity between a source and destination without sending actual traffic.
 
@@ -127,6 +139,8 @@ This immediately identifies the component blocking the traffic, reducing trouble
 >
 > **Network Path Analyzer** helps you understand **why connectivity is failing** by analyzing the complete network path between a source and destination.
 
+# Steps for Network Visualizer
+
 
 Click on the Burger Menu in left side, select Networking than go to the Network visualizer
 
@@ -146,6 +160,9 @@ By selecting the VCN and clicking View additional resource details, you can view
 Error because there is no network in hub-compute-and-storage-compartment
 
 <img width="1882" height="735" alt="image" src="https://github.com/user-attachments/assets/37b87d55-97ef-4579-ae4a-b3751e4809a0" />
+
+
+# Steps for Network Path Analyzer
 
 Click on the Burger Menu in left side, select Networking than go to the Network Path Analyzer
 
