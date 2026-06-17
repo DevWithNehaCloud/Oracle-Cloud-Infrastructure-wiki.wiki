@@ -17,7 +17,7 @@ Therefore, a **Subnet Migration** always implies a three-step infrastructure lif
 
 ### 📊 Quick Comparison: Regional vs. AD-Specific Subnets
 
-| Feature | Regional Subnet (रीजनल सबनेट) | AD-Specific Subnet (एडी-स्पेसिफिक सबनेट) |
+| Feature | Regional Subnet  | AD-Specific Subnet  |
 | :--- | :--- | :--- |
 | **Scope / Boundary** | Spans across the **entire Region** (all Availability Domains). | Confined to **one single Availability Domain** (e.g., AD-1 only). |
 | **Primary Use Case** | Ideal for stateless layers like **Load Balancers** and **Compute (App) Nodes** that need to scale across the whole region. | Critical for stateful infrastructure and **PaaS Services (like OCI DB Systems)** that bind deeply to specific AD hardware/storage. |
