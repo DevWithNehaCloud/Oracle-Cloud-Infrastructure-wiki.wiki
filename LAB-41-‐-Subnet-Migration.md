@@ -98,3 +98,16 @@ Once resources are inside the new AD-Specific Subnet, complete the following val
 * **Security Auditing:** Validate that only authorized ports are open and no unintended public endpoints were exposed.
 * **Performance Baselining:** Compare application response times and query latencies against pre-migration metrics to ensure no degradation.
 * **Decommissioning (Clean-up):** Retain the old Regional Subnet and its dormant resources for a baking period of **24 to 48 hours**. Once stability is proven, safely terminate the old resources to optimize cloud costs.
+
+
+---
+
+## 🔄 Summary: Rollback vs. Fallback (Quick Reference)
+
+| Feature | Rollback | Fallback |
+| :--- | :--- | :--- |
+| **Concept** | **"Undo" (Abort & Reverse)** ↩️ | **"Plan B" (Alternative Route)** 🔀 |
+| **Timing** | Executed **during** the maintenance window (In-flight). | Executed **after** Go-Live (In production). |
+| **Trigger** | Migration steps failed before completion. | Migration succeeded, but production issues occurred later. |
+| **Data Impact** | **No Data Loss:** No new transactions were written. | **Data Preservation Needed:** New live transactions exist and must be synced. |
+| **Action** | Revert configurations back to the original source subnet. | Divert traffic to a secondary AD standby or DR environment. |
