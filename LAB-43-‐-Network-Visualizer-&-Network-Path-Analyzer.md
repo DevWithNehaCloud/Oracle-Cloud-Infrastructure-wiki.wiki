@@ -136,6 +136,13 @@ Select Compartment(where your VCN is) and we can see the available networks in o
 
 <img width="1917" height="756" alt="image" src="https://github.com/user-attachments/assets/e3b90947-419e-45c7-99a8-4555b7a8f442" />
 
+By selecting the VCN and clicking View additional resource details, you can view the associated Public and Private Subnet details.
+
+<img width="1867" height="566" alt="image" src="https://github.com/user-attachments/assets/c020cc92-8e38-4126-bd0a-a777203aa1e7" />
+
+<img width="1266" height="752" alt="image" src="https://github.com/user-attachments/assets/6c29b3dc-fab6-412f-990f-00a8a1650bf2" />
+
+
 Error because there is no network in hub-compute-and-storage-compartment
 
 <img width="1882" height="735" alt="image" src="https://github.com/user-attachments/assets/37b87d55-97ef-4579-ae4a-b3751e4809a0" />
