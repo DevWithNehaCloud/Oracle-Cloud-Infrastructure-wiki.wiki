@@ -71,13 +71,12 @@ As we can see, the app-server has been successfully created in the Private Subne
 
 First, we login to jump server (bastion-server) via public key
 
-<img width="822" height="100" alt="image" src="https://github.com/user-attachments/assets/64856077-5d3b-45b2-8b22-1927f4186133" />
-
-
 Ingress and Egress security rule of public subnet(hub-custom-sl)
 <img width="1672" height="812" alt="image" src="https://github.com/user-attachments/assets/9e3c1f40-7715-463b-97dd-1bea6a7ce6bd" />
 
-Ingress and Egress security rule of private subnet(sl-private-subnet)
+<img width="822" height="100" alt="image" src="https://github.com/user-attachments/assets/64856077-5d3b-45b2-8b22-1927f4186133" />
+
+Now for ping from jump server to application server first we define Ingress and Egress security rule of private subnet(sl-private-subnet)
 
 In Ingress rule we have given the IPv4 CIDR Block of public subnet with the protocol ICMP
 
