@@ -43,6 +43,8 @@ Before starting the configuration, ensure you have:
 
 First we will create private subnet as public subnet has been already created for the Jump Server(bastion-server)
 
+Note: Before creating a private subnet, we will first create a dedicated Security List(sl-private-subnet) and Route Table(rt-private-subnet) specifically for it, ensuring complete isolation from the public subnet's configurations.
+
 <img width="1917" height="687" alt="image" src="https://github.com/user-attachments/assets/4d52e7a4-a547-49d4-bea5-c02de213e8c6" />
 
 <img width="1917" height="710" alt="image" src="https://github.com/user-attachments/assets/36782ae6-266f-455b-bf08-dd14499eabbd" />
