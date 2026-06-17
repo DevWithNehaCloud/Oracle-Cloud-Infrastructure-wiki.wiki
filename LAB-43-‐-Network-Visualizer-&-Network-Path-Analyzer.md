@@ -128,15 +128,19 @@ This immediately identifies the component blocking the traffic, reducing trouble
 > **Network Path Analyzer** helps you understand **why connectivity is failing** by analyzing the complete network path between a source and destination.
 
 
-
+Click on the Burger Menu in left side, select Networking than go to the Network visualizer
 
 <img width="1902" height="770" alt="image" src="https://github.com/user-attachments/assets/fbd05a76-b163-4a36-8e37-43efb2bf42b6" />
+
+Select Compartment(where your VCN is) and we can see the available networks in our VCN
 
 <img width="1917" height="756" alt="image" src="https://github.com/user-attachments/assets/e3b90947-419e-45c7-99a8-4555b7a8f442" />
 
 Error because there is no network in hub-compute-and-storage-compartment
 
 <img width="1882" height="735" alt="image" src="https://github.com/user-attachments/assets/37b87d55-97ef-4579-ae4a-b3751e4809a0" />
+
+Click on the Burger Menu in left side, select Networking than go to the Network Path Analyzer
 
 <img width="1917" height="767" alt="image" src="https://github.com/user-attachments/assets/0980c6e4-a502-43d8-8e9f-123680bd83cc" />
 
