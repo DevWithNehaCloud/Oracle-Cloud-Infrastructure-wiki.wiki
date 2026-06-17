@@ -1,6 +1,32 @@
 # Comprehensive Subnet Migration Guide: Regional to AD-Specific Subnets
 
-## 📌 1. Objective & Context
+
+## 🏗️ 1. Architectural Foundation & Limitations
+
+Before planning a migration, it is critical to understand the underlying architecture of Oracle Cloud Infrastructure (OCI) networking:
+
+### 🚫 The "No-Conversion" Rule
+In OCI, **you cannot directly convert, change, or move an existing subnet** from a Regional Subnet to an AD-Specific Subnet, or vice-versa. There is no toggle or button to alter a subnet's scope once it is created. 
+
+Therefore, a **Subnet Migration** always implies a three-step infrastructure lifecycle:
+1. **Create** a brand-new target subnet with the desired scope (AD-Specific).
+2. **Migrate/Move** the actual workloads, data, and configurations from the old subnet to the new one.
+3. **Decommission** (delete) the old subnet once validation is complete.
+
+---
+
+### 📊 Quick Comparison: Regional vs. AD-Specific Subnets
+
+| Feature | Regional Subnet (रीजनल सबनेट) | AD-Specific Subnet (एडी-स्पेसिफिक सबनेट) |
+| :--- | :--- | :--- |
+| **Scope / Boundary** | Spans across the **entire Region** (all Availability Domains). | Confined to **one single Availability Domain** (e.g., AD-1 only). |
+| **Primary Use Case** | Ideal for stateless layers like **Load Balancers** and **Compute (App) Nodes** that need to scale across the whole region. | Critical for stateful infrastructure and **PaaS Services (like OCI DB Systems)** that bind deeply to specific AD hardware/storage. |
+| **The PaaS Trapped-Data Issue** | If a PaaS service is deployed here and that specific AD goes down, the PaaS service **cannot jump or auto-failover** to another AD dynamically because its underlying block storage is physically tied to the original AD. | By using AD-specific subnets, you can cleanly build a **Primary-Standby architecture** (Primary in AD-1 Subnet, Standby/Replica in AD-2 Subnet) for true High Availability. |
+
+---
+
+
+## 📌 2. Objective & Context
 In Oracle Cloud Infrastructure (OCI), while **Regional Subnets** provide high availability across multiple Availability Domains (ADs) for standard resources, certain **PaaS (Platform as a Service)** components (such as OCI DB Systems or specialized data stores) are architecturally tied to a specific AD. 
 
 If a Regional Subnet experiences an isolated AD failure, these PaaS services do not automatically failover or "jump" to another AD due to storage and underlying data locking. To establish a true High Availability (HA) or Disaster Recovery (DR) topology for these services, resources must be migrated into structured **AD-Specific Subnets**.
