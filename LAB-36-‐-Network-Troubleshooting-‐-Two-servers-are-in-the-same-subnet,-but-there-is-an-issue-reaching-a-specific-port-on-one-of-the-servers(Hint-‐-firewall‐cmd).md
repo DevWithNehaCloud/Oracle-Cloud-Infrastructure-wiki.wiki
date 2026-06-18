@@ -179,7 +179,8 @@ We can see that the required port is now listed in the firewalld configuration, 
 
 6. Now, let's test the port connectivity again to verify that the newly added firewall rule is allowing traffic to reach the target service.
 
-<img width="615" height="62" alt="image" src="https://github.com/user-attachments/assets/477ade14-a135-4002-9319-117cca087521" />
+<img width="705" height="82" alt="image" src="https://github.com/user-attachments/assets/e623a13b-335d-470d-9e61-3dba01c38284" />
+
 
 ## Troubleshooting: Telnet on Port 80 Showing "Connection Refused"
 
