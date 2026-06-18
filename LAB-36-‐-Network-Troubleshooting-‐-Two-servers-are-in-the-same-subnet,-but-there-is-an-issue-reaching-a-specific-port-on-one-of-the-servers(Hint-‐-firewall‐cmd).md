@@ -11,12 +11,10 @@
 <img width="1597" height="327" alt="image" src="https://github.com/user-attachments/assets/77bdb499-2a6a-4ea6-ab6c-a6a2f71c6e32" />
 <img width="1492" height="77" alt="image" src="https://github.com/user-attachments/assets/b4698510-f780-490e-bc51-d45225944ad7" />
 
+login through bastion-server public Ip address
 
+<img width="592" height="250" alt="image" src="https://github.com/user-attachments/assets/c90bf05d-dde3-4ab2-b0f4-bda252a41f51" />
 
-
-<img width="1593" height="592" alt="image" src="https://github.com/user-attachments/assets/1c2904ca-46a3-45c6-aa10-70dc6c15f7ec" />
-
-<img width="590" height="220" alt="image" src="https://github.com/user-attachments/assets/847eab5d-ce9a-49bf-a852-4ea5555ec8f3" />
 
 
 ---
@@ -43,10 +41,13 @@ Successful output:
 64 bytes from 10.0.0.10: icmp_seq=1 ttl=64 time=0.5 ms
 ```
 
-<img width="1671" height="802" alt="image" src="https://github.com/user-attachments/assets/02a74fab-5ec9-4ae0-9a91-6b2801fddf23" />
+<img width="1582" height="441" alt="image" src="https://github.com/user-attachments/assets/aa15b330-c054-4218-8ec0-00c1525b48ee" />
 
+<img width="1591" height="384" alt="image" src="https://github.com/user-attachments/assets/fd0cbd4a-fc1b-4bd9-a5b8-16045daf682f" />
 
-<img width="820" height="427" alt="image" src="https://github.com/user-attachments/assets/3e1318b2-e4fd-4e2e-ae52-1e05bac0270d" />
+now we are pinging from bastion-server to bastion-test-server(using its private ip)
+
+<img width="707" height="185" alt="image" src="https://github.com/user-attachments/assets/2dbc306e-cd86-4cf8-b971-a1882382cd29" />
 
 
 The ping test is successful, indicating that the target host IP is reachable and Layer 3 network connectivity has been established between the source and destination servers.
@@ -61,9 +62,20 @@ Use tools such as Telnet or Netcat (nc) to test connectivity to the target port.
 telnet <Server-B-IP> port
 ~~~
 
+now we are doing telnet from bastion-server to bastion-test-server on port 22
 
-<img width="746" height="123" alt="image" src="https://github.com/user-attachments/assets/d39f0274-df32-453f-8202-4a999621cbe6" />
+<img width="1590" height="485" alt="image" src="https://github.com/user-attachments/assets/fd6f3420-01dd-430c-9e62-d5eebefe715b" />
 
+
+<img width="504" height="148" alt="image" src="https://github.com/user-attachments/assets/2c94c59b-a812-4cee-8b4e-9e8d51493cba" />
+
+Now, we will perform a Telnet connectivity test from the bastion-server to the bastion-test-server on port 80 to verify network connectivity and confirm that the service is reachable.
+
+<img width="797" height="87" alt="image" src="https://github.com/user-attachments/assets/79010591-8ebf-45f7-89e5-4b71ebce010d" />
+
+<img width="1592" height="555" alt="image" src="https://github.com/user-attachments/assets/74d5f02c-e792-4f52-b645-c0db52319a7f" />
+
+<img width="810" height="88" alt="image" src="https://github.com/user-attachments/assets/0a2fd3ca-2d7b-4d92-acc8-1d451c728cac" />
 
 
 
@@ -185,15 +197,11 @@ Connection refused
 
 Even though Port 80 was already allowed in the OCI Security List(in Ingress and Egress rule) and Linux firewall (`firewalld`), the connection was still being refused.
 
-<img width="1675" height="810" alt="image" src="https://github.com/user-attachments/assets/c530adaa-334e-4c8c-b6b8-b59fa931d3f3" />
 
-<img width="629" height="66" alt="image" src="https://github.com/user-attachments/assets/28230ffb-df92-42f5-b996-3e4208c8082c" />
 
 ### Note:- For the Egress Rule, instead of specifying the private IP addresses of the Bastion Server and Bastion Test Server, you can use 0.0.0.0/0 as the destination CIDR for both TCP and ICMP traffic.
 
 ### This is generally acceptable because egress rules are typically more permissive than ingress rules, allowing outbound traffic to reach any destination while still maintaining control through ingress restrictions and other security mechanisms.
-
-<img width="1675" height="737" alt="image" src="https://github.com/user-attachments/assets/4d4eda71-18f3-478f-8eb4-e4db17cdbe87" />
 
 ### Note: Using only the private IP addresses in the egress rule is sufficient for connectivity tests such as ping (ICMP) and telnet (TCP) between the servers. However, if the server needs to access external repositories or download packages (for example, installing Apache), outbound internet access is required. In such cases, configure the egress rule with 0.0.0.0/0 to allow traffic to reach internet-hosted resources. Otherwise, package downloads and updates may fail. Additionally, ensure that the egress rule allows the required ports, such as TCP 80 (HTTP) and TCP 443 (HTTPS), or simply allow all protocols/ports if appropriate for your environment. Most package repositories and software downloads use HTTP/HTTPS traffic, so restricting **egress** to only internal IPs or specific ports may prevent package installation, updates, and other internet-based downloads or simply you can select all protocols option.
 
@@ -278,7 +286,8 @@ Allowing a port in the Security List, NSG, or Linux firewall only permits traffi
 
 <img width="1918" height="451" alt="image" src="https://github.com/user-attachments/assets/c3b69136-1c26-4742-aebe-4dcd0d9504b2" />
 
-<img width="795" height="130" alt="image" src="https://github.com/user-attachments/assets/fb30e132-0e13-4003-ad2f-9fec96ffc63b" />
+<img width="541" height="108" alt="image" src="https://github.com/user-attachments/assets/7beb0fce-3b3b-4a28-b893-a4b6202528f0" />
+
 
 ### What Does a Successful Ping Confirm?
 
