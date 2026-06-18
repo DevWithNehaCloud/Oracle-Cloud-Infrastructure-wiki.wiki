@@ -200,15 +200,9 @@ Even though Port 80 was already allowed in the OCI Security List(in Ingress and 
 
 
 
-### Note:- For the Egress Rule, instead of specifying the private IP addresses of the Bastion Server and Bastion Test Server, you can use 0.0.0.0/0 as the destination CIDR for both TCP and ICMP traffic.
+### Note:- For the Egress Rule, instead of specifying the private IP addresses of the Bastion Test Server, you can use 0.0.0.0/0 as the destination CIDR and select ALL protocols option.
 
 ### This is generally acceptable because egress rules are typically more permissive than ingress rules, allowing outbound traffic to reach any destination while still maintaining control through ingress restrictions and other security mechanisms.
-
-### Note: Using only the private IP addresses in the egress rule is sufficient for connectivity tests such as ping (ICMP) and telnet (TCP) between the servers. However, if the server needs to access external repositories or download packages (for example, installing Apache), outbound internet access is required. In such cases, configure the egress rule with 0.0.0.0/0 to allow traffic to reach internet-hosted resources. Otherwise, package downloads and updates may fail. Additionally, ensure that the egress rule allows the required ports, such as TCP 80 (HTTP) and TCP 443 (HTTPS), or simply allow all protocols/ports if appropriate for your environment. Most package repositories and software downloads use HTTP/HTTPS traffic, so restricting **egress** to only internal IPs or specific ports may prevent package installation, updates, and other internet-based downloads or simply you can select all protocols option.
-
-<img width="1625" height="52" alt="image" src="https://github.com/user-attachments/assets/43d1f7b8-d99e-4d2a-a917-aeb465b8a751" />
-
-
 
 
 ### Root Cause
