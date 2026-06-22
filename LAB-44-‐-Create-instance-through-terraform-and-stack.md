@@ -58,6 +58,12 @@ again throwing an error
 
 <img width="1512" height="222" alt="image" src="https://github.com/user-attachments/assets/67b28810-72ed-4919-9167-587b91f96fe5" />
 
+add this provider block
+
+<img width="1557" height="397" alt="image" src="https://github.com/user-attachments/assets/798d53fb-fb42-427f-ac9a-c6e7ea2283ca" />
+
+again terraform plan command will stuck
+
 Now add this line
 
 <img width="1532" height="402" alt="image" src="https://github.com/user-attachments/assets/6fab8b53-8d18-4aad-85d1-feabd1e60b19" />
