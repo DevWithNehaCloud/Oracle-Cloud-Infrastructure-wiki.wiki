@@ -1,6 +1,6 @@
 # Steps to Create Instance through terraform
 
-Step 1. First create instance in OCI console
+## Step 1. First create instance in OCI console
 
 
 <img width="1917" height="812" alt="image" src="https://github.com/user-attachments/assets/e6419d5b-0a2d-4588-9dd1-de3fb8c840cd" />
