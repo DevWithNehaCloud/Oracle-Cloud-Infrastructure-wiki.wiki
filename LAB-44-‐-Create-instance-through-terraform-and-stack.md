@@ -642,6 +642,18 @@ This approach allows you to:
 
 <img width="1549" height="212" alt="image" src="https://github.com/user-attachments/assets/dcdfec4b-720e-4d3d-abe3-59ef2d1c4d18" />
 
+<img width="1477" height="280" alt="image" src="https://github.com/user-attachments/assets/8a46ae94-944f-4042-a988-ecc7afb65e58" />
+
+<img width="1485" height="335" alt="image" src="https://github.com/user-attachments/assets/1d96c27a-9ad6-4095-8faf-8da106e2db41" />
+
+<img width="1487" height="189" alt="image" src="https://github.com/user-attachments/assets/1383c6e8-c6d9-49cb-83bf-0f92091af5e9" />
+
+instance has been terminated, now you can check in console
+
+<img width="1592" height="327" alt="image" src="https://github.com/user-attachments/assets/1e755e93-a9e8-465a-8718-1b0ae28a9110" />
+
+
+
 
 
 
