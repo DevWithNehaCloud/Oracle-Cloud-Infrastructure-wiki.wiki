@@ -496,7 +496,7 @@ Now check in console instance has been created successfully
 
 <img width="1557" height="250" alt="image" src="https://github.com/user-attachments/assets/ca5eb71f-3451-4c49-a04f-92ba445e6938" />
 
-Now we are creating another terraform-database-server in private subnet only with private IP using terraform script. this time i will not take help of OCI console, I already have a script I will only modify it and create an instance
+# Now I am creating another terraform-database-server in private subnet only with private IP using terraform script. this time i will not take help of OCI console, I already have a script I will only modify it and create an instance
 
 <img width="1595" height="637" alt="image" src="https://github.com/user-attachments/assets/53956fe5-3e4e-454b-bc25-a3b4c302bf8b" />
 
@@ -517,6 +517,31 @@ Terraform treats all `.tf` files within the same directory as a single configura
 now it has been initialized successfully
 
 <img width="1550" height="247" alt="image" src="https://github.com/user-attachments/assets/a375b445-c789-4b69-95b2-199f8402b62c" />
+
+<img width="1487" height="223" alt="image" src="https://github.com/user-attachments/assets/23f7c1e8-346e-4788-b744-e18179d087c0" />
+
+Now run terraform plan
+
+<img width="1497" height="142" alt="image" src="https://github.com/user-attachments/assets/a6a4f8dc-6444-4747-8bf4-abef8ac9666e" />
+
+ran successfully
+
+Now run terraform apply
+
+<img width="1415" height="336" alt="image" src="https://github.com/user-attachments/assets/2c96ccdb-a801-4456-b3c0-05a26c6046dc" />
+
+<img width="1387" height="216" alt="image" src="https://github.com/user-attachments/assets/90a84e77-960c-4427-9bda-88f3257cc05f" />
+
+instance has been created successfully you can check in console now
+
+<img width="1487" height="236" alt="image" src="https://github.com/user-attachments/assets/ed338eab-fbc6-403f-9085-5845c72d7e62" />
+
+instace has been created with only private IP
+
+<img width="1607" height="561" alt="image" src="https://github.com/user-attachments/assets/b5fff727-0ffc-466c-8aeb-6e85474cc2b2" />
+
+
+
 
 
 
