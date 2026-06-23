@@ -98,6 +98,21 @@ add this provider block
 
 <img width="1557" height="397" alt="image" src="https://github.com/user-attachments/assets/798d53fb-fb42-427f-ac9a-c6e7ea2283ca" />
 
+you can take the provider details from here and download the private key
+
+After downloading the private key (.pem) file, copy its entire contents and create a new file named **privkey.pem** in your code editor. Paste the copied private key content into this file and save it.
+
+Next, update the **provider block** in your Terraform configuration and specify the path to this `privkey.pem` file. This enables Terraform to use the private key for authentication when connecting to OCI.
+
+
+<img width="1602" height="537" alt="image" src="https://github.com/user-attachments/assets/00281516-c4e5-4d87-871c-366e9c48886d" />
+
+<img width="1537" height="732" alt="image" src="https://github.com/user-attachments/assets/90cee6e6-a46c-4ead-83b1-e9b11fad8886" />
+
+<img width="1532" height="752" alt="image" src="https://github.com/user-attachments/assets/5a610da7-1cc7-4760-a0a0-5230414c9519" />
+
+
+
 again terraform plan command will stuck
 
 Now add this line
@@ -121,11 +136,7 @@ Now check in console instance has been created successfully
 <img width="1557" height="250" alt="image" src="https://github.com/user-attachments/assets/ca5eb71f-3451-4c49-a04f-92ba445e6938" />
 
 
-<img width="1602" height="537" alt="image" src="https://github.com/user-attachments/assets/00281516-c4e5-4d87-871c-366e9c48886d" />
 
-<img width="1537" height="732" alt="image" src="https://github.com/user-attachments/assets/90cee6e6-a46c-4ead-83b1-e9b11fad8886" />
-
-<img width="1532" height="752" alt="image" src="https://github.com/user-attachments/assets/5a610da7-1cc7-4760-a0a0-5230414c9519" />
 
 
 
