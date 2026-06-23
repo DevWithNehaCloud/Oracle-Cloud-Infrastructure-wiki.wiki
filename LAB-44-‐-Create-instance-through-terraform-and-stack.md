@@ -541,15 +541,10 @@ instace has been created with only private IP
 <img width="1607" height="561" alt="image" src="https://github.com/user-attachments/assets/b5fff727-0ffc-466c-8aeb-6e85474cc2b2" />
 
 To stop an OCI Compute Instance using Terraform, update the instance resource by setting the `state` attribute to `STOPPED` save the file and then run `terraform plan` and then `terraform apply`  .
-
-```hcl
-resource "oci_core_instance" "example_instance" {
-  # Existing configuration
-
+~~~
   state = "STOPPED"
-}
+~~~
 
-In my case
 
 <img width="1157" height="377" alt="image" src="https://github.com/user-attachments/assets/fcdecdd1-2cd4-4b2e-bb5e-f62776537cd5" />
 
@@ -558,8 +553,9 @@ Now you can check in console that this instance that I have created just now is 
 <img width="1587" height="492" alt="image" src="https://github.com/user-attachments/assets/d70bef38-91ed-40dd-89b0-c0b67169c5a1" />
 
 to again run the instance type
-
+~~~
 state = "RUNNING" 
+~~~
 
 save the file and then run `terraform plan` and then `terraform apply`  .
 
