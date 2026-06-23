@@ -562,6 +562,87 @@ save the file and then run `terraform plan` and then `terraform apply`  .
 <img width="1592" height="486" alt="image" src="https://github.com/user-attachments/assets/fa1143c6-6c82-416e-a0ab-ca96d6a86323" />
 
 
+## Important Considerations Before Running Terraform Destroy
+
+Before executing the `terraform destroy` command, it is recommended to review the resources that Terraform plans to delete.
+
+Use the following command to preview the resources that will be destroyed:
+
+```bash
+terraform plan -destroy
+```
+
+This command provides a detailed execution plan showing all resources that Terraform intends to remove.
+
+### Why Review the Destroy Plan?
+
+Terraform manages resources based on its current state file (`terraform.tfstate`). If multiple resources exist within the same Terraform configuration, the `terraform destroy` command will attempt to delete **all resources managed by that state**.
+
+For example, if the current Terraform configuration contains two compute instances:
+
+- Terraform Server
+- Database Server
+
+Running the following command:
+
+```bash
+terraform destroy
+```
+
+will destroy both instances, along with any other resources managed by the Terraform state.
+
+Therefore, reviewing the destroy plan before execution helps prevent accidental deletion of critical resources.
+
+---
+
+## Destroying a Specific Resource
+
+If only a specific resource needs to be deleted, use the `-target` option.
+
+### Example: Destroy a Specific OCI Compute Instance
+
+```bash
+terraform destroy -target=oci_core_instance.database_server
+```
+
+In this example, only the `database_server` instance will be destroyed, while all other Terraform-managed resources will remain unchanged.
+
+### Another Example
+
+```bash
+terraform destroy -target=oci_core_instance.terraform_server
+```
+
+This command destroys only the `terraform_server` instance.
+
+---
+
+## Recommended Workflow
+
+Always follow this sequence before deleting infrastructure:
+
+```bash
+terraform plan -destroy
+terraform destroy
+```
+
+This approach allows you to:
+
+- Review the resources that will be deleted.
+- Validate the destroy operation before execution.
+- Avoid accidental removal of production or shared infrastructure.
+- Ensure only the intended resources are affected.
+
+<img width="1490" height="277" alt="image" src="https://github.com/user-attachments/assets/79b7b1b2-de27-4d0b-a2ec-130b1c519143" />
+
+<img width="1493" height="372" alt="image" src="https://github.com/user-attachments/assets/945e8a32-5591-449e-ba28-347446a88894" />
+
+<img width="1537" height="139" alt="image" src="https://github.com/user-attachments/assets/d7db9b96-9121-44a8-a151-dac40dcdf6f8" />
+
+
+<img width="1549" height="212" alt="image" src="https://github.com/user-attachments/assets/dcdfec4b-720e-4d3d-abe3-59ef2d1c4d18" />
+
+
 
 
 
