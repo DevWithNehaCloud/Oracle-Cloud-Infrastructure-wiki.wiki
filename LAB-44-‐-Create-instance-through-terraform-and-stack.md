@@ -496,6 +496,34 @@ Now check in console instance has been created successfully
 
 <img width="1557" height="250" alt="image" src="https://github.com/user-attachments/assets/ca5eb71f-3451-4c49-a04f-92ba445e6938" />
 
+Now we are creating another terraform-database-server in private subnet only with private IP using terraform script. this time i will not take help of OCI console, I already have a script I will only modify it and create an instance
+
+<img width="1595" height="637" alt="image" src="https://github.com/user-attachments/assets/53956fe5-3e4e-454b-bc25-a3b4c302bf8b" />
+
+<img width="1530" height="590" alt="image" src="https://github.com/user-attachments/assets/21aae05e-bc98-4f44-87dc-b8907f9f4f5b" />
+
+<img width="792" height="211" alt="image" src="https://github.com/user-attachments/assets/a6177de4-458d-4840-8685-f6312d89db7a" />
+
+throwing an error
+
+<img width="1484" height="219" alt="image" src="https://github.com/user-attachments/assets/a171b741-ecab-456c-adbe-462c692a1d69" />
+
+delete the provider block because in the same directory int should be only once and give the unique instance name here(this name is not the name that will be visible in console) and save the file again
+
+Terraform treats all `.tf` files within the same directory as a single configuration. Therefore, the default OCI provider configuration should be defined only once. Defining multiple default `provider "oci"` blocks in the same Terraform configuration will result in a **Duplicate Provider Configuration** error.
+
+<img width="1552" height="637" alt="image" src="https://github.com/user-attachments/assets/3f2e1cb6-4a18-4829-8f54-641f56a4a93b" />
+
+now it has been initialized successfully
+
+<img width="1550" height="247" alt="image" src="https://github.com/user-attachments/assets/a375b445-c789-4b69-95b2-199f8402b62c" />
+
+
+
+
+
+
+
 
 
 
