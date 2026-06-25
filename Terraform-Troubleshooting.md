@@ -196,3 +196,28 @@ did not find a proper configuration for key id
 - Files that do not have the `.tf` extension are ignored by Terraform.
 - Using `count` allows multiple resources to be created from a single resource block.
 - Always review the output of `terraform plan` before running `terraform apply`.
+
+
+If want to create 3 instance at once then add these lines in the code
+
+<img width="626" height="157" alt="image" src="https://github.com/user-attachments/assets/ac33abfe-41b4-4f33-a719-a26dd2499ef5" />
+
+save the file and then again run terraform plan and terraform apply.
+
+<img width="1583" height="252" alt="image" src="https://github.com/user-attachments/assets/9ea73eda-791b-4334-8ece-7e0eb2bd5b3c" />
+
+### Note - in this instance case name would be - terraform-instance-1, terraform-instance-2, terraform-instance-3
+
+If you want to change(update the name of that instances not recreate the instances)then the code would be(before the resource block)
+
+<img width="562" height="331" alt="image" src="https://github.com/user-attachments/assets/e3348471-050b-432c-a46d-5571116b28b4" />
+
+<img width="1605" height="269" alt="image" src="https://github.com/user-attachments/assets/78da32bb-d68e-49a2-b269-6b723a70e6b1" />
+
+
+
+
+
+
+
+
