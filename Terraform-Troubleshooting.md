@@ -214,6 +214,15 @@ If you want to change(update the name of that instances not recreate the instanc
 
 <img width="1605" height="269" alt="image" src="https://github.com/user-attachments/assets/78da32bb-d68e-49a2-b269-6b723a70e6b1" />
 
+If you want to recraete these 3 servers
+
+<img width="592" height="196" alt="image" src="https://github.com/user-attachments/assets/a2679549-d000-4750-afba-c9f4d0c00bc0" />
+
+<img width="742" height="137" alt="image" src="https://github.com/user-attachments/assets/00887f50-92d0-4205-9ea2-4b9216aee773" />
+
+<img width="1452" height="177" alt="image" src="https://github.com/user-attachments/assets/5f718297-f933-4ba4-84b7-6038e520c789" />
+
+
 
 
 
