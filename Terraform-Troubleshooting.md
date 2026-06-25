@@ -214,7 +214,7 @@ If you want to change(update the name of that instances not recreate the instanc
 
 <img width="1605" height="269" alt="image" src="https://github.com/user-attachments/assets/78da32bb-d68e-49a2-b269-6b723a70e6b1" />
 
-If you want to recraete these 3 servers
+If you want to recreate these 3 servers (in new .tf file copy entire content) and change these lines in the code
 
 <img width="592" height="196" alt="image" src="https://github.com/user-attachments/assets/a2679549-d000-4750-afba-c9f4d0c00bc0" />
 
