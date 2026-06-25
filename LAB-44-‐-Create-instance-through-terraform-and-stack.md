@@ -269,6 +269,26 @@ Terraform Configuration
 
 ---
 
+When Terraform creates or manages infrastructure resources, it automatically generates a **Terraform State File (`terraform.tfstate`)**.
+
+The state file stores information about the resources managed by Terraform, such as:
+
+- Resource IDs
+- Resource attributes
+- Current infrastructure state
+- Resource dependencies
+
+Terraform uses this file to compare the **current infrastructure state** with the **desired configuration** defined in the `.tf` files and determine what changes need to be applied.
+
+### Important Notes
+
+- The `terraform.tfstate` file is created automatically after a successful `terraform apply`.
+- Terraform updates the state file whenever infrastructure changes are made.
+- A backup file named `terraform.tfstate.backup` is also maintained automatically.
+- The state file is critical for Terraform operations and should not be modified manually.
+
+> **Note:** The Terraform State File is stored in JSON format. Although it can be opened and edited manually, direct modification of the state file is not recommended, as it may create inconsistencies between Terraform and the actual infrastructure.
+
 # Frequently Used Terraform Commands
 
 | Command | Description |
