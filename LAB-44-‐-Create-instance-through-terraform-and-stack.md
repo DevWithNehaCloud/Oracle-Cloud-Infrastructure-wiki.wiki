@@ -672,6 +672,88 @@ instance has been terminated, now you can check in console
 
 <img width="1592" height="327" alt="image" src="https://github.com/user-attachments/assets/1e755e93-a9e8-465a-8718-1b0ae28a9110" />
 
+## Create Instance through Stack using GUI
+
+### 1. Save the Instance Configuration as a Stack
+
+In the OCI Console, begin creating a Compute Instance and provide all the required configuration details. On the Review page, click Save as Stack instead of Create. This action saves the instance configuration as an OCI Resource Manager Stack, allowing the resource to be provisioned and managed using Terraform within OCI.
+
+<img width="1912" height="752" alt="image" src="https://github.com/user-attachments/assets/11c2a078-68e4-40b0-8dfc-2f8925fcf0eb" />
+
+<img width="1917" height="757" alt="image" src="https://github.com/user-attachments/assets/80ea292e-ccae-4eab-938d-a19abadba714" />
+
+### 2: Verify the Created Stack in Resource Manager
+
+After clicking Save as Stack, the stack is created in OCI Resource Manager. Navigate to Developer Services → Resource Manager → Stacks and verify that the newly created stack appears in the list with an Active status.
+
+<img width="1917" height="618" alt="image" src="https://github.com/user-attachments/assets/3befbc7d-16dd-4585-8bdc-ac902f1b24dd" />
+
+### 3: Open the Stack and Run a Plan Job
+
+Open the newly created stack in Resource Manager and run a Plan job. The Plan job analyzes the Terraform configuration and displays the resources that will be created, modified, or deleted without actually provisioning any resources.
+
+<img width="1592" height="642" alt="image" src="https://github.com/user-attachments/assets/40192c24-25d9-4ff5-84aa-5a6d5130ac6e" />
+
+<img width="1917" height="742" alt="image" src="https://github.com/user-attachments/assets/8a0361b8-da29-4c22-9bfe-297555122e14" />
+
+### 4: Review the Plan Job Output
+
+Once the Plan job completes successfully, navigate to the Jobs section of the stack and review the plan output. Verify the resources that Terraform intends to create and ensure the configuration is correct before proceeding with the Apply operation.
+
+<img width="1595" height="737" alt="image" src="https://github.com/user-attachments/assets/632d7ab8-0743-4eb7-81f7-f7bbafb406c1" />
+
+### 5: Run the Apply Job
+
+After reviewing the Plan job output, click Apply to provision the resources defined in the Terraform configuration. The Apply job executes the Terraform code and creates the required resources in OCI.
+
+<img width="1592" height="652" alt="image" src="https://github.com/user-attachments/assets/d2b0a58b-a231-43b3-9369-be457e75f0cf" />
+
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/c4359163-fc66-4729-b9ee-a0e4126d8bd7" />
+
+### 6: Review the Apply Job Output
+
+Once the Apply job completes, navigate to the Jobs section of the stack and verify that the job status is Succeeded, confirming that the resources have been created successfully.
+
+<img width="1592" height="767" alt="image" src="https://github.com/user-attachments/assets/96f8b6b5-9b7e-47a0-85ed-3d24caf6c8c0" />
+
+### 7: Verify the Created Compute Instance
+
+After the Apply job completes successfully, navigate to the OCI Console and verify that the Compute Instance has been created and is running as expected.
+
+<img width="1592" height="557" alt="image" src="https://github.com/user-attachments/assets/94075c23-44e9-4505-b53b-318bf00aec76" />
+
+### 8: Run the Destroy Job
+
+To remove the resources created by the stack, open the stack in OCI Resource Manager and run a Destroy job. The Destroy job executes the Terraform configuration in reverse and deletes all resources managed by the stack.
+
+Running a Plan job before Destroy is optional. If required, you can run a plan to review the resources that will be deleted. However, in most cases, you can directly execute the Destroy job from the stack without running a plan first.
+
+
+
+<img width="1587" height="641" alt="image" src="https://github.com/user-attachments/assets/c1c7e83c-5b17-4a7a-b48a-1379003bed0d" />
+
+<img width="1917" height="751" alt="image" src="https://github.com/user-attachments/assets/76eefd6c-4369-446c-abeb-b443e68b3afe" />
+
+<img width="1582" height="717" alt="image" src="https://github.com/user-attachments/assets/c43e268c-0f24-4195-83e3-5480e44bfb7c" />
+
+<img width="1595" height="646" alt="image" src="https://github.com/user-attachments/assets/dd532708-b93f-45c8-820b-228eb8f4a1bf" />
+
+<img width="1917" height="750" alt="image" src="https://github.com/user-attachments/assets/0a366db7-1c54-4733-89f3-7dbc17d724de" />
+
+### 9: Review the Destroy Job Output
+
+Once the Destroy job completes, navigate to the Jobs section of the stack and verify that the job status is Succeeded, confirming that all resources managed by the stack have been deleted successfully.
+
+<img width="1592" height="760" alt="image" src="https://github.com/user-attachments/assets/25a69f63-07d6-4306-87cb-3fbd8854b7d2" />
+
+### 10: Verify Resource Deletion
+
+After the Destroy job completes successfully, navigate to the OCI Console and verify that the Compute Instance and any other resources created by the stack have been removed successfully. This confirms that all resources managed by the stack have been deleted as expected.
+
+<img width="1592" height="551" alt="image" src="https://github.com/user-attachments/assets/03496159-2c33-4200-bf22-7a6e0e9f5b64" />
+
+
+
 
 
 
