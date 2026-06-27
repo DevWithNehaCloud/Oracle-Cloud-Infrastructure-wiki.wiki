@@ -463,7 +463,7 @@ now in terminal type terraform plan
 
 <img width="1552" height="250" alt="image" src="https://github.com/user-attachments/assets/a7f62d7f-0297-47b6-8d3c-57addb6d0e69" />
 
-throwing error here
+throwing an error here
 
 <img width="1495" height="251" alt="image" src="https://github.com/user-attachments/assets/8af8a012-1083-4063-adc9-9435bd9d6636" />
 
@@ -494,7 +494,7 @@ Next, update the **provider block** in your Terraform configuration and specify 
 
 
 
-again terraform plan command is getting stuck
+Once again, the terraform plan command is hanging during execution
 
 Now add this line
 
@@ -503,7 +503,7 @@ Now add this line
 
 Terraform plan was hanging because the OCI Cloud Shell environment was defaulting to Instance Principal authentication. The OCI Provider ignored the API key credentials specified in the provider block. Explicitly setting auth = "APIKey" in the OCI provider configuration resolved the issue and Terraform was able to generate the execution plan successfully.
 
-After adding this line terraform plan command willl work successfully
+After adding this line, the terraform plan command executed successfully without any errors.
 
 Now run the command terraform apply
 
