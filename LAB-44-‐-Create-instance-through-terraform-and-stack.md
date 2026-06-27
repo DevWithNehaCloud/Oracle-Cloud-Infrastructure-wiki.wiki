@@ -494,7 +494,7 @@ Next, update the **provider block** in your Terraform configuration and specify 
 
 
 
-again terraform plan command will stuck
+again terraform plan command is getting stuck
 
 Now add this line
 
