@@ -47,13 +47,15 @@ compute_service/
     ├── terraform.tfstate          # Local state file for Prod
     └── terraform.tfstate.backup
 
+```
+
 📸 Directory Structure Screenshot
 Add a screenshot of your VS Code file explorer pane showing this structure expanded.
 
 (Replace this placeholder link with your actual screenshot)
 <img width="822" height="310" alt="image" src="https://github.com/user-attachments/assets/f51151cd-8732-4b76-b2ef-4071e804986b" />
 
-```
+
 
 
 ## ⚙️ Environment Configuration Strategy
@@ -80,12 +82,12 @@ Navigate to the desired environment folder (e.g., `cd dev`) and run initialize t
 ~~~
 terraform init
 ~~~
-```
+
 
 Step 2: Validate and Plan the Infrastructure
 Generate an execution plan to verify what resources will be created or altered according to that environment's customized sizing parameters.
 
----
+
 
 ~~~
 terraform plan
