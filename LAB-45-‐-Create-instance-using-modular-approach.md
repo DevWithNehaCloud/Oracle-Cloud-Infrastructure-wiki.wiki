@@ -45,3 +45,9 @@ compute_service/
     ├── priv_key.pem               # Private key for SSH access
     ├── terraform.tfstate          # Local state file for Prod
     └── terraform.tfstate.backup
+
+
+📸 Directory Structure Screenshot
+Add a screenshot of your VS Code file explorer pane showing this structure expanded.
+
+(Replace this placeholder link with your actual screenshot)
