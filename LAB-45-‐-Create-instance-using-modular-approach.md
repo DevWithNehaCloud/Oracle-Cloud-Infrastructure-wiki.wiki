@@ -55,6 +55,175 @@ Add a screenshot of your VS Code file explorer pane showing this structure expan
 (Replace this placeholder link with your actual screenshot)
 <img width="822" height="310" alt="image" src="https://github.com/user-attachments/assets/f51151cd-8732-4b76-b2ef-4071e804986b" />
 
+# Why Do We Keep Similar Files in Every Environment?
+
+At first glance, it may appear that files such as provider.tf, instance.tf and even privkey.pem are duplicated across environments.
+
+However, this separation is intentional and follows Terraform best practices.
+
+## Environment Isolation
+
+Each environment should operate independently without impacting other environments.
+
+For example:
+
+* Development (Dev) may be used for testing new changes.
+* Test may be used for validation and functional testing.
+* UAT may be used for user acceptance testing.
+* Production (Prod) hosts the live workload.
+
+By maintaining separate directories, each environment has its own:
+
+* Provider configuration
+* State file
+* Private key
+* Module invocation
+* Resource lifecycle
+
+This prevents accidental changes across environments.
+
+## Why Keep `privkey.pem` in Every Environment?
+
+The private key does not necessarily have to be different for each environment.
+
+For example, the same OCI API key may be used in all environments:
+
+```text
+dev/privkey.pem
+test/privkey.pem
+uat/privkey.pem
+prod/privkey.pem
+```
+
+The reason for storing the key inside each environment directory is not because the key must be unique, but because each environment is designed to be self-contained.
+
+Benefits include:
+
+* Better organization
+* Easier portability
+* Environment isolation
+* Simpler provider configuration
+* Reduced risk of incorrect file references
+
+Example:
+
+```hcl
+provider "oci" {
+  tenancy_ocid     = var.tenancy_ocid
+  user_ocid        = var.user_ocid
+  fingerprint      = var.fingerprint
+  private_key_path = "./privkey.pem"
+  region           = var.region
+}
+```
+
+Since the provider uses a relative path, keeping the private key inside the same environment directory ensures that the configuration remains independent and easy to manage.
+
+## How Terraform Processes the Module
+
+A common misconception is that Terraform executes only the files present inside the current environment directory.
+
+For example, in the `dev` environment:
+
+```text
+dev/
+├── provider.tf
+└── instance.tf
+```
+
+The `instance.tf` file contains a module block similar to:
+
+```hcl
+module "instance" {
+  source = "../instance_module"
+
+  # variables
+}
+```
+
+When the following command is executed:
+
+```bash
+cd dev
+terraform apply
+```
+
+Terraform first reads all `.tf` files present in the `dev` directory:
+
+* `provider.tf`
+* `instance.tf`
+
+Terraform then evaluates the module source specified inside `instance.tf`.
+
+Since the module points to:
+
+```text
+../instance_module
+```
+
+Terraform automatically loads and processes:
+
+* `instance_module/main.tf`
+* `instance_module/variables.tf`
+
+
+Therefore, even though the command is executed from the `dev` directory, Terraform also reads and processes the files located inside the referenced module.
+
+## What Actually Happens During Execution?
+
+The execution flow is:
+
+```text
+terraform apply
+        │
+        ▼
+Read dev/provider.tf
+        │
+        ▼
+Read dev/instance.tf
+        │
+        ▼
+Locate module source
+(../instance_module)
+        │
+        ▼
+Load main.tf
+Load variables.tf
+
+        │
+        ▼
+Create Execution Plan
+        │
+        ▼
+Provision Resources
+```
+
+This means Terraform does not create resources directly from `instance.tf`.
+
+Instead:
+
+1. `instance.tf` calls the module.
+2. Terraform loads the module files.
+3. Resources defined in `main.tf` are evaluated.
+4. Variables defined in `variables.tf` are processed.
+5. Resources are created according to the module configuration.
+
+## Benefits of This Structure
+
+* Clear separation between environments
+* Reusable infrastructure code through modules
+* Independent state management
+* Easier maintenance and troubleshooting
+* Reduced code duplication
+* Consistent deployments across environments
+* Better scalability for large Terraform projects
+
+## Conclusion
+
+Although each environment contains only a small number of files such as `provider.tf`, `instance.tf`, and `privkey.pem`, Terraform is still able to create resources because `instance.tf` references the shared module.
+
+When Terraform executes from an environment directory, it reads the local configuration files first and then automatically loads all Terraform files inside the referenced module. This approach provides environment isolation while still allowing infrastructure code to be reused across Dev, Test, UAT, and Production environments.
+
 
 
 
