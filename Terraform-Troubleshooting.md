@@ -276,72 +276,78 @@ If the provider configuration is defined only inside a child module, Terraform m
 
 The provider configuration does **not** need to be in the same file as the resource definition. However, it should be present in the **Root Module from which Terraform commands are executed**.
 
-Benefits of Keeping provider.tf in Each Environment
-Environment Independence
+## Benefits of Keeping `provider.tf` in Each Environment
+
+### Environment Independence
 
 Each environment can have its own:
 
-OCI region
-OCI user
-API key
-Authentication configuration
+* OCI region
+* OCI user
+* API key
+* Authentication configuration
 
 without affecting other environments.
 
-Easier Troubleshooting
+---
+
+### Easier Troubleshooting
 
 Provider-related issues can be isolated to a specific environment.
 
 For example:
 
+```text id="1zc3aq"
 dev/provider.tf
 test/provider.tf
 uat/provider.tf
 prod/provider.tf
+```
 
 If a configuration issue occurs in Dev, it can be fixed without impacting Test, UAT, or Production.
 
-Better Reusability
+---
+
+### Better Reusability
 
 The same module can be reused by multiple environments without modification.
 
+```hcl id="hcd3xk"
 module "instance" {
   source = "../instance_module"
 }
+```
 
 The module remains generic and reusable because provider details are managed by the calling environment.
 
-Alignment with Terraform Best Practices
+---
+
+### Alignment with Terraform Best Practices
 
 Terraform recommends keeping provider configurations in the root module and keeping child modules provider-agnostic whenever possible.
 
 This makes the infrastructure code easier to maintain and reuse across multiple environments.
 
-Lesson Learned
+---
 
-During implementation, provider-related issues were encountered when provider.tf existed only inside the instance_module directory.
+## Lesson Learned
 
-The issue was resolved by moving the provider configuration to each environment directory (dev, test, uat, and prod) and allowing the environments to call the shared module.
+During implementation, provider-related issues were encountered when `provider.tf` existed only inside the `instance_module` directory.
+
+The issue was resolved by moving the provider configuration to each environment directory (`dev`, `test`, `uat`, and `prod`) and allowing the environments to call the shared module.
 
 This resulted in:
 
-Cleaner architecture
-Better environment isolation
-Easier troubleshooting
-Improved module reusability
-Compliance with Terraform best practices
-Conclusion
+* Cleaner architecture
+* Better environment isolation
+* Easier troubleshooting
+* Improved module reusability
+* Compliance with Terraform best practices
 
-Although it may seem convenient to keep provider.tf inside the shared module, Terraform works more effectively when provider configurations are defined in the root module (environment directory) and modules are used only for reusable resource definitions.
+---
 
-By moving provider.tf into each environment directory, the infrastructure becomes easier to manage, troubleshoot, and scale while maintaining a clean separation between environment-specific configuration and reusable Terraform code.
+## Conclusion
 
+Although it may seem convenient to keep `provider.tf` inside the shared module, Terraform works more effectively when provider configurations are defined in the root module (environment directory) and modules are used only for reusable resource definitions.
 
-
-
-
-
-
-
-
-
+By moving `provider.tf` into each environment directory, the infrastructure becomes easier to manage, troubleshoot, and scale while maintaining a clean separation between environment-specific configuration and reusable Terraform code.
