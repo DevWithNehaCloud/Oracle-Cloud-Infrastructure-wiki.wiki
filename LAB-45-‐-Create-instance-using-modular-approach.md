@@ -16,11 +16,6 @@ To maintain clean code separation and reusability, we followed a structured dire
 
 Below is the directory tree of our setup:
 
-## 📂 Project Directory Structure
-
-To maintain clean code separation and reusability, we followed a structured directory pattern under the root folder `compute_service`. Each environment isolates its own Terraform state backend files, while leveraging a shared, reusable module for core compute resources.
-
-Below is the directory tree of our setup:
 
 ```text
 compute_service/
@@ -56,6 +51,8 @@ compute_service/
 Add a screenshot of your VS Code file explorer pane showing this structure expanded.
 
 (Replace this placeholder link with your actual screenshot)
+<img width="822" height="310" alt="image" src="https://github.com/user-attachments/assets/f51151cd-8732-4b76-b2ef-4071e804986b" />
+
 
 
 
