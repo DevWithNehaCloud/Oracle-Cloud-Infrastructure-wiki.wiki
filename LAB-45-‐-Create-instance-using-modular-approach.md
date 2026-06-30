@@ -85,11 +85,13 @@ terraform init
 Step 2: Validate and Plan the Infrastructure
 Generate an execution plan to verify what resources will be created or altered according to that environment's customized sizing parameters.
 
-Bash
+---
 
 ~~~
 terraform plan
 ~~~
+
+---
 
 Step 3: Apply the Configuration
 Execute the changes to provision the OCI compute instance.
