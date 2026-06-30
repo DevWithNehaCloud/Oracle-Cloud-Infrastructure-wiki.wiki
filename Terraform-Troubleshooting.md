@@ -222,6 +222,61 @@ If you want to recreate these 3 servers (in new .tf file copy entire content) an
 
 <img width="1452" height="177" alt="image" src="https://github.com/user-attachments/assets/5f718297-f933-4ba4-84b7-6038e520c789" />
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Provider Configuration Best Practice in Terraform
+
+Provider configuration should always be defined in the **Root Module**, not inside child modules.
+
+### Recommended Structure
+
+```text
+dev/
+├── provider.tf
+├── instance.tf
+├── variables.tf
+└── outputs.tf
+
+instance_module/
+├── main.tf
+├── variables.tf
+└── outputs.tf
+```
+
+In the above example:
+
+* `dev` is the Root Module.
+* `instance_module` is a Child Module.
+* The OCI provider configuration must be placed in the Root Module (`dev/provider.tf`).
+
+### Example
+
+```hcl
+provider "oci" {
+  auth             = "APIKey"
+  tenancy_ocid     = var.tenancy_ocid
+  user_ocid        = var.user_ocid
+  private_key_path = var.private_key_path
+  fingerprint      = var.fingerprint
+  region           = var.region
+}
+```
+
+### Why?
+
+When Terraform runs from a directory, it expects provider configurations to be available in the Root Module. Child modules inherit the provider configuration from the Root Module.
+
+If the provider configuration is defined only inside a child module, Terraform may fail with errors such as:
+
+```text
+Provider "registry.terraform.io/hashicorp/oci" requires explicit configuration.
+```
+
+### Key Takeaway
+
+The provider configuration does **not** need to be in the same file as the resource definition. However, it should be present in the **Root Module from which Terraform commands are executed**.
+
+
 
 
 
