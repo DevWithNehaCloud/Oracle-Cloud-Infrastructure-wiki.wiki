@@ -339,6 +339,21 @@ After successful deployment, each environment successfully maintains its unique 
 
 <img width="1625" height="400" alt="image" src="https://github.com/user-attachments/assets/b70af8b0-94d7-49d2-b64d-2d80c7192dff" />
 
+## View the Terraform State
+
+To view all resources currently managed by Terraform, run the following command:
+~~~
+terraform state list
+~~~
+
+You will notice that the resource address now includes the module path, indicating that the resource is being managed through the Terraform module rather than being defined directly in the root configuration.
+
+<img width="758" height="67" alt="image" src="https://github.com/user-attachments/assets/93cbe5c2-32ff-4919-a1e7-57918939a05e" />
+<img width="828" height="127" alt="image" src="https://github.com/user-attachments/assets/e06932b1-4acc-4a5f-a016-2cdd713af248" />
+<img width="778" height="140" alt="image" src="https://github.com/user-attachments/assets/d2fb345b-293a-4ba2-8fe2-ca004858d264" />
+<img width="732" height="112" alt="image" src="https://github.com/user-attachments/assets/a2b1d1ca-2c65-47d6-aa99-4d7a55a76df6" />
+
+
 
 
 
