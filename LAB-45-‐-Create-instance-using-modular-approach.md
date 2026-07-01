@@ -25,35 +25,33 @@ compute_service/
 ├── dev/                           # Development Environment
 │   ├── instance.tf                # Calls instance_module with Dev variables
 │   ├── provider.tf                # OCI provider & authentication setup
-│   ├── priv_key.pem               # Private key for SSH access
+│   ├── privkey.pem               # Private key for SSH access
 │   ├── terraform.tfstate          # Local state file for Dev
 │   └── terraform.tfstate.backup
 ├── test/                          # Testing Environment
 │   ├── instance.tf                # Calls instance_module with Test variables
 │   ├── provider.tf                # OCI provider setup
-│   ├── priv_key.pem               # Private key for SSH access
+│   ├── privkey.pem               # Private key for SSH access
 │   ├── terraform.tfstate          # Local state file for Test
 │   └── terraform.tfstate.backup
 ├── uat/                           # UAT Environment
 │   ├── instance.tf                # Calls instance_module with UAT variables
 │   ├── provider.tf                # OCI provider setup
-│   ├── priv_key.pem               # Private key for SSH access
+│   ├── privkey.pem               # Private key for SSH access
 │   ├── terraform.tfstate          # Local state file for UAT
 │   └── terraform.tfstate.backup
 └── prod/                          # Production Environment
     ├── instance.tf                # Calls instance_module with Prod variables
     ├── provider.tf                # OCI provider setup
-    ├── priv_key.pem               # Private key for SSH access
+    ├── privkey.pem               # Private key for SSH access
     ├── terraform.tfstate          # Local state file for Prod
     └── terraform.tfstate.backup
 
 ```
 
 📸 Directory Structure Screenshot
-Add a screenshot of your VS Code file explorer pane showing this structure expanded.
 
-(Replace this placeholder link with your actual screenshot)
-<img width="822" height="310" alt="image" src="https://github.com/user-attachments/assets/f51151cd-8732-4b76-b2ef-4071e804986b" />
+<img width="275" height="632" alt="image" src="https://github.com/user-attachments/assets/ff6b30a7-e740-4046-8a9b-e510e7b3318c" />
 
 # Why Do We Keep Similar Files in Every Environment?
 
@@ -197,6 +195,29 @@ Create Execution Plan
         ▼
 Provision Resources
 ```
+## FOR DEV ENVIRONMENT
+
+<img width="1147" height="377" alt="image" src="https://github.com/user-attachments/assets/3d5e5e05-2138-41aa-9b25-70ecb3918f33" />
+<img width="975" height="513" alt="image" src="https://github.com/user-attachments/assets/525a70de-0da9-4d90-aed2-1b230f39fb27" />
+<img width="1595" height="612" alt="image" src="https://github.com/user-attachments/assets/5c12d476-7012-49e0-a7b8-dc8e971dfdeb" />
+<img width="1594" height="622" alt="image" src="https://github.com/user-attachments/assets/4aee1d80-ae1a-418c-ba84-9d9300a68f25" />
+
+For the TEST, UAT, and PROD environments, we only need to update the values in the `instance.tf` file according to the specific requirements of each environment.
+
+for test (instance.tf)
+
+<img width="698" height="258" alt="image" src="https://github.com/user-attachments/assets/3fe28533-1e1e-476a-9c53-ee42e64ffb74" />
+
+
+for uat (instance.tf)
+
+<img width="647" height="261" alt="image" src="https://github.com/user-attachments/assets/146da5f9-bf77-46e1-a76c-a1c55e10659e" />
+
+for prod (instance.tf)
+
+<img width="652" height="271" alt="image" src="https://github.com/user-attachments/assets/cb3e69a4-b930-4046-ae8f-34395e090c13" />
+
+
 
 This means Terraform does not create resources directly from `instance.tf`.
 
