@@ -266,7 +266,7 @@ We have differentiated the environments by varying their Compute Shapes (OCPU & 
 To deploy or update any specific environment, the process requires navigating into that environment's distinct folder before running Terraform commands. This safely isolates the `terraform.tfstate` logic.
 
 ### Step 1: Initialize the Working Directory
-Navigate to the desired environment folder (e.g., `cd dev`) and run initialize to fetch provider plugins and parse the shared module references.
+Navigate to the desired environment folder (e.g., `cd dev` or test or uat or prod) and run initialize to fetch provider plugins and parse the shared module references.
 
 
 ~~~
@@ -294,18 +294,51 @@ terraform apply
 ~~~
 
 ---
+<img width="691" height="84" alt="image" src="https://github.com/user-attachments/assets/8c1e17fb-da39-47c8-ad24-32767972ea3e" />
+
+
+Now, you can see that the resource address is displayed with the module path instead of the direct resource name. This indicates that the compute instance is being managed through the Terraform module. The output will show a resource address similar to:
+
+`module.dev_instance_creation.oci_core_instance.generated_oci_core_instance`
+
+This confirms that Terraform is creating and managing the instance using the modular approach.
+
+
+
+
 
 🔍 Verification & Artifacts
 After successful deployment, each environment successfully maintains its unique cloud footprint tracked separately via local backend state configurations (terraform.tfstate).
 
 📸 OCI Console Dashboards
-Add screenshots from your Oracle Cloud console showcasing the active instances running under different shapes.
 
-Dev/Test Instances View:
-(Replace this placeholder link with your actual Dev/Test screenshot)
+<img width="1637" height="585" alt="image" src="https://github.com/user-attachments/assets/87f57be8-f987-455a-b2f9-2cf96a9907c6" />
 
-UAT/Prod Instances View:
-(Replace this placeholder link with your actual UAT/Prod screenshot)
+
+## Dev Instances View:
+
+<img width="1617" height="362" alt="image" src="https://github.com/user-attachments/assets/a9f97bb3-0a7c-476c-a4df-bd3fc677f90e" />
+
+<img width="1625" height="482" alt="image" src="https://github.com/user-attachments/assets/116a6d4a-e327-4ec6-aa68-035d9ea1fd07" />
+
+## Test Instances View:
+
+<img width="1621" height="362" alt="image" src="https://github.com/user-attachments/assets/819cb606-dcd7-47ff-b791-def2eab3e4d8" />
+
+<img width="1610" height="331" alt="image" src="https://github.com/user-attachments/assets/8b18f08b-742f-4803-93c1-eec56c7dd1c4" />
+
+## UAT Instances View:
+
+<img width="1631" height="522" alt="image" src="https://github.com/user-attachments/assets/7d26b308-3b26-42fd-8d6e-c78a96df7ead" />
+
+<img width="1620" height="322" alt="image" src="https://github.com/user-attachments/assets/8f15989a-f2b1-41e1-bc9f-8368d3799fb5" />
+
+## Prod Instances View:
+
+<img width="1621" height="422" alt="image" src="https://github.com/user-attachments/assets/908cb588-96d1-4afe-8455-fda16fd29f6f" />
+
+<img width="1625" height="400" alt="image" src="https://github.com/user-attachments/assets/b70af8b0-94d7-49d2-b64d-2d80c7192dff" />
+
 
 
 
