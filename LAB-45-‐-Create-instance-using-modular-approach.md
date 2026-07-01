@@ -293,7 +293,7 @@ Execute the changes to provision the OCI compute instance.
 terraform apply 
 ~~~
 
----
+
 <img width="691" height="84" alt="image" src="https://github.com/user-attachments/assets/8c1e17fb-da39-47c8-ad24-32767972ea3e" />
 
 
