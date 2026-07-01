@@ -363,18 +363,36 @@ In the following steps, we will destroy each instance individually and verify th
 ~~~
 terraform destroy -target="module.dev_instance_creation"
 ~~~
+<img width="1341" height="232" alt="image" src="https://github.com/user-attachments/assets/1b8a01cc-82e7-4e9d-af8a-442eb0046303" />
+<img width="507" height="62" alt="image" src="https://github.com/user-attachments/assets/0c858eb6-291d-4b42-9423-7b54141911f4" />
+
+
 ## Destroy the TEST Instance
 ~~~
 terraform destroy -target="module.test_instance_creation"
 ~~~
+
+<img width="1132" height="112" alt="image" src="https://github.com/user-attachments/assets/fb2bdb21-f3d5-4a6d-bc77-904e086af5b1" />
+
+
 ## Destroy the UAT Instance
 ~~~
 terraform destroy -target="module.uat_instance_creation"
 ~~~
+<img width="1032" height="227" alt="image" src="https://github.com/user-attachments/assets/706c73bc-b8fc-495c-b5c0-f1e832ca93a5" />
+
+
 ## Destroy the PROD Instance
 ~~~
 terraform destroy -target="module.prod_instance_creation"
 ~~~
+
+<img width="1547" height="275" alt="image" src="https://github.com/user-attachments/assets/f1106adb-2377-4506-b166-bbe5417feeb6" />
+
+Now check in console
+
+<img width="1622" height="592" alt="image" src="https://github.com/user-attachments/assets/1d46be67-baa6-42a5-9e85-17e516b9ab74" />
+
 
 ### Note: The -target option allows Terraform to destroy only the specified module and its associated resources, leaving all other resources unchanged.
 
