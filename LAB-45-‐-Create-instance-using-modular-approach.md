@@ -353,6 +353,31 @@ You will notice that the resource address now includes the module path, indicati
 <img width="778" height="140" alt="image" src="https://github.com/user-attachments/assets/d2fb345b-293a-4ba2-8fe2-ca004858d264" />
 <img width="732" height="112" alt="image" src="https://github.com/user-attachments/assets/a2b1d1ca-2c65-47d6-aa99-4d7a55a76df6" />
 
+## Destroy Individual Instances Using the -target Option
+
+Since we created four separate instances (dev, test, uat, and prod) using individual modules, we can selectively destroy them one at a time by using Terraform's -target option. This allows us to remove a specific instance without affecting the other resources managed by Terraform.
+
+In the following steps, we will destroy each instance individually and verify the changes before proceeding to the next one.
+
+## Destroy the DEV Instance
+~~~
+terraform destroy -target="module.dev_instance_creation"
+~~~
+## Destroy the TEST Instance
+~~~
+terraform destroy -target="module.test_instance_creation"
+~~~
+## Destroy the UAT Instance
+~~~
+terraform destroy -target="module.uat_instance_creation"
+~~~
+## Destroy the PROD Instance
+~~~
+terraform destroy -target="module.prod_instance_creation"
+~~~
+
+### Note: The -target option allows Terraform to destroy only the specified module and its associated resources, leaving all other resources unchanged.
+
 
 
 
