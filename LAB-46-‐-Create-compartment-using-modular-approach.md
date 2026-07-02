@@ -20,7 +20,7 @@ identity_service/
 └── dev/                        # Dev Environment Execution Folder
     ├── compartment.tf          # Core topology (1 Parent + 2 Children)
     ├── provider.tf             # OCI Authentication Config
-    └── private_key.pem         # API Private Key (Git-ignored)
+    └── privkey.pem             # API Private Key (Git-ignored)
 
 ```
 <img width="370" height="491" alt="image" src="https://github.com/user-attachments/assets/1759696c-ec78-4aae-85eb-65a733295f1a" />
