@@ -92,8 +92,7 @@ Run a speculative plan validation to confirm that the sequential execution paths
 terraform plan
 ~~~
 
-Add your terminal screenshot here showing the Plan summary output (3 to add):
-![Terraform Plan Screenshot]([Insert your terraform plan screenshot link or upload here])
+<img width="1493" height="182" alt="image" src="https://github.com/user-attachments/assets/0944f7c0-d217-4c86-801c-0e20cbb2252c" />
 
 ## Step 3: Execute and Deploy Infrastructure
 Once the speculative dry-run plan is verified, execute the active deployment to build the multi-tier compartment structure inside your live OCI tenancy.
@@ -101,10 +100,18 @@ Once the speculative dry-run plan is verified, execute the active deployment to 
 ~~~
 terraform apply
 ~~~
+<img width="1497" height="217" alt="image" src="https://github.com/user-attachments/assets/e2f7c345-773c-4f66-96a8-2b0285128b6f" />
 
-Key Architectural Benefits Realized
+Now, verifying in console
 
-Implicit Dependency Graphing: Passing module.swiggy_dev_parent.compartment_id instructs Terraform's scheduler to block child creations until the core environment zone settles securely.
+<img width="1587" height="420" alt="image" src="https://github.com/user-attachments/assets/a6a091b4-a17b-44fc-8c0a-8e6bd562f460" />
+
+<img width="1590" height="586" alt="image" src="https://github.com/user-attachments/assets/3ba9d833-79f0-4d2e-b862-66032cb712ac" />
+
+
+## Step 4: Infrastructure Teardown and Cleanup
+
+When the development environment resources are no longer needed (or during environment resets), you can securely decommission the entire hierarchical compartment tree using the destroy command.
 
 ~~~
 terraform destroy
@@ -117,6 +124,10 @@ terraform destroy
 <img width="1587" height="419" alt="image" src="https://github.com/user-attachments/assets/c8f16581-0b07-4dd1-843c-309dac7e5658" />
 
 <img width="1596" height="237" alt="image" src="https://github.com/user-attachments/assets/537c0dc0-a728-4c0a-b2ae-1a6d3985b720" />
+
+Key Architectural Benefits Realized
+
+Implicit Dependency Graphing: Passing module.swiggy_dev_parent.compartment_id instructs Terraform's scheduler to block child creations until the core environment zone settles securely.
 
 
 
