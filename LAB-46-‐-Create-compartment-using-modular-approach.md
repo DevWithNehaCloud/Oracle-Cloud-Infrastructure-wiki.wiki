@@ -22,121 +22,85 @@ identity_service/
     ├── provider.tf             # OCI Authentication Config
     └── private_key.pem         # API Private Key (Git-ignored)
 
+```
+<img width="370" height="491" alt="image" src="https://github.com/user-attachments/assets/1759696c-ec78-4aae-85eb-65a733295f1a" />
 
-2. Core Module Definitions (modules/compartment_module)
-A. variables.tf
+
+## 2. Core Module Definitions (modules/compartment_module)
+
+### A. variables.tf
 Declares the strict explicit schema required to construct any safe compartment instance on OCI.
 
-variable "compartment_parent_id" {
-  type        = string
-  description = "OCI Parent Compartment OCID"
-}
+<img width="827" height="492" alt="image" src="https://github.com/user-attachments/assets/3cb841d8-3ea3-4eb8-80e0-c996ac07aa64" />
 
-variable "compartment_name" {
-  type        = string
-  description = "Name of the compartment"
-}
+### B. main.tf
 
-variable "compartment_description" {
-  type        = string
-  description = "Description for the compartment"
-}
-
-B. main.tf
 Utilizes an explicit resource label (my_compartment). The safety lock enable_delete is configured to true to ensure agile lifecycle teardowns inside non-production tracks.
 
-resource "oci_identity_compartment" "my_compartment" {
-  compartment_id = var.compartment_parent_id
-  name           = var.compartment_name
-  description    = var.compartment_description
-  enable_delete  = true 
-}
+<img width="690" height="229" alt="image" src="https://github.com/user-attachments/assets/3d5cd24c-634b-4e40-8783-df029395c63b" />
 
-C. outputs.tf
+
+### C. outputs.tf
+
 Captures the runtime metadata from the created OCI resource. This exported ID allows cascading dependencies dynamically into child blocks.
 
-output "compartment_id" {
-  value       = oci_identity_compartment.my_compartment.id
-  description = "The OCID of the created compartment"
-}
+<img width="802" height="277" alt="image" src="https://github.com/user-attachments/assets/c3ea5f23-aebb-46cd-af1d-b23b56143aad" />
 
-3. Environment Workspace Layout (dev/)
-A. provider.tf
+
+## 3. Environment Workspace Layout (dev/)
+
+### A. provider.tf
+
 Handles regional scope boundaries and points directly to the workspace-enclosed API key asset.
 
-terraform {
-  required_providers {
-    oci = {
-      source  = "oracle/oci"
-      version = "~> 5.0"
-    }
-  }
-}
-
-provider "oci" {
-  tenancy_ocid     = "ocid1.tenancy.oc1..xxxxxx" 
-  user_ocid        = "ocid1.user.oc1..xxxxxx"    
-  fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx..."        
-  region           = "us-ashburn-1"                      
-  private_key_path = "./private_key.pem"                 
-}
+<img width="1152" height="314" alt="image" src="https://github.com/user-attachments/assets/4e526797-c9bc-4fc4-83f4-42028c18a3a2" />
 
 
-B. compartment.tf
+
+### B. compartment.tf
+
 Builds the dynamic chain structure. Notice how the Storage and Network blocks implicitly rely on the outputs of the Parent block, eliminating hardcoded IDs or loose external variables files.
 
-# ==========================================================
-# 1. PARENT COMPARTMENT: swiggy-dev-compartment
-# ==========================================================
-module "swiggy_dev_parent" {
-  source = "../compartment_module"
+<img width="1436" height="571" alt="image" src="https://github.com/user-attachments/assets/d0299c4b-4bcd-402b-b610-a1b586371e4f" />
 
-  compartment_parent_id   = "ocid1.tenancy.oc1..xxxxxx" # Target Root ID
-  compartment_name        = "swiggy-dev-compartment"
-  compartment_description = "Main Parent Compartment for Dev Environment"
-}
-
-# ==========================================================
-# 2. CHILD COMPARTMENT: swiggy-dev-storage-compartment
-# ==========================================================
-module "swiggy_dev_storage" {
-  source = "../compartment_module"
-
-  compartment_parent_id   = module.swiggy_dev_parent.compartment_id
-  compartment_name        = "swiggy-dev-storage-compartment"
-  compartment_description = "Child Compartment for Dev Storage Resources"
-}
-
-# ==========================================================
-# 3. CHILD COMPARTMENT: swiggy-dev-network-compartment
-# ==========================================================
-module "swiggy_dev_network" {
-  source = "../compartment_module"
-
-  compartment_parent_id   = module.swiggy_dev_parent.compartment_id
-  compartment_name        = "swiggy-dev-network-compartment"
-  compartment_description = "Child Compartment for Dev Network Resources"
-}
+<img width="827" height="302" alt="image" src="https://github.com/user-attachments/assets/f499ba4e-5a5c-4aa2-8221-145fe9951a1d" />
 
 
-4. Execution & Validation Steps
-Step 1: Initialize Workspace
+
+## 4. Execution & Validation Steps
+
+### Step 1: Initialize Workspace
+
 Run initialization inside the target environment folder to pull specific providers and properly wire regional relative modules path links.
 
 cd identity_service/dev/
+
+~~~
 terraform init
+~~~
 
 Add your terminal screenshot here showing successful init:
-![Terraform Init Screenshot]([Insert your terraform init screenshot link or upload here])
+<img width="912" height="207" alt="image" src="https://github.com/user-attachments/assets/14f5d43a-6c68-4dcc-be83-572649d910e4" />
+
+<img width="1037" height="215" alt="image" src="https://github.com/user-attachments/assets/08378b6d-54df-4572-9a5e-0a5432430ece" />
 
 
-Step 2: Dry Run Compilation Check
+## Step 2: Dry Run Compilation Check
+
 Run a speculative plan validation to confirm that the sequential execution paths evaluate correctly, showing exactly 3 resources ready to be deployed.
-
+~~~
 terraform plan
+~~~
 
 Add your terminal screenshot here showing the Plan summary output (3 to add):
 ![Terraform Plan Screenshot]([Insert your terraform plan screenshot link or upload here])
+
+## Step 3: Execute and Deploy Infrastructure
+Once the speculative dry-run plan is verified, execute the active deployment to build the multi-tier compartment structure inside your live OCI tenancy.
+
+~~~
+terraform apply
+~~~
 
 Key Architectural Benefits Realized
 
