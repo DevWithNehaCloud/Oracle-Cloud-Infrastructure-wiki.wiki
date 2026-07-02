@@ -1,4 +1,4 @@
-# OCI Compartment Architecture: Multi-Tier Hierarchical Setup using Terraform Modules
+##  OCI Compartment Architecture: Multi-Tier Hierarchical Setup using Terraform Modules
 
 This documentation covers the design and deployment of a multi-tier compartment structure for the **Swiggy Dev Environment**. The architecture consists of a main parent environment compartment containing isolated sub-compartments for core infrastructure pillars: **Network** and **Storage**.
 
@@ -105,3 +105,18 @@ terraform apply
 Key Architectural Benefits Realized
 
 Implicit Dependency Graphing: Passing module.swiggy_dev_parent.compartment_id instructs Terraform's scheduler to block child creations until the core environment zone settles securely.
+
+~~~
+terraform destroy
+~~~
+
+<img width="1492" height="161" alt="image" src="https://github.com/user-attachments/assets/8f2204e9-4782-4c0e-a567-4c7abb4ecf34" />
+
+<img width="1327" height="125" alt="image" src="https://github.com/user-attachments/assets/e654b8f1-2f37-445f-9746-f7f0f19ad36d" />
+
+<img width="1587" height="419" alt="image" src="https://github.com/user-attachments/assets/c8f16581-0b07-4dd1-843c-309dac7e5658" />
+
+<img width="1596" height="237" alt="image" src="https://github.com/user-attachments/assets/537c0dc0-a728-4c0a-b2ae-1a6d3985b720" />
+
+
+
