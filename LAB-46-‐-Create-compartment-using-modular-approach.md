@@ -2,7 +2,7 @@
 
 This documentation covers the design and deployment of a multi-tier compartment structure for the **Swiggy Dev Environment**. The architecture consists of a main parent environment compartment containing isolated sub-compartments for core infrastructure pillars: **Network** and **Storage**.
 
-To maintain clean code and reusability, we transitioned to a **Direct Root-Module Parameter Approach**. While the centralized blueprint defines its input structure in `variables.tf`, the environment-specific values are now passed explicitly inside the root module blocks (`dev/compartment.tf`), eliminating the need for an extra `terraform.tfvars` file.
+To make the code simple and easy to manage, we used a Direct Root Module Parameter approach. The module defines the required variables in variables.tf, and the actual values for each environment are provided directly in the root module file (for example, dev/compartment.tf).
 ---
 
 ## 1. Directory Structure
