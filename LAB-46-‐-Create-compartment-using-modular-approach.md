@@ -66,6 +66,42 @@ Builds the dynamic chain structure. Notice how the Storage and Network blocks im
 <img width="827" height="302" alt="image" src="https://github.com/user-attachments/assets/f499ba4e-5a5c-4aa2-8221-145fe9951a1d" />
 
 
+## 📌 Terraform Module Paths: Absolute vs Relative Path
+
+When defining the `source` attribute inside a Terraform `module` block, Terraform provides two different ways to specify the location of the module folder. In our project setup, both methods work perfectly without throwing any errors, but they handle file system navigation differently.
+
+### 📁 Project Folder Structure
+```text
+identity_service/
+├── compartment_module/   <-- (Target Module)
+└── dev/                  
+    └── compartment.tf    <-- (Current Working Directory)
+
+```
+
+### 1️⃣ Absolute Path
+* **Example:** `source = "/home/ngsoftlook/identity_service/compartment_module"`
+* **What it is:** This is the complete and fixed path starting right from the system's root directory (`/`).
+* **How it works:** No matter which folder you are currently inside when running the code, this path remains unchanged because it explicitly spells out the entire journey from the very top of the computer's file system.
+
+### 2️⃣ Relative Path
+* **Example:** `source = "../compartment_module"`
+* **What it is:** This path is calculated relative to your **Current Working Directory** (the folder where your executing code resides).
+* **How it works:**
+  * While working inside `compartment.tf` under the `dev` folder, Terraform treats `.` (single dot) as the current `dev` directory.
+  * When we use `..` (double dot), Terraform **steps out of the `dev` folder (moves one level up) and enters the parent `identity_service` folder**.
+  * Following it up with `/compartment_module` routes Terraform straight into the intended module folder.
+
+---
+
+### 💡 Why did Terraform accept both paths without errors?
+Terraform successfully accepted both pathing styles because, ultimately, both directions lead to the exact same target `compartment_module` folder on the machine.
+
+### 🌟 Production Best Practice
+In real-world Cloud Architecture projects, always prefer using **Relative Paths (`../`)**.
+* **Why?** If you push this repository to GitHub or clone the `identity_service` directory onto another machine or a CI/CD runner, the absolute system path (like `/home/ngsoftlook`) will change, breaking the configuration. Relative paths keep the code dynamic and portable because the shared structural relationship between the folders remains identical across all systems.
+
+
 
 ## 4. Execution & Validation Steps
 
