@@ -44,7 +44,7 @@ Utilizes an explicit resource label (my_compartment). The safety lock enable_del
 
 Captures the runtime metadata from the created OCI resource. This exported ID allows cascading dependencies dynamically into child blocks.
 
-<img width="802" height="277" alt="image" src="https://github.com/user-attachments/assets/c3ea5f23-aebb-46cd-af1d-b23b56143aad" />
+<img width="1002" height="336" alt="image" src="https://github.com/user-attachments/assets/e9b7eb44-740a-4bfc-b463-bada115e3347" />
 
 
 ## 3. Environment Workspace Layout (dev/)
