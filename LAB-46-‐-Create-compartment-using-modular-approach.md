@@ -292,4 +292,55 @@ Here is the exact data flow chain during execution:
 Without this automated chain, deploying a multi-tier infrastructure in a single execution track is impossible because child layers cannot look into the cloud or see other modules without a public output envelope.
 
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Note: Creating Parent and Child Compartments With or Without <code inline="">output.tf</code></h1><p>When creating a compartment hierarchy in Terraform, there are two possible approaches.</p><h2>Approach 1: Using <code inline="">output.tf</code> (Single Terraform Execution)</h2><p>In our implementation, we created the parent compartment (<strong>Swiggy Dev</strong>) and both child compartments (<strong>Swiggy Dev Container Storage</strong> and <strong>Swiggy Dev Network</strong>) in a single Terraform execution.</p><p>Since the child compartments require the OCID of the parent compartment, Terraform first creates the parent compartment and then uses an output value to expose the runtime-generated OCID. This OCID is then consumed by the child compartment resources during the same deployment.</p><h3>Benefits</h3><ul><li><p>Parent and child compartments are created in a single <code inline="">terraform apply</code>.</p></li><li><p>No manual copying of OCIDs is required.</p></li><li><p>The entire deployment remains automated and reusable.</p></li><li><p>Ideal for Infrastructure as Code (IaC) workflows.</p></li></ul><h3>Flow</h3><pre><code class="language-text">Parent Compartment
+       │
+       ▼
+Runtime OCID Generated
+       │
+       ▼
+output.tf Exposes OCID
+       │
+       ▼
+Child Compartments Consume OCID
+</code></pre><hr><h2>Approach 2: Without Using <code inline="">output.tf</code> (Manual Two-Step Process)</h2><p>It is also possible to create the same compartment hierarchy without using <code inline="">output.tf</code>.</p><p>In this approach:</p><ol><li><p>Create only the parent compartment first.</p></li><li><p>Run <code inline="">terraform apply</code>.</p></li><li><p>After the parent compartment is created, copy its OCID from the OCI Console.</p></li><li><p>Paste the OCID into the Terraform configuration as the parent compartment ID.</p></li><li><p>Run <code inline="">terraform apply</code> again to create the child compartments.</p></li></ol><h3>Benefits</h3><ul><li><p>Simpler configuration for small environments.</p></li><li><p>No output values are required.</p></li><li><p>Useful when the parent compartment already exists.</p></li></ul><h3>Flow</h3><pre><code class="language-text">Create Parent Compartment
+           │
+           ▼
+Copy Parent OCID From OCI Console
+           │
+           ▼
+Paste OCID Into Terraform Configuration
+           │
+           ▼
+Create Child Compartments
+</code></pre><hr><h2>Why We Used <code inline="">output.tf</code></h2><p>In our project, the parent compartment (<strong>Swiggy Dev</strong>) and its child compartments (<strong>Swiggy Dev Container Storage</strong> and <strong>Swiggy Dev Network</strong>) were created together in a single Terraform execution.</p><p>Because the parent compartment OCID did not exist until runtime, Terraform needed a way to capture that newly generated OCID and pass it to the child compartments automatically. This is why <code inline="">output.tf</code> was used.</p><p>Without <code inline="">output.tf</code>, we would have had to:</p><ol><li><p>Create the parent compartment first.</p></li><li><p>Retrieve its OCID manually from the OCI Console.</p></li><li><p>Update the Terraform configuration with that OCID.</p></li><li><p>Run Terraform again to create the child compartments.</p></li></ol><hr><h2>
+
+
+Key Takeaway</h2><blockquote><p><code inline="">output.tf</code> is not mandatory for creating parent-child compartment relationships. It becomes useful when the parent and child compartments must be created together in a single automated Terraform execution and the parent OCID is only available at runtime.</p></blockquote>
+Method | Parent & Child Created Together | Manual OCID Copy Required | Automation Level
+-- | -- | -- | --
+Using output.tf | ✅ Yes | ❌ No | High
+Without output.tf | ❌ No (Two-Step Process) | ✅ Yes | Low
+
+<pre><code></code></pre></body></html><!--EndFragment-->
+</body>
+</html>
+
+
+## Summary
+
+### Using `output.tf`
+
+* Creates parent and child compartments in a single Terraform execution.
+* Automatically passes the runtime-generated parent OCID to child compartments.
+* Eliminates manual intervention.
+* Recommended for fully automated Infrastructure as Code (IaC) deployments.
+
+### Without `output.tf`
+
+* Requires creating the parent compartment first.
+* The parent OCID must be copied manually from the OCI Console.
+* Child compartments are created in a separate Terraform execution.
+* Suitable for small or one-time deployments where automation is not a priority.
 
