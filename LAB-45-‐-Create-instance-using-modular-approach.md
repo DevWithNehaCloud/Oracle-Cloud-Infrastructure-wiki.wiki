@@ -196,9 +196,33 @@ Create Execution Plan
 Provision Resources
 ```
 ## FOR DEV ENVIRONMENT
-
+```
+provider "oci" {
+  auth             = "APIKey"
+  tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaacxrxza63ajbfdhvukzuxpv4y3oksxh256migpqx6lazpbbejuuga"
+  user_ocid        = "ocid1.user.oc1..aaaaaaaa5m4rn7uj5exypqxsz54tmkqctcuzd7o4ehy2f35flcdzznncw77a"
+  private_key_path = "/home/ngsoftlook/compute_service/dev/privkey.pem"
+  fingerprint      = "4c:bb:0e:8b:6e:b1:df:51:59:bf:c6:e3:60:2c:d6:29"
+  region           = "us-ashburn-1"
+}
+```
 <img width="1147" height="377" alt="image" src="https://github.com/user-attachments/assets/3d5e5e05-2138-41aa-9b25-70ecb3918f33" />
+
+```
+module "dev_instance_creation" {
+  source                = "/home/ngsoftlook/compute_service/instance_module"
+  env_Swiggy_Finance    = "dev"
+  env_display_name      = "dev_instance"
+  env_memory_in_gbs     = "12"
+  env_ocpus             = "1"
+  env_boot_volume_size  = 50
+}
+```
+
 <img width="975" height="513" alt="image" src="https://github.com/user-attachments/assets/525a70de-0da9-4d90-aed2-1b230f39fb27" />
+
+
+
 <img width="1595" height="612" alt="image" src="https://github.com/user-attachments/assets/5c12d476-7012-49e0-a7b8-dc8e971dfdeb" />
 <img width="1594" height="622" alt="image" src="https://github.com/user-attachments/assets/4aee1d80-ae1a-418c-ba84-9d9300a68f25" />
 
