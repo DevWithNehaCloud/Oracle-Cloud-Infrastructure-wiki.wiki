@@ -31,18 +31,50 @@ identity_service/
 ### A. variables.tf
 Declares the strict explicit schema required to construct any safe compartment instance on OCI.
 
+```
+variable "compartment_parent_id" {
+  type        = string
+  description = "OCI Parent Compartment OCID"
+}
+
+variable "compartment_name" {
+  type        = string
+  description = "Name of the compartment"
+}
+
+variable "compartment_description" {
+  type        = string
+  description = "Description for the compartment"
+}
+
+```
 <img width="827" height="492" alt="image" src="https://github.com/user-attachments/assets/3cb841d8-3ea3-4eb8-80e0-c996ac07aa64" />
 
 ### B. main.tf
 
 Utilizes an explicit resource label (my_compartment). The safety lock enable_delete is configured to true to ensure agile lifecycle teardowns inside non-production tracks.
 
+```
+resource "oci_identity_compartment" "my_compartment" {
+  compartment_id = var.compartment_parent_id
+  name           = var.compartment_name
+  description    = var.compartment_description
+  enable_delete  = true
+}
+```
 <img width="690" height="229" alt="image" src="https://github.com/user-attachments/assets/3d5cd24c-634b-4e40-8783-df029395c63b" />
 
 
 ### C. outputs.tf
 
 Captures the runtime metadata from the created OCI resource. This exported ID allows cascading dependencies dynamically into child blocks.
+
+```
+output "compartment_id" {
+  value       = oci_identity_compartment.my_compartment.id
+  description = "The OCID of the created compartment"
+}
+```
 
 <img width="1002" height="336" alt="image" src="https://github.com/user-attachments/assets/e9b7eb44-740a-4bfc-b463-bada115e3347" />
 
@@ -53,6 +85,17 @@ Captures the runtime metadata from the created OCI resource. This exported ID al
 
 Handles regional scope boundaries and points directly to the workspace-enclosed API key asset.
 
+```
+provider "oci" {
+  auth             = "APIKey"
+  tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaacxrxza63ajbfdhvukzuxpv4y3oksxh256migpqx6lazpbbejuuga"
+  user_ocid        = "ocid1.user.oc1..aaaaaaaa5m4rn7uj5exypqxsz54tmkqctcuzd7o4ehy2f35flcdzznncw77a"
+  private_key_path = "/home/ngsoftlook/identity_service/dev/privkey.pem"
+  fingerprint      = "4c:bb:0e:8b:6e:b1:df:51:59:bf:c6:e3:60:2c:d6:29"
+  region           = "us-ashburn-1"
+}
+```
+
 <img width="1152" height="314" alt="image" src="https://github.com/user-attachments/assets/4e526797-c9bc-4fc4-83f4-42028c18a3a2" />
 
 
@@ -60,6 +103,45 @@ Handles regional scope boundaries and points directly to the workspace-enclosed 
 ### B. compartment.tf
 
 Builds the dynamic chain structure. Notice how the Storage and Network blocks implicitly rely on the outputs of the Parent block, eliminating hardcoded IDs or loose external variables files.
+
+```
+# =======================================================
+# # 1. PARENT COMPARTMENT: swiggy-dev-compartment
+# =======================================================
+module "swiggy_dev_parent" {
+  source = "/home/ngsoftlook/identity_service/compartment_module"
+
+  compartment_parent_id = "ocid1.tenancy.oc1..aaaaaaaacxrxza63ajbfdhvukzuxpv4y3oksxh256migpqx6lazpbbejuuga" # OCID of the tenancy
+  compartment_name      = "swiggy-dev-compartment"
+  compartment_description = "Main Parent Compartment for Dev Environment"
+}
+
+# =======================================================
+# # 2. CHILD COMPARTMENT: swiggy-dev-compute-and-storage-compartment
+# =======================================================
+module "swiggy_dev_compute_and_storage" {
+  source = "/home/ngsoftlook/identity_service/compartment_module"
+
+  # It will dynamically retrieve the ID from the parent module's output.
+  compartment_parent_id = module.swiggy_dev_parent.compartment_id
+
+  compartment_name        = "swiggy-dev-compute-and-storage-compartment"
+  compartment_description = "Child Compartment for swiggy Dev Storage Resources"
+}
+
+# =======================================================
+# # 3. CHILD COMPARTMENT: swiggy-dev-network-compartment
+# =======================================================
+module "swiggy_dev_network" {
+  source = "../compartment_module"
+
+  # It will also dynamically retrieve the ID from the parent module's output.
+  compartment_parent_id = module.swiggy_dev_parent.compartment_id
+
+  compartment_name        = "swiggy-dev-network-compartment"
+  compartment_description = "Child Compartment for swiggy Dev Network Resources"
+}
+```
 
 <img width="1436" height="571" alt="image" src="https://github.com/user-attachments/assets/d0299c4b-4bcd-402b-b610-a1b586371e4f" />
 
