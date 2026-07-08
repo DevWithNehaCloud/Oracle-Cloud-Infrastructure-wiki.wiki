@@ -393,32 +393,32 @@ Here, you are simply telling Terraform that this module requires an input variab
 
 Here, you declare a variable for the Dev environment so that Terraform can accept a value from an external source, such as terraform.tfvars. This variable acts as a placeholder that receives the environment-specific value, which can then be passed to the module.
 
-variable "dev_memory" {
-  type        = string
-  description = "Memory size dedicated for Dev environment"
-}
+### variable "dev_memory" {
+###   type        = string
+###   description = "Memory size dedicated for Dev environment"
+### }
 
-3. terraform.tfvars (Inside the Dev Folder)
+### 3. terraform.tfvars (Inside the Dev Folder)
 
 This is where you assign the actual value to the variable. Terraform automatically reads the value from terraform.tfvars and uses it during execution.
 
 In other words, this file contains the environment-specific values that will be passed to the variables defined in the root module.
 
-dev_memory = "12"
+### dev_memory = "12"
 
-4. dev/instance.tf (Connecting the Variables)
+### 4. dev/instance.tf (Connecting the Variables)
 
 In this file, we connect the value from terraform.tfvars to the module.
 
 First, Terraform reads the value defined in terraform.tfvars and stores it in var.dev_memory. Then, instance.tf passes that value to the module variable. This allows the module to use the memory size specified for the Dev environment without hardcoding it inside the module.
 
-module "dev_instance_creation" {
+### module "dev_instance_creation" {
 
-  source = "/home/ngsoftlook/compute_service/instance_module"
+###   source = "/home/ngsoftlook/compute_service/instance_module"
 
-  # Module Variable = Root (Dev) Variable
-  env_memory_in_gbs = var.dev_memory
-}
+###   # Module Variable = Root (Dev) Variable
+###   env_memory_in_gbs = var.dev_memory
+### }
 
 
 ## Conclusion
