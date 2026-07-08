@@ -351,3 +351,58 @@ This resulted in:
 Although it may seem convenient to keep `provider.tf` inside the shared module, Terraform works more effectively when provider configurations are defined in the root module (environment directory) and modules are used only for reusable resource definitions.
 
 By moving `provider.tf` into each environment directory, the infrastructure becomes easier to manage, troubleshoot, and scale while maintaining a clean separation between environment-specific configuration and reusable Terraform code.
+
+
+
+
+# Understanding the Advanced Modular Approach: Root vs. Child Variables
+
+In our advanced modular approach, we added `variables.tf` and `terraform.tfvars` inside our `dev` folder. Now, we have a `variables.tf` file in **two** different places. 
+
+Here is the simplest explanation of the difference between them:
+
+---
+
+### 📦 1. Child Module Variables (`instance_module/variables.tf`)
+Think of this file as a **"Requirement List"** or an empty box.
+* **What it does:** It tells Terraform *what* inputs the module needs to create an instance (for example: Name, Memory, CPU).
+* **Important Point:** It contains **NO hardcoded values**. It only defines the structure. It waits for the values to come from the outside.
+
+### 🏢 2. Root Module Variables (`compute_service/dev/variables.tf`)
+Think of this file as a **"Bridge"** or a connector.
+* **What it does:** It sits in the `dev` folder and connects your actual environment values to the Child Module.
+* **How it works:** It takes the real data from your `terraform.tfvars` file and passes it down into the module block.
+
+---
+
+### 🔄 The Data Flow (How values move)
+
+To make it fully clear, look at how a value like memory size flows through your files:
+
+1. **`terraform.tfvars` (The Actual Answer):**
+   ```hcl
+   dev_memory = "12"
+
+
+1.dev/variables.tf (The Bridge):
+
+variable "dev_memory" { type = string }
+
+2. dev/instance.tf (The Connection):
+
+module "dev_instance_creation" {
+  source            = "/home/ngsoftlook/compute_service/instance_module"
+  env_memory_in_gbs = var.dev_memory  # Passing the value to the module
+}
+
+3. instance_module/variables.tf (The Receiver):
+
+variable "env_memory_in_gbs" { type = string }
+
+
+🎯 Key Takeaway
+Inside the Module (instance_module): Defines WHAT input is needed.
+
+Inside the Environment (dev): Controls WHICH actual value goes into that input.
+
+Thanks to this setup, if you want to change your server configuration in the future, you never need to touch the main code or the module folder. You only change the simple values inside terraform.tfvars!
