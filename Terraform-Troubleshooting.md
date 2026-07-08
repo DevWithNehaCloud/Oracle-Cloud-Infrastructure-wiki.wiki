@@ -379,25 +379,69 @@ Think of this file as a **"Bridge"** or a connector.
 
 To make it fully clear, look at how a value like memory size flows through your files:
 
-1. **`terraform.tfvars` (The Actual Answer):**
-   ```hcl
-   dev_memory = "12"
+### 1. Child Module: instance_module/variables.tf
+
+Here, you are simply telling Terraform that this module requires an input variable called env_memory_in_gbs to run. No fixed value (such as 12) is defined here. Instead, you only specify the variable's structure and data type, allowing the value to be provided later by the root module.
+
+### variable "env_memory_in_gbs" { 
+
+### type = string 
+### }
 
 
-1.dev/variables.tf (The Bridge):
+### Root Module: compute_service/dev/variables.tf
 
-variable "dev_memory" { type = string }
+Here, you declare a variable for the Dev environment so that Terraform can accept a value from an external source, such as terraform.tfvars. This variable acts as a placeholder that receives the environment-specific value, which can then be passed to the module.
 
-2. dev/instance.tf (The Connection):
-
-module "dev_instance_creation" {
-  source            = "/home/ngsoftlook/compute_service/instance_module"
-  env_memory_in_gbs = var.dev_memory  # Passing the value to the module
+variable "dev_memory" {
+  type        = string
+  description = "Memory size dedicated for Dev environment"
 }
 
-3. instance_module/variables.tf (The Receiver):
+3. terraform.tfvars (Inside the Dev Folder)
 
-variable "env_memory_in_gbs" { type = string }
+This is where you assign the actual value to the variable. Terraform automatically reads the value from terraform.tfvars and uses it during execution.
+
+In other words, this file contains the environment-specific values that will be passed to the variables defined in the root module.
+
+dev_memory = "12"
+
+4. dev/instance.tf (Connecting the Variables)
+
+In this file, we connect the value from terraform.tfvars to the module.
+
+First, Terraform reads the value defined in terraform.tfvars and stores it in var.dev_memory. Then, instance.tf passes that value to the module variable. This allows the module to use the memory size specified for the Dev environment without hardcoding it inside the module.
+
+module "dev_instance_creation" {
+
+  source = "/home/ngsoftlook/compute_service/instance_module"
+
+  # Module Variable = Root (Dev) Variable
+  env_memory_in_gbs = var.dev_memory
+}
+
+
+## Conclusion
+
+* **`variables.tf` inside the module:**
+  Defines the inputs required by the module. Think of it as an empty template that declares the values the module expects to receive.
+
+* **`variables.tf` inside the Dev folder:**
+  Acts as a bridge between `terraform.tfvars` and the module. It accepts values from `terraform.tfvars` and passes them to the module.
+
+### Key Benefit of This Advanced Approach
+
+With this approach, you no longer need to modify `instance.tf` or make changes inside the module whenever you want to update a configuration.
+
+Instead, you can simply update the values in **`terraform.tfvars`**, and Terraform will automatically use the new settings during the next run.
+
+This makes your code:
+
+* **Easier to manage**
+* **More reusable**
+* **More scalable**
+* **Environment-specific without changing the module code**
+
 
 
 🎯 Key Takeaway
