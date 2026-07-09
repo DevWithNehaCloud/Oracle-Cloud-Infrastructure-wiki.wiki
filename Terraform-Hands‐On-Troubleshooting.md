@@ -500,3 +500,140 @@ From the `dev` folder, Terraform must move one level up before accessing the `co
 ```
 
 Using the correct relative path ensures that Terraform can successfully locate and load the required module.
+
+
+# Issue #5: Forgot to Run Terraform Init After Adding or Modifying a Module
+
+### Error Encountered
+
+After adding a new module or modifying the module source path, I directly executed:
+
+```bash
+terraform plan
+```
+
+Terraform returned an error similar to:
+
+```text
+Error: Module not installed
+```
+
+or
+
+```text
+Error: Module not initialized
+```
+
+or
+
+```text
+Error: Failed to load module
+```
+
+---
+
+### Environment Setup
+
+I was working with a modular Terraform structure:
+
+```text
+compute_service/
+│
+├── dev/
+│   ├── instance.tf
+│   └── variables.tf
+│
+└── instance_module/
+    ├── main.tf
+    └── variables.tf
+```
+
+I had recently added a new module block or modified the module source path.
+
+---
+
+### How I Identified the Issue
+
+The module configuration looked correct, and the source path was also valid.
+
+However, Terraform was unable to locate or load the module.
+
+After reviewing the workflow, I realized that I had updated the module configuration but had not reinitialized Terraform.
+
+---
+
+### Root Cause
+
+Whenever a new module is added or an existing module source is modified, Terraform must download and initialize the module metadata.
+
+Since `terraform init` was not executed, Terraform was still using the previous initialization data and could not recognize the updated module configuration.
+
+---
+
+### Resolution
+
+I reinitialized the Terraform working directory:
+
+```bash
+terraform init
+```
+
+Terraform successfully downloaded and initialized the required module components.
+
+After that:
+
+```bash
+terraform validate
+terraform plan
+```
+
+executed successfully.
+
+---
+
+### Verification
+
+```bash
+terraform init
+terraform validate
+terraform plan
+```
+
+All commands completed successfully without module-related errors.
+
+---
+
+### Key Learning
+
+Whenever you perform any of the following actions:
+
+- Add a new module
+- Modify a module source path
+- Add a new provider
+- Upgrade a provider version
+- Clone a Terraform project into a new environment
+
+Always run:
+
+```bash
+terraform init
+```
+
+before executing:
+
+```bash
+terraform plan
+terraform apply
+```
+
+### Best Practice Workflow
+
+```bash
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+```
+
+Following this sequence helps prevent initialization and module-loading issues.
