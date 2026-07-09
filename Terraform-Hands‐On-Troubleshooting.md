@@ -637,3 +637,111 @@ terraform apply
 ```
 
 Following this sequence helps prevent initialization and module-loading issues.
+
+# Terraform fmt and Terraform validate
+
+## Terraform fmt
+
+The `terraform fmt` command is used to automatically format Terraform configuration files according to Terraform's standard coding style.
+
+It helps maintain consistent indentation, spacing, and alignment across all `.tf` files, making the code easier to read and maintain.
+
+### Command
+
+```bash
+terraform fmt
+```
+
+### Example
+
+**Before**
+
+```hcl
+resource "oci_core_instance" "server" {
+display_name="dev-server"
+shape="VM.Standard.E4.Flex"
+}
+```
+
+**After**
+
+```hcl
+resource "oci_core_instance" "server" {
+  display_name = "dev-server"
+  shape        = "VM.Standard.E4.Flex"
+}
+```
+
+### Benefits
+
+- Improves code readability
+- Maintains consistent formatting
+- Follows Terraform best practices
+- Makes collaboration easier in team environments
+
+---
+
+## Terraform validate
+
+The `terraform validate` command checks the Terraform configuration for syntax errors and configuration issues before deployment.
+
+It validates the configuration locally without creating, modifying, or deleting any resources.
+
+### Command
+
+```bash
+terraform validate
+```
+
+### What It Checks
+
+- Syntax errors
+- Missing brackets or quotes
+- Invalid resource definitions
+- Missing variable declarations
+- Invalid references
+- Module configuration issues
+
+### Example
+
+```hcl
+display_name = var.instance_name
+```
+
+If the variable is not declared:
+
+```hcl
+variable "instance_name" {
+}
+```
+
+Terraform will return a validation error.
+
+### Benefits
+
+- Detects configuration issues early
+- Prevents deployment failures
+- Ensures Terraform files are structurally correct
+- Helps troubleshoot errors before running `terraform plan`
+
+---
+
+## Recommended Terraform Workflow
+
+```bash
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+```
+
+### Summary
+
+| Command | Purpose |
+|----------|----------|
+| `terraform init` | Initialize providers and modules |
+| `terraform fmt` | Format Terraform code |
+| `terraform validate` | Validate Terraform configuration |
+| `terraform plan` | Preview infrastructure changes |
+| `terraform apply` | Deploy infrastructure changes |
