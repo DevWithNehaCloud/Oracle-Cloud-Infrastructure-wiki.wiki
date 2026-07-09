@@ -198,3 +198,162 @@ terraform destroy -target='module.dev_instance_creation["dev_instance03"]'
 ```
 
 This approach prevents quote conflicts and ensures Terraform correctly interprets the target resource address.
+
+
+# Issue #3: Root Module Variable Not Declared in Advanced Modular Approach
+
+### Error Encountered
+
+While running the Terraform plan command:
+
+```bash
+terraform plan
+```
+
+Terraform returned an error similar to:
+
+```text
+Error: Reference to undeclared input variable
+
+A variable named "dev_shape" has not been declared.
+```
+
+or
+
+```text
+Error: Reference to undeclared input variable
+
+A variable named "dev_boot_volume_size" has not been declared.
+```
+
+---
+
+### Environment Setup
+
+I was using an Advanced Modular Terraform Structure:
+
+```text
+compute_service/
+│
+├── dev/
+│   ├── instance.tf
+│   └── variables.tf
+│
+└── instance_module/
+    ├── main.tf
+    └── variables.tf
+```
+
+In this setup:
+
+- `dev` folder acts as the Root Module.
+- `instance_module` acts as the Child Module.
+
+---
+
+### How I Identified the Issue
+
+In the Root Module (`dev/instance.tf`), I was passing values to the module as shown below:
+
+```hcl
+module "dev_instance_creation" {
+
+  env_shape            = var.dev_shape
+  env_swiggy_finance   = var.dev_swiggy_finance
+  env_boot_volume_size = var.dev_boot_volume_size
+
+}
+```
+
+The Child Module (`instance_module/variables.tf`) already contained:
+
+```hcl
+variable "env_shape" {}
+variable "env_swiggy_finance" {}
+variable "env_boot_volume_size" {}
+```
+
+However, Terraform was still failing during the plan phase.
+
+After reviewing the configuration, I realized that the Root Module variables were missing.
+
+---
+
+### Root Cause
+
+I had declared the module variables inside:
+
+```text
+instance_module/variables.tf
+```
+
+but forgot to declare the corresponding Root Module variables inside:
+
+```text
+dev/variables.tf
+```
+
+Terraform was trying to read:
+
+```hcl
+var.dev_shape
+var.dev_swiggy_finance
+var.dev_boot_volume_size
+```
+
+but these variables did not exist in the Root Module.
+
+As a result, Terraform could not resolve the variable references and failed during validation.
+
+---
+
+### Resolution
+
+I added the missing variable declarations in the Root Module (`dev/variables.tf`):
+
+```hcl
+variable "dev_shape" {
+  type = string
+}
+
+variable "dev_swiggy_finance" {
+  type = string
+}
+
+variable "dev_boot_volume_size" {
+  type = number
+}
+```
+
+After declaring the Root Module variables, Terraform successfully passed the values to the Child Module.
+
+---
+
+### Verification
+
+```bash
+terraform validate
+terraform plan
+```
+
+Both commands completed successfully after adding the missing variable declarations.
+
+---
+
+### Key Learning
+
+In an Advanced Modular Terraform Structure, variables must be declared at both levels when required:
+
+```text
+Root Module Variable
+        ↓
+Module Input
+        ↓
+Child Module Variable
+        ↓
+Resource Consumption
+```
+
+Declaring a variable only inside the Child Module is not sufficient if the Root Module is referencing its own variable names (for example, `var.dev_shape` or `var.dev_boot_volume_size`).
+
+Both the Root Module and Child Module must have the required variable definitions for successful variable mapping.
