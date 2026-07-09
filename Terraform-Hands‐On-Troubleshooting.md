@@ -76,6 +76,37 @@ When multiple OCI authentication methods are available, explicitly defining the 
 
 ---
 
+
+
+
+### Useful Debug Commands
+
+Generate Terraform debug log:
+
+```bash
+TF_LOG=DEBUG terraform plan > tf-debug.log
+```
+
+View the log file:
+
+```bash
+cat tf-debug.log
+```
+
+Search for authentication-related entries:
+
+```bash
+grep -i auth tf-debug.log
+```
+
+Search for OCI provider-related messages:
+
+```bash
+grep -i oci tf-debug.log
+```
+
+
+
 # Issue #2: Invalid Target Error While Destroying a Specific Module Instance
 
 ### Error Encountered
