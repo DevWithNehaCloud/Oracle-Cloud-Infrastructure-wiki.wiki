@@ -357,3 +357,146 @@ Resource Consumption
 Declaring a variable only inside the Child Module is not sufficient if the Root Module is referencing its own variable names (for example, `var.dev_shape` or `var.dev_boot_volume_size`).
 
 Both the Root Module and Child Module must have the required variable definitions for successful variable mapping.
+
+# Issue #4: Incorrect Module Source Path While Creating Child Compartments
+
+### Error Encountered
+
+While running the Terraform plan command:
+
+```bash
+terraform plan
+```
+
+Terraform failed with an error similar to:
+
+```text
+Error: Failed to read module directory
+```
+
+or
+
+```text
+Error: Unreadable module directory
+```
+
+or
+
+```text
+Unable to evaluate directory symlink
+```
+
+---
+
+### Environment Setup
+
+I was creating multiple child compartments using a modular Terraform structure:
+
+```text
+identity_service/
+│
+├── dev/
+│   ├── compartment.tf
+│   └── variables.tf
+│
+└── compartment_module/
+    ├── main.tf
+    └── variables.tf
+```
+
+---
+
+### How I Identified the Issue
+
+One child compartment was being created successfully, but another child compartment failed during the planning phase.
+
+After reviewing the module block, I found that the `source` path was incorrect.
+
+Example:
+
+```hcl
+module "swiggy_dev_network_compartment" {
+
+  source = "compartment_module"
+
+}
+```
+
+Terraform could not locate the module because the path was not relative to the current working directory.
+
+---
+
+### Root Cause
+
+The module source path was specified incorrectly.
+
+Terraform was unable to find the module directory referenced in the `source` parameter.
+
+Since Terraform resolves module paths relative to the current directory, an incorrect path causes module initialization to fail.
+
+---
+
+### Resolution
+
+I corrected the module source path by using a relative path:
+
+```hcl
+module "swiggy_dev_network_compartment" {
+
+  source = "../compartment_module"
+
+}
+```
+
+The `..` notation instructs Terraform to move one directory level up and then locate the module folder.
+
+After updating the source path, Terraform successfully located the module and loaded its configuration.
+
+---
+
+### Verification
+
+```bash
+terraform init
+terraform validate
+terraform plan
+```
+
+Terraform successfully initialized the module and generated the execution plan without any errors.
+
+---
+
+### Key Learning
+
+Always verify the module source path when working with Terraform modules.
+
+**Incorrect Path**
+
+```hcl
+source = "compartment_module"
+```
+
+**Correct Relative Path**
+
+```hcl
+source = "../compartment_module"
+```
+
+### Path Resolution Example
+
+```text
+identity_service/
+│
+├── dev/
+│   └── compartment.tf
+│
+└── compartment_module/
+```
+
+From the `dev` folder, Terraform must move one level up before accessing the `compartment_module` directory:
+
+```text
+../compartment_module
+```
+
+Using the correct relative path ensures that Terraform can successfully locate and load the required module.
