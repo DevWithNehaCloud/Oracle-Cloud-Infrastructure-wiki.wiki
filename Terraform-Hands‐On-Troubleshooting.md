@@ -745,3 +745,267 @@ terraform apply
 | `terraform validate` | Validate Terraform configuration |
 | `terraform plan` | Preview infrastructure changes |
 | `terraform apply` | Deploy infrastructure changes |
+
+
+
+## Issue 6
+
+# Error: Count Created More Instances Than Expected
+
+While creating instances using the `count` meta-argument, the expectation was to create only **3 instances**:
+
+```hcl
+resource "oci_core_instance" "server" {
+  count = 3
+
+  display_name = "terraform-instance-${count.index + 1}"
+}
+```
+
+However, Terraform showed a plan to create a total of **4 instances**.
+
+---
+
+## Cause
+
+Terraform processes all `.tf` files present in the same directory as a single configuration.
+
+An existing instance resource was already defined in another `.tf` file within the same directory. When `count = 3` was added to a new resource block, Terraform evaluated both resource definitions together:
+
+- Existing instance resource = 1
+- New resource with `count = 3` = 3
+
+**Total instances planned = 4**
+
+Terraform was functioning correctly; the issue occurred because multiple instance resources were present in the same Terraform configuration directory.
+
+---
+
+## How to Verify
+
+Review all Terraform files in the current directory:
+
+```bash
+ls *.tf
+```
+
+Check all instance resources:
+
+```bash
+grep -R "oci_core_instance" .
+```
+
+Review the execution plan:
+
+```bash
+terraform plan
+```
+
+---
+
+## Solution
+
+- Check all `.tf` files in the working directory.
+- Remove or comment out unwanted instance resources.
+- Ensure only the required resource block exists.
+- Use separate folders/modules for different deployments when appropriate.
+- Run `terraform plan` before every `terraform apply` to verify the exact number of resources being created.
+
+---
+
+## Key Learning
+
+Terraform does not execute files individually. It loads and evaluates all `.tf` files within the same directory as a single configuration.
+
+Therefore, resources defined across multiple files are combined during planning and deployment.
+
+**Example:**
+
+- `instance.tf` contains 1 instance resource
+- `server.tf` contains another instance resource with `count = 3`
+
+Terraform will process both resources together and plan to create:
+
+```text
+1 + 3 = 4 Instances
+```
+
+---
+
+## Best Practice
+
+✅ Keep only related resources in the same Terraform root module.
+
+✅ Review all `.tf` files before running `terraform apply`.
+
+✅ Always run:
+
+```bash
+terraform plan
+```
+
+before:
+
+```bash
+terraform apply
+```
+
+to verify the exact resources that will be created, modified, or destroyed.
+
+
+
+## Issue 7
+
+# Error: Terraform Plan Stuck or Not Responding
+
+Terraform configuration was valid and all required files were present. However, the following command was getting stuck for a long time:
+
+```bash
+terraform plan
+```
+
+or
+
+```bash
+terraform apply
+```
+
+No meaningful error message was displayed, and Terraform was not progressing further.
+
+---
+
+## Possible Causes
+
+- Outdated provider plugins
+- Corrupted provider cache
+- Provider version compatibility issues
+- Incomplete provider installation
+- Network connectivity issues while communicating with OCI APIs
+- Terraform dependency initialization issues
+
+---
+
+## Symptoms
+
+- Terraform remains stuck at provider initialization.
+- Plan takes unusually long to start.
+- No infrastructure changes are displayed.
+- Command appears to hang indefinitely.
+
+Example:
+
+```bash
+Initializing provider plugins...
+```
+
+or
+
+```bash
+Planning...
+```
+
+and remains in that state for an extended period.
+
+---
+
+## Solution
+
+Upgrade and refresh the provider plugins:
+
+```bash
+terraform init -upgrade
+```
+
+After running the command, execute:
+
+```bash
+terraform plan
+```
+
+again.
+
+In many cases, Terraform downloads updated provider versions and resolves the issue.
+
+---
+
+## Alternative Troubleshooting Steps
+
+Remove the local Terraform cache:
+
+```bash
+rm -rf .terraform
+```
+
+Remove the lock file:
+
+```bash
+rm -f .terraform.lock.hcl
+```
+
+Reinitialize Terraform:
+
+```bash
+terraform init
+```
+
+---
+
+## Advanced Troubleshooting
+
+Enable debug logging:
+
+```bash
+TF_LOG=DEBUG terraform plan > tf-debug.log
+```
+
+Review the generated log file:
+
+```bash
+cat tf-debug.log
+```
+
+This can help identify provider communication or initialization issues.
+
+---
+
+## Verification
+
+Check installed providers:
+
+```bash
+terraform providers
+```
+
+Run:
+
+```bash
+terraform plan
+```
+
+and confirm that Terraform completes successfully.
+
+---
+
+## Resolution
+
+The issue was resolved by running:
+
+```bash
+terraform init -upgrade
+```
+
+which refreshed the provider plugins and updated the local Terraform dependency cache.
+
+---
+
+## Key Learning
+
+Even when Terraform code is correct, outdated or corrupted provider plugins can cause Terraform commands to hang or become unresponsive.
+
+A common first troubleshooting step is:
+
+```bash
+terraform init -upgrade
+```
+
+before investigating more complex causes.
