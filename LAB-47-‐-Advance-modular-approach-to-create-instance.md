@@ -102,7 +102,7 @@ type=map(object({
 ```
 <img width="907" height="459" alt="image" src="https://github.com/user-attachments/assets/0071b34f-968c-4f05-babc-08eabc100a5e" />
 
-### C. The Dynamic Dynamic Loop (dev/instance.tf)
+### C. The Dynamic Loop (dev/instance.tf)
 Instead of duplicating module blocks, we use a single block that automatically scales based on the data provided in terraform.tfvars.
 
 ```
