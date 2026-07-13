@@ -120,6 +120,22 @@ env_boot_volume_size =      each.value.dev_boot_volume_size
 ```
 <img width="727" height="372" alt="image" src="https://github.com/user-attachments/assets/682f837d-175e-4b7f-b5ac-14fb67ce78b5" />
 
+### D.(dev/provider.tf)
+~~~
+provider "oci" {
+  auth             = "APIKey"
+  tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaaacrxza63ajbfdhvukzuxpv4y3oksxh256migpqx6lazpbbejuuga"
+  user_ocid        = "ocid1.user.oc1..aaaaaaaaa5m4rn7uj5exypqxsz54tmkqctcuzd7o4ehy2f35flcdzznncw77a"
+  private_key_path = "/home/ngsoftlook/privkey.pem"
+  fingerprint      = "4c:bb:0e:8b:6e:b1:df:51:59:bf:c6:e3:60:2c:d6:29"
+  region           = "us-ashburn-1"
+}
+~~~
+<img width="742" height="261" alt="image" src="https://github.com/user-attachments/assets/eb02161b-3827-4e43-aabe-745bc4417fa2" />
+
+
+
+
 📌 structure of the code under instance_module folder 
 
 main.tf
