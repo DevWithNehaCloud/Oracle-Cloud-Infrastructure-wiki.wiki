@@ -450,3 +450,156 @@ Inside the Module (instance_module): Defines WHAT input is needed.
 Inside the Environment (dev): Controls WHICH actual value goes into that input.
 
 Thanks to this setup, if you want to change your server configuration in the future, you never need to touch the main code or the module folder. You only change the simple values inside terraform.tfvars!
+
+
+# Terraform Path Handling (`~`, `../`, `path.module`)
+
+## Can Terraform Use `~` (Tilde)?
+
+No. Terraform does **not reliably expand** `~` to the user's home directory like a shell does.
+
+❌ Avoid:
+
+```hcl
+private_key_path = "~/.oci/oci_api_key.pem"
+```
+
+Terraform may treat `~` as a literal character instead of converting it to the home directory path.
+
+---
+
+## Using Relative Paths
+
+Terraform supports standard relative paths such as:
+
+```hcl
+private_key_path = "./keys/oci_api_key.pem"
+```
+
+```hcl
+private_key_path = "../keys/oci_api_key.pem"
+```
+
+Where:
+
+- `./` = Current directory
+- `../` = One directory above the current directory
+
+### Example
+
+```text
+terraform/
+├── keys/
+│   └── oci_api_key.pem
+└── dev/
+    ├── provider.tf
+    └── instance.tf
+```
+
+If `provider.tf` is inside the `dev` folder:
+
+```hcl
+private_key_path = "../keys/oci_api_key.pem"
+```
+
+Terraform will look for:
+
+```text
+terraform/keys/oci_api_key.pem
+```
+
+---
+
+## Best Practice: `path.module`
+
+Use `path.module` to build file paths relative to the current Terraform module.
+
+```hcl
+private_key_path = "${path.module}/keys/oci_api_key.pem"
+```
+
+Or:
+
+```hcl
+private_key_path = "${path.module}/../keys/oci_api_key.pem"
+```
+
+### How `path.module` Works
+
+`path.module` returns the **absolute path of the current module directory**.
+
+For example, if your Terraform module is located at:
+
+```text
+/home/opc/terraform/dev
+```
+
+And you use:
+
+```hcl
+private_key_path = "${path.module}/keys/oci_api_key.pem"
+```
+
+Terraform internally resolves it to:
+
+```text
+/home/opc/terraform/dev/keys/oci_api_key.pem
+```
+
+Another example:
+
+```hcl
+private_key_path = "${path.module}/../keys/oci_api_key.pem"
+```
+
+Terraform resolves it to:
+
+```text
+/home/opc/terraform/keys/oci_api_key.pem
+```
+
+### Benefits of `path.module`
+
+- Portable across environments
+- More reliable than hardcoded paths
+- Works consistently regardless of where Terraform is executed from
+- Recommended for reusable modules
+
+---
+
+## Absolute Path Example
+
+```hcl
+private_key_path = "/home/opc/.oci/oci_api_key.pem"
+```
+
+or
+
+```hcl
+private_key_path = "/etc/oci/oci_api_key.pem"
+```
+
+Absolute paths are valid but may require changes when moving code between environments.
+
+---
+
+## Recommendation
+
+| Method | Recommendation |
+|----------|----------|
+| `path.module` | ✅ Best Practice |
+| Absolute Path | ✅ Good |
+| `./` and `../` | ⚠️ Supported but less portable |
+| `~` (tilde) | ❌ Avoid |
+
+---
+
+## Interview Answer
+
+### Can Terraform use `~` in file paths?
+
+> Terraform does not reliably expand the tilde (`~`) like a shell. It is recommended to use absolute paths or Terraform path functions such as `path.module`.
+
+### Can Terraform use relative paths?
+
+> Yes. Terraform supports relative paths such as `./` and `../`. However, `path.module` is generally preferred because it resolves paths consistently across different environments and makes modules more portable.
