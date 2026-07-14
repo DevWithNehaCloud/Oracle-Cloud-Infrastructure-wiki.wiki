@@ -183,8 +183,6 @@ Terraform successfully accepted both pathing styles because, ultimately, both di
 In real-world Cloud Architecture projects, always prefer using **Relative Paths (`../`)**.
 * **Why?** If you push this repository to GitHub or clone the `identity_service` directory onto another machine or a CI/CD runner, the absolute system path (like `/home/ngsoftlook`) will change, breaking the configuration. Relative paths keep the code dynamic and portable because the shared structural relationship between the folders remains identical across all systems.
 
-
-
 ## 4. Execution & Validation Steps
 
 ### Step 1: Initialize Workspace
