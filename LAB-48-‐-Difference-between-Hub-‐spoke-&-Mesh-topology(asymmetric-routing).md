@@ -28,6 +28,20 @@ The Hub VCN typically hosts shared services such as:
 
 ---
 
+Spoke VCN = Applications + Databases + Compute
+
+- Subnets
+- Compute Instances
+- Application Servers
+- Databases
+- Load Balancers
+- Route Tables
+- Security Lists
+- NSGs
+---
+
+### Hub VCN hosts shared networking and security services, whereas Spoke VCNs host the actual business applications and workloads.
+
 ## Architecture
 
 ```text
