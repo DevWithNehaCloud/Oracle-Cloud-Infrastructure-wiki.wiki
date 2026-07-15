@@ -603,3 +603,190 @@ Absolute paths are valid but may require changes when moving code between enviro
 ### Can Terraform use relative paths?
 
 > Yes. Terraform supports relative paths such as `./` and `../`. However, `path.module` is generally preferred because it resolves paths consistently across different environments and makes modules more portable.
+
+
+
+# GitHub Issue: Folders Appearing as Empty Links After Push
+
+## Problem
+
+I created a parent folder structure:
+
+```text
+oci-terraform-code
+├── compute_service
+└── identity_service
+```
+
+After pushing the code to GitHub, both folders were visible in the repository, but clicking on them showed no files inside.
+
+GitHub displayed:
+
+```text
+compute_service
+identity_service
+```
+
+However, the actual Terraform files and subfolders were not visible.
+
+---
+
+## Root Cause
+
+Both folders contained their own `.git` directories:
+
+```text
+compute_service/.git
+identity_service/.git
+```
+
+Because of this, Git treated them as separate Git repositories instead of normal folders.
+
+Verification:
+
+```bash
+git ls-files
+```
+
+Output:
+
+```text
+compute_service
+identity_service
+```
+
+This indicated that Git was tracking the folders themselves rather than the files inside them.
+
+---
+
+## Resolution
+
+### Step 1: Verify Nested Git Repositories
+
+```bash
+ls -la compute_service
+ls -la identity_service
+```
+
+If `.git` exists inside either folder:
+
+```text
+compute_service/.git
+identity_service/.git
+```
+
+remove them.
+
+---
+
+### Step 2: Remove Nested Git Metadata
+
+```bash
+rm -rf compute_service/.git
+rm -rf identity_service/.git
+```
+
+Verify:
+
+```bash
+ls -la compute_service
+ls -la identity_service
+```
+
+The `.git` folder should no longer be present.
+
+---
+
+### Step 3: Remove Cached References
+
+```bash
+git rm --cached -r compute_service
+git rm --cached -r identity_service
+```
+
+---
+
+### Step 4: Add Files Again
+
+```bash
+git add .
+```
+
+---
+
+### Step 5: Verify Files Are Being Tracked
+
+```bash
+git ls-files
+```
+
+Expected output:
+
+```text
+compute_service/dev/provider.tf
+compute_service/dev/instance.tf
+compute_service/instance_module/main.tf
+
+identity_service/dev/main.tf
+identity_service/compartment_module/variables.tf
+```
+
+---
+
+### Step 6: Commit Changes
+
+```bash
+git commit -m "Added complete compute_service and identity_service code"
+```
+
+---
+
+### Step 7: Push to GitHub
+
+```bash
+git push origin master
+```
+
+---
+
+## Final Repository Structure
+
+```text
+oci-terraform-code
+├── compute_service
+│   ├── dev
+│   ├── test
+│   ├── prod
+│   ├── uat
+│   └── instance_module
+│
+└── identity_service
+    ├── dev
+    ├── test
+    ├── prod
+    ├── uat
+    └── compartment_module
+```
+
+---
+
+## Key Learning
+
+When combining multiple Terraform projects into a single GitHub repository:
+
+❌ Avoid keeping separate `.git` directories inside project folders.
+
+```text
+compute_service/.git
+identity_service/.git
+```
+
+✅ Maintain only one Git repository at the parent level.
+
+```text
+oci-terraform-code
+├── compute_service
+└── identity_service
+```
+
+This ensures Git tracks all files and folders correctly and prevents folders from appearing as empty links on GitHub.
