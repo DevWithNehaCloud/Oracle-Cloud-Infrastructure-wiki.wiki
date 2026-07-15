@@ -46,7 +46,7 @@ To prevent OCI Code Editor from asking for your credentials every single time yo
 ```
 git config --global credential.helper store
 ```
-Note: After running this, Git will prompt you for your username and token only once during the first push. It will then securely save them for future use.
+<img width="1257" height="112" alt="image" src="https://github.com/user-attachments/assets/ec74e024-434d-4c4d-a3bd-b7c3e139fbc2" />
 
 ### Step 4: Initialize Git & Stage Terraform Code
 
@@ -60,16 +60,25 @@ Execute the following commands in sequence:
 ```
 git init
 ```
+<img width="1531" height="611" alt="image" src="https://github.com/user-attachments/assets/712ef2c8-64a8-436c-b252-b983c79e0213" />
+
+
 ### 2. Stage all files in the current directory
 ```
 git add .
 ```
 
+<img width="570" height="76" alt="image" src="https://github.com/user-attachments/assets/b7f46cfc-7238-4e94-9c6f-fe6cc1de29a7" />
+
+
 ### 3. Check the status (All files should now appear in green text)
 ```
 git status
 ```
-[Insert Screenshot of git status Output Here]
+<img width="762" height="180" alt="image" src="https://github.com/user-attachments/assets/f3a17f9a-aa84-4947-9d92-a8f09bf397d7" />
+
+<img width="917" height="222" alt="image" src="https://github.com/user-attachments/assets/d7955d7d-70b6-4dd9-87e4-926a2ca1cfe3" />
+
 
 ### Step 5: Commit & Link to GitHub
 
@@ -79,6 +88,8 @@ Now, create a snapshot of your current code version and link your local project 
 ```
 git commit -m "Initial details of my terraform repo"
 ```
+<img width="1136" height="297" alt="image" src="https://github.com/user-attachments/assets/243b91e4-63a8-4c25-9404-e3aea25e073f" />
+
 
 ### 2. Link your local repository to GitHub
 # (Replace <your-copied-github-url> with the HTTPS URL you copied in Step 1)
@@ -86,7 +97,7 @@ git commit -m "Initial details of my terraform repo"
 git remote add origin <your-copied-github-url>
 ```
 
-[Insert Screenshot of Adding Remote Origin Here]
+<img width="1435" height="80" alt="image" src="https://github.com/user-attachments/assets/043d4192-7d87-43f0-816f-d804171c2fe2" />
 
 ### Step 6: Push Code to GitHub
 
@@ -106,7 +117,7 @@ Password: Do not enter your standard GitHub account password. GitHub requires a 
 
 Once authenticated, your code will successfully upload!
 
-[Insert Screenshot of Successful Git Push Terminal Output Here]
+<img width="1495" height="245" alt="image" src="https://github.com/user-attachments/assets/578ec839-6875-429c-9d6a-f7eb7a5e31fb" />
 
 
 🎯 Verification on GitHub
@@ -116,4 +127,10 @@ Simply refresh your GitHub repository page in your web browser.
 
 You will now see all your Terraform structure files (main.tf, variables.tf, etc.) successfully uploaded and visible online!
 
-[Insert Final Screenshot of Uploaded Files on GitHub Interface Here]
+<img width="1907" height="679" alt="image" src="https://github.com/user-attachments/assets/1c8b3f74-e29d-48c0-a577-a37bb4825d1b" />
+
+> **Note on Branches & Pull Requests:** 
+> After pushing your code, you might see a yellow banner on GitHub saying **"Compare & pull request"**, along with two branches: a default empty `main` branch and your newly uploaded `master` branch. 
+> 
+> **You do not need to click "Compare & pull request".** 
+> This banner appears because GitHub is simply suggesting you merge the code from your `master` branch into the empty `main` branch. **Since you are working individually on this project**, there is no need to go through the merge process. All your Terraform files are already safe and accessible in the `master` branch. You can safely ignore this banner and simply switch the branch dropdown to **`master`** to view your files.
