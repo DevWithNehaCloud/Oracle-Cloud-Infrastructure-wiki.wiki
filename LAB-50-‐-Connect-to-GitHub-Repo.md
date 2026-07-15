@@ -134,3 +134,5 @@ You will now see all your Terraform structure files (main.tf, variables.tf, etc.
 > 
 > **You do not need to click "Compare & pull request".** 
 > This banner appears because GitHub is simply suggesting you merge the code from your `master` branch into the empty `main` branch. **Since you are working individually on this project**, there is no need to go through the merge process. All your Terraform files are already safe and accessible in the `master` branch. You can safely ignore this banner and simply switch the branch dropdown to **`master`** to view your files.
+
+
