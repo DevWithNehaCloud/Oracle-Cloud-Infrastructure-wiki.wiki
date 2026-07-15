@@ -4,7 +4,7 @@ This guide explains the step-by-step process of securely pushing your local Terr
 
 ---
 
-## Step 1: Create a New Repository on GitHub
+### Step 1: Create a New Repository on GitHub
 First, we need to create an empty space (Repository) on GitHub to host our project.
 
 1. Go to your **GitHub** account and log in.
@@ -21,64 +21,81 @@ First, we need to create an empty space (Repository) on GitHub to host our proje
 
 ---
 
-## Step 2: Open OCI Code Editor & Configure Git Identity
+### Step 2: Open OCI Code Editor & Configure Git Identity
 Now, open the OCI Code Editor to set up your Git credentials. This tells Git who is making the changes.
 
 1. Log in to your **OCI Console**.
 2. Click the **Code Editor** icon in the top navigation bar to open the terminal and workspace.
 3. Run the following commands in the Code Editor terminal:
 
-```bash
-# Set your Git email address
-git config --global user.email "your-email@example.com"
 
-# Set your Git profile name
+### Set your Git email address
+```
+git config --global user.email "your-email@example.com"
+```
+### Set your Git profile name
+```
 git config --global user.name "Your Name"
+```
 
 <img width="1455" height="696" alt="image" src="https://github.com/user-attachments/assets/2053405f-8610-442c-971d-6e29883e82f8" />
 
-Step 3: Enable Credential Helper (To Avoid Repeated Passwords)
+### Step 3: Enable Credential Helper (To Avoid Repeated Passwords)
+
 To prevent OCI Code Editor from asking for your credentials every single time you push or pull code, run this command to make Git remember them:
-
+```
 git config --global credential.helper store
-
+```
 Note: After running this, Git will prompt you for your username and token only once during the first push. It will then securely save them for future use.
 
-Step 4: Initialize Git & Stage Terraform Code
+### Step 4: Initialize Git & Stage Terraform Code
+
 Let's initialize Git in your project directory and stage your Terraform files for the initial commit.
 
 Navigate to your Terraform project folder in the terminal using cd your-folder-name.
 
 Execute the following commands in sequence:
 
-# 1. Initialize a blank local Git repository
+### 1. Initialize a blank local Git repository
+```
 git init
-
-# 2. Stage all files in the current directory
+```
+### 2. Stage all files in the current directory
+```
 git add .
+```
 
-# 3. Check the status (All files should now appear in green text)
+### 3. Check the status (All files should now appear in green text)
+```
 git status
-
+```
 [Insert Screenshot of git status Output Here]
 
-Step 5: Commit & Link to GitHub
+### Step 5: Commit & Link to GitHub
+
 Now, create a snapshot of your current code version and link your local project to the GitHub remote repository.
 
-# 1. Commit your staged changes with a descriptive message
+### 1. Commit your staged changes with a descriptive message
+```
 git commit -m "Initial details of my terraform repo"
+```
 
-# 2. Link your local repository to GitHub
+### 2. Link your local repository to GitHub
 # (Replace <your-copied-github-url> with the HTTPS URL you copied in Step 1)
+```
 git remote add origin <your-copied-github-url>
+```
 
 [Insert Screenshot of Adding Remote Origin Here]
 
-Step 6: Push Code to GitHub
+### Step 6: Push Code to GitHub
+
 This is the final execution step where your local Terraform code gets securely uploaded to your GitHub repository.
 
-# Push the local master branch code to the remote origin repository
+### Push the local master branch code to the remote origin repository
+```
 git push -u origin master
+```
 
 ⚠️ Authentication Note:
 When you run this command, the terminal will prompt you for:
