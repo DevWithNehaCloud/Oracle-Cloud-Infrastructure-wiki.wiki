@@ -327,6 +327,107 @@ Prod VCN ---> Direct Route ---> Dev VCN
 This creates Asymmetric Routing.
 
 ---
+# OCI and Software Defined Networking (SDN)
+
+OCI networking is built on Software Defined Networking (SDN).
+
+SDN provides:
+
+- Centralized network management
+- Automated route handling
+- Network virtualization
+- Scalability
+- Simplified operations
+
+Because OCI uses SDN internally, network resources such as:
+
+- VCNs
+- Subnets
+- Route Tables
+- Security Lists
+- NSGs
+
+can be managed efficiently without dealing with physical networking hardware.
+
+---
+
+# Application Isolation Using Spoke VCNs
+
+A common enterprise design is to place application servers inside private spoke networks.
+
+Example:
+
+```text
+Internet
+    |
+    v
+Load Balancer
+    |
+    v
+Private Application Server
+    |
+    v
+Database
+```
+
+Application servers are not directly exposed to the internet.
+
+Benefits:
+
+- Reduced attack surface
+- Improved security
+- Better compliance
+- Controlled access
+
+---
+
+# Real-World Example (Swiggy-Like Architecture)
+
+For an application such as Swiggy:
+
+```text
+Users
+  |
+  v
+Public Load Balancer
+  |
+  v
+Private Application Servers
+  |
+  v
+Private Database
+```
+
+Application servers are deployed in private subnets and are not assigned public IP addresses.
+
+Only the Load Balancer is exposed to the internet.
+
+This architecture provides:
+
+- Better security
+- Network isolation
+- Controlled access
+- Protection from direct internet attacks
+
+---
+
+# Key Takeaways
+
+- Hub-and-Spoke is the preferred enterprise architecture.
+- All spoke networks communicate through the Hub.
+- Symmetric routing should be maintained whenever firewalls are used.
+- Asymmetric routing can cause firewall and connectivity issues.
+- Mesh topology becomes difficult to manage as the environment grows.
+- OCI uses Software Defined Networking (SDN) for scalable network management.
+- Application servers should typically be deployed in private subnets.
+- Public exposure should be limited to components such as Load Balancers or Bastion Hosts.
+
+
+---
+
+
+
+---
 
 # OCI Best Practices
 
