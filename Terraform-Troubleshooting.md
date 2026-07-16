@@ -790,3 +790,235 @@ oci-terraform-code
 ```
 
 This ensures Git tracks all files and folders correctly and prevents folders from appearing as empty links on GitHub.
+
+
+
+# Adding New Terraform Service Folders to an Existing Git Repository
+
+Now that the repository structure has been organized correctly, adding new Terraform service folders is very simple.
+
+## Current Repository Structure
+
+```text
+oci-terraform-code
+├── compute_service
+├── identity_service
+```
+
+---
+
+## Example: Adding a New Service Folder
+
+In the future, you may want to add additional Terraform services, such as:
+
+```text
+oci-terraform-code
+├── compute_service
+├── identity_service
+└── networking_service
+    ├── dev
+    ├── test
+    ├── prod
+    └── subnet_module
+```
+
+or
+
+```text
+oci-terraform-code
+├── compute_service
+├── identity_service
+└── app_subnet_service
+```
+
+Since the parent folder (`oci-terraform-code`) is already a Git repository, there is no need to run `git init` inside any new service folder.
+
+---
+
+## Step 1: Create the New Folder
+
+Navigate to the repository root:
+
+```bash
+cd ~/oci-terraform-code
+```
+
+Create a new service folder:
+
+```bash
+mkdir networking_service
+```
+
+Or copy an existing Terraform project:
+
+```bash
+cp -r subnet_service networking_service
+```
+
+---
+
+## Step 2: Check Repository Status
+
+```bash
+git status
+```
+
+Example output:
+
+```text
+Untracked files:
+  networking_service/
+```
+
+---
+
+## Step 3: Add Files to Git
+
+Add all changes:
+
+```bash
+git add .
+```
+
+Or add only the new folder:
+
+```bash
+git add networking_service/
+```
+
+---
+
+## Step 4: Commit Changes
+
+```bash
+git commit -m "Added networking_service Terraform code"
+```
+
+---
+
+## Step 5: Push Changes to GitHub
+
+```bash
+git push origin master
+```
+
+---
+
+## Result
+
+The new folder will automatically appear in GitHub:
+
+```text
+oci-terraform-code
+├── compute_service
+├── identity_service
+└── networking_service
+```
+
+---
+
+## Important Rule
+
+### ❌ Do Not Do This
+
+Never initialize Git inside a child service folder:
+
+```bash
+cd networking_service
+git init
+```
+
+Do not create:
+
+```text
+networking_service/.git
+```
+
+Nested Git repositories can cause GitHub to display folders incorrectly and may prevent files from being tracked properly.
+
+---
+
+### ✅ Correct Approach
+
+Maintain only one Git repository at the parent folder level:
+
+```text
+oci-terraform-code
+│
+├── .git
+├── compute_service
+├── identity_service
+└── networking_service
+```
+
+Only the parent folder should contain the `.git` directory.
+
+---
+
+## Recommended Enterprise-Style Repository Structure
+
+As the project grows, additional Terraform services can be added using the same approach:
+
+```text
+oci-terraform-code
+├── compute_service
+├── identity_service
+├── networking_service
+├── storage_service
+├── security_service
+├── monitoring_service
+└── database_service
+```
+
+This structure is commonly used in Terraform projects, GitHub portfolios, and enterprise infrastructure repositories because it keeps services organized, scalable, and easy to manage.
+
+
+## Additional Note on Nested Git Repositories
+
+⚠️ Avoid running `git init` inside individual service folders when the parent folder is already a Git repository.
+
+For example:
+
+```bash
+cd networking_service
+git init
+```
+
+or
+
+```bash
+cd storage_service
+git init
+```
+
+Doing this creates an additional `.git` directory inside the service folder:
+
+```text
+oci-terraform-code
+├── .git
+├── compute_service
+├── identity_service
+└── networking_service
+    └── .git
+```
+
+This creates a nested Git repository. As a result, Git may track only the folder reference instead of the files inside it.
+
+Possible symptoms include:
+
+- The folder appears on GitHub, but its contents are not visible.
+- The folder behaves like an empty link.
+- Terraform files inside the folder are not tracked correctly.
+- `git ls-files` may show only the folder name instead of the actual files.
+
+To avoid this issue, maintain only one `.git` directory at the repository root level:
+
+```text
+oci-terraform-code
+├── .git
+├── compute_service
+├── identity_service
+└── networking_service
+```
+
+This ensures all Terraform files are tracked and displayed correctly on GitHub.
