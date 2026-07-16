@@ -136,3 +136,36 @@ You will now see all your Terraform structure files (main.tf, variables.tf, etc.
 > This banner appears because GitHub is simply suggesting you merge the code from your `master` branch into the empty `main` branch. **Since you are working individually on this project**, there is no need to go through the merge process. All your Terraform files are already safe and accessible in the `master` branch. You can safely ignore this banner and simply switch the branch dropdown to **`master`** to view your files.
 
 
+
+## Repository Structure Updated Successfully
+
+Initially, I pushed the code from inside the `compute_service` folder. As a result, GitHub displayed only the contents of that folder (`dev`, `test`, `prod`, `uat`, `instance_module`) at the repository root level instead of showing the `compute_service` folder itself.
+
+To organize the repository properly, I recreated the repository and created a parent folder named `oci-terraform-code`. Then, by following the same Git commands documented above (`git init`, `git add`, `git commit`, `git remote add origin`, and `git push`), I pushed both service folders under this parent directory.
+
+My repository structure is now:
+
+```text
+oci-terraform-code
+├── compute_service
+│   ├── dev
+│   ├── test
+│   ├── prod
+│   ├── uat
+│   └── instance_module
+│
+└── identity_service
+    ├── dev
+    ├── test
+    ├── prod
+    ├── uat
+    └── compartment_module
+```
+
+Now, all Compute-related Terraform code is stored inside `compute_service`, and all Identity/Compartment-related Terraform code is stored inside `identity_service`, resulting in a cleaner, more organized, and scalable repository structure.
+
+> **Note:** The same Git commands mentioned above were used throughout the process. No additional Git initialization was required inside the service folders. Only the parent folder (`oci-terraform-code`) is maintained as the Git repository, making it easy to add new Terraform services in the future.
+
+> **Additional Note:** Since Git credentials had already been configured earlier, there was no need to enter the GitHub username and Personal Access Token (PAT) again. The existing credential configuration was reused automatically, allowing subsequent `git push` operations to complete without additional authentication prompts.
+
+
