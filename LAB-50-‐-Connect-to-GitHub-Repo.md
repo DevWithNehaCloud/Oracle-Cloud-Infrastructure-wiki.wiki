@@ -1,4 +1,4 @@
-# Connecting Local Terraform Code to GitHub using OCI Code Editor
+# Connecting Local Terraform Code to GitHub repository using OCI Code Editor
 
 This guide explains the step-by-step process of securely pushing your local Terraform code from the OCI (Oracle Cloud Infrastructure) Console's built-in Code Editor to a GitHub repository.
 
