@@ -173,3 +173,43 @@ Now, all Compute-related Terraform code is stored inside `compute_service`, and 
 > **Additional Note:** Since Git credentials had already been configured earlier, there was no need to enter the GitHub username and Personal Access Token (PAT) again. The existing credential configuration was reused automatically, allowing subsequent `git push` operations to complete without additional authentication prompts.
 
 
+
+# How to Create a New GitHub Personal Access Token (Classic)
+
+Follow these steps to generate a personal access token to authenticate your command line, VS Code, or Git pushes.
+
+## Step-by-Step Guide
+
+1. **Open Settings:**
+   * Go to [GitHub](https://github.com/) and log in.
+   * Click on your **Profile Picture** in the top-right corner.
+   * Select **Settings** from the dropdown menu.
+
+2. **Access Developer Settings:**
+   * Scroll down to the bottom of the left sidebar.
+   * Click on **Developer settings**.
+
+3. **Navigate to Tokens:**
+   * In the left sidebar, click on **Personal access tokens**.
+   * Select **Tokens (classic)** from the dropdown.
+
+4. **Generate the Token:**
+   * Click the **Generate new token** button.
+   * Select **Generate new token (classic)**.
+
+5. **Configure Token Details:**
+   * **Note:** Enter a descriptive name (e.g., `VSCode-Push`) so you know what this token is used for.
+   * **Expiration:** Choose an expiration period (e.g., 30 or 90 days).
+   * **Scopes (Permissions):** Check the box next to **`repo`** (this is critical—it grants the permission required to push your code).
+
+6. **Create and Save:**
+   * Scroll to the very bottom of the page.
+   * Click **Generate token**.
+
+---
+
+> [!WARNING]
+> **Copy your token immediately!** 
+> Make sure to copy the generated token code right away and save it securely (e.g., in a password manager or a secure note). Once you refresh or navigate away from this page, **you will never be able to see this token again**.
+
+
