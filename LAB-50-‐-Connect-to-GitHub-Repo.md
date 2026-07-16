@@ -162,6 +162,10 @@ oci-terraform-code
     └── compartment_module
 ```
 
+<img width="1332" height="461" alt="image" src="https://github.com/user-attachments/assets/b244d908-e902-4d9d-a1a1-e16f5bcb0f37" />
+
+
+
 Now, all Compute-related Terraform code is stored inside `compute_service`, and all Identity/Compartment-related Terraform code is stored inside `identity_service`, resulting in a cleaner, more organized, and scalable repository structure.
 
 > **Note:** The same Git commands mentioned above were used throughout the process. No additional Git initialization was required inside the service folders. Only the parent folder (`oci-terraform-code`) is maintained as the Git repository, making it easy to add new Terraform services in the future.
