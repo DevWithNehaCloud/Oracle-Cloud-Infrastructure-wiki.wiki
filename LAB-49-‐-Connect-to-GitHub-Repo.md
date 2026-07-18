@@ -135,6 +135,12 @@ You will now see all your Terraform structure files (main.tf, variables.tf, etc.
 > **You do not need to click "Compare & pull request".** 
 > This banner appears because GitHub is simply suggesting you merge the code from your `master` branch into the empty `main` branch. **Since you are working individually on this project**, there is no need to go through the merge process. All your Terraform files are already safe and accessible in the `master` branch. You can safely ignore this banner and simply switch the branch dropdown to **`master`** to view your files.
 
+OR
+
+Initially, my local repository was using the master branch, while GitHub had main as the default branch. My code was pushed successfully to the master branch, but GitHub showed a compare warning because main and master had different histories.
+Since all my project code was in the master branch, I changed the default branch from main to master. This made the local and GitHub branches consistent and simplified future code pushes. Now you don't need to change the dropdown from **`master`** to **`main`** to view your files since master is the default branch now.
+
+<img width="1917" height="630" alt="image" src="https://github.com/user-attachments/assets/644ede92-5714-41a8-8147-55bf082adffa" />
 
 
 ## Repository Structure Updated Successfully
@@ -163,6 +169,10 @@ oci-terraform-code
 ```
 
 <img width="1332" height="461" alt="image" src="https://github.com/user-attachments/assets/b244d908-e902-4d9d-a1a1-e16f5bcb0f37" />
+
+<img width="1917" height="677" alt="image" src="https://github.com/user-attachments/assets/02555fe2-ac93-4424-829b-b4033cce6134" />
+
+<img width="1917" height="637" alt="image" src="https://github.com/user-attachments/assets/37a451cd-988e-4b76-9c0f-7d3d72180df9" />
 
 
 
