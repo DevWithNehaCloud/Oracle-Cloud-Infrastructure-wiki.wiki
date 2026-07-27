@@ -1236,8 +1236,204 @@ Finally, all Terraform modules, environment-specific configurations, and support
 
 <img width="1226" height="596" alt="image" src="https://github.com/user-attachments/assets/d4590851-5679-429f-895f-68aa5062902d" />
 
+## Code Refactoring and Module Structure Enhancement
 
+To improve code readability, maintainability, and alignment with industry standards, the network module was refactored by separating individual resources into dedicated Terraform files.
 
+### Updated Module Structure
+
+```text
+network_module/
+├── vcn.tf
+├── route_table.tf
+├── security_list.tf
+├── subnet.tf
+├── variables.tf
+└── outputs.tf
+```
+
+### Benefits
+
+- Improved code organization and readability
+- Easier troubleshooting and maintenance
+- Better scalability for future enhancements
+- Resource-specific configuration separated into dedicated files
+- Terraform state remained unchanged during refactoring
+
+### Validation
+
+After refactoring, Terraform validation and plan execution were performed successfully.
+
+```bash
+terraform validate
+terraform plan
+```
+
+Result:
+
+```text
+No changes. Your infrastructure matches the configuration.
+```
+
+This confirms that only the code structure was improved and no OCI resources were modified or recreated.
+
+## Project Structure
+
+```text
+Swiggy_Infrastructure
+│
+├── dev
+│   ├── network.tf
+│   ├── variables.tf
+│   ├── locals.tf
+│   └── terraform.tfvars
+│
+└── network_module
+    ├── vcn.tf
+    ├── route_table.tf
+    ├── security_list.tf
+    ├── subnet.tf
+    ├── variables.tf
+    └── outputs.tf
+```
+
+### Folder Description
+
+#### dev
+Environment-specific configuration files:
+
+- **network.tf** → Calls the reusable network module.
+- **variables.tf** → Defines input variable structure.
+- **locals.tf** → Stores common values such as Defined Tags.
+- **terraform.tfvars** → Provides actual values for the Dev environment.
+
+#### network_module
+Reusable Terraform module containing OCI network resources:
+
+- **vcn.tf** → Creates the Spoke VCN.
+- **route_table.tf** → Creates the Route Table.
+- **security_list.tf** → Creates the Security List with ingress and egress rules.
+- **subnet.tf** → Creates the Private Application Subnet.
+- **variables.tf** → Defines module input variables.
+- **outputs.tf** → Exposes resource outputs for future use.
+
+## network_module/vcn.tf
+~~~
+resource "oci_core_vcn" "spoke_vcn" {
+
+  compartment_id = var.compartment_id
+
+  cidr_blocks = [
+    var.vcn_cidr
+  ]
+
+  display_name = var.vcn_name
+
+  dns_label    = "spokedev"
+
+  defined_tags = var.defined_tags
+}
+
+~~~
+## network_module/route_table.tf
+
+~~~
+resource "oci_core_route_table" "spoke_rt" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  display_name = var.route_table_name
+
+  defined_tags = var.defined_tags
+
+  # As of now no route rules
+}
+~~~
+
+## network_module/security_list.tf
+
+~~~
+resource "oci_core_security_list" "spoke_sl" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  display_name = var.security_list_name
+
+  defined_tags = var.defined_tags
+
+  ingress_security_rules {
+
+    protocol = "6"
+
+    source = var.ssh_source_1
+
+    tcp_options {
+      min = 22
+      max = 22
+    }
+  }
+
+  ingress_security_rules {
+
+    protocol = "6"
+
+    source = var.ssh_source_2
+
+    tcp_options {
+      min = 22
+      max = 22
+    }
+  }
+
+  egress_security_rules {
+
+    protocol    = "all"
+
+    destination = "0.0.0.0/0"
+  }
+}
+~~~
+## network_module/subnet_list.tf
+~~~
+resource "oci_core_subnet" "app_subnet" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  cidr_block = var.subnet_cidr
+
+  display_name = var.subnet_name
+
+  prohibit_public_ip_on_vnic = true
+
+  route_table_id = oci_core_route_table.spoke_rt.id
+
+  security_list_ids = [
+    oci_core_security_list.spoke_sl.id
+  ]
+
+  dns_label = "appsubnet"
+
+  defined_tags = var.defined_tags
+}
+~~~
+
+## network_module/main.tf
+~~~
+delete entire content and paste this
+# Resources moved to individual files
+~~~
+Now run all the terraform commands like fmt recursive, validate, plan.
+No need to run terraform apply because there is no configuration changes. Finally push these new code in github repo by running the command like git add., commit,push.
+
+Refactored the network module by separating VCN, Route Table, Security List, and Subnet resources into dedicated Terraform files. After refactoring, terraform plan returned "No changes. Your infrastructure matches the configuration.", confirming that the code structure was improved without modifying any OCI resources.
+
+Initially all network resources were maintained in a single main.tf file. Later, for better maintainability and industry-standard code organization, the resources were separated into dedicated files such as vcn.tf, subnet.tf, route_table.tf, and security_list.tf. No infrastructure changes were introduced during this refactoring, which was validated using Terraform Plan showing no changes.
 
 
 
