@@ -1,0 +1,81 @@
+Step 1: Create DRG
+
+<img width="1915" height="766" alt="image" src="https://github.com/user-attachments/assets/e68ece45-3f6c-4508-9df7-810b0174825c" />
+
+<img width="1620" height="452" alt="image" src="https://github.com/user-attachments/assets/4cd674ef-feea-4657-8754-5dd54210cf03" />
+
+<img width="1917" height="757" alt="image" src="https://github.com/user-attachments/assets/662126ea-608c-45cc-9948-f02c75ff5ebb" />
+
+<img width="1627" height="547" alt="image" src="https://github.com/user-attachments/assets/c4f7ef54-a502-4713-911d-676e4db0d8b1" />
+
+
+
+Step 2: Attach Hub VCN to DRG
+
+<img width="1921" height="736" alt="image" src="https://github.com/user-attachments/assets/db0b0b67-79e4-4fb4-981d-91364637d394" />
+
+select the DRG that you have created by selecting the right compartment
+
+<img width="1915" height="747" alt="image" src="https://github.com/user-attachments/assets/522f81b5-3bf0-4600-8a0a-f5cff7108e88" />
+
+<img width="1627" height="721" alt="image" src="https://github.com/user-attachments/assets/46a83f5c-7126-4718-a43e-9841c32ca289" />
+
+Step 3: Attach Spoke VCN to DRG
+
+<img width="1917" height="735" alt="image" src="https://github.com/user-attachments/assets/b37f3a67-d5cd-4e59-9e7d-5cb2784922a2" />
+
+<img width="1917" height="692" alt="image" src="https://github.com/user-attachments/assets/0b23a21a-a930-42b2-a5b7-8039c87dfe3b" />
+
+
+<img width="1917" height="752" alt="image" src="https://github.com/user-attachments/assets/9199ae58-db31-461b-81be-9941844b225c" />
+
+<img width="1626" height="624" alt="image" src="https://github.com/user-attachments/assets/35b177b6-7a9d-42a0-bc06-bc68adf116fc" />
+
+Now if we go to Networking-> Customer connectivity->DRG-> select my DRG i.e Hub-Spoke-DRG-> Attachements
+
+if we select the hub-network-compartment we can see the hub-vcn-attachment
+
+<img width="1919" height="712" alt="image" src="https://github.com/user-attachments/assets/d1bda3d5-b022-435e-990f-e542cc1ee55e" />
+
+if we select swiggy-dev-network-compartment we can see the spoke-swiggy-vcn-attachment
+
+<img width="1622" height="631" alt="image" src="https://github.com/user-attachments/assets/23ce543d-faee-4ca1-b4dd-102ab0bf45fb" />
+
+so now we can say DRG has two legs or we can say two legs are now attached to DRG
+
+### Now if we go to Network Visualizer and select the root and all its child compartment we can see the DRG and all its attachments
+
+<img width="1521" height="791" alt="image" src="https://github.com/user-attachments/assets/33ed1c13-43eb-4a42-913d-92c480d9c7a2" />
+
+
+
+## Phase 2: Route Table Configuration
+
+Step 6: Hub App Subnet Route Table
+
+click on hub-public-subnet
+
+<img width="1922" height="722" alt="image" src="https://github.com/user-attachments/assets/0171aa35-79e0-4d6b-a659-13a4bf269417" />
+
+click on hub-route-table
+
+<img width="1917" height="737" alt="image" src="https://github.com/user-attachments/assets/f595dcf0-5523-4e48-a8b5-a13015a05ad1" />
+
+<img width="1917" height="657" alt="image" src="https://github.com/user-attachments/assets/aee6c285-295e-4340-84b7-a9d17b14d592" />
+
+select DRG and in destination CIDR block give the CIDR of spoke app-subnet(select the CIDR of spoke app subnet from the network visualizer)
+
+<img width="1917" height="791" alt="image" src="https://github.com/user-attachments/assets/2f0083a2-0a03-4b5c-b928-5227bb6b3ec7" />
+
+<img width="1917" height="770" alt="image" src="https://github.com/user-attachments/assets/8317b7fa-143a-4088-9cf2-41ce7cc6bf1e" />
+
+
+
+Step 7: Spoke App Subnet Route Table
+
+
+
+
+
+
+
