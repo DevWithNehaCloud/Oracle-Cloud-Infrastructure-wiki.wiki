@@ -99,6 +99,14 @@ now ingress rule in app subnet security list give the CIDR of hub public subnet
 
 <img width="1652" height="606" alt="image" src="https://github.com/user-attachments/assets/271b8f89-e925-45c7-9d34-dbcbd3f3e416" />
 
+ping is working fine
+
+<img width="1592" height="627" alt="image" src="https://github.com/user-attachments/assets/7a67d3b7-0b8e-4ad3-a32d-105f6433df7d" />
+
+
+<img width="802" height="429" alt="image" src="https://github.com/user-attachments/assets/bf66eb3b-9ecf-442f-a3ad-c2a17f662e0e" />
+
+
 
 
 
