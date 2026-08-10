@@ -51,7 +51,7 @@ so now we can say DRG has two legs or we can say two legs are now attached to DR
 
 ## Phase 2: Route Table Configuration
 
-Step 6: Hub App Subnet Route Table
+### Step 6: Hub App Subnet Route Table
 
 click on hub-public-subnet
 
@@ -69,9 +69,37 @@ select DRG and in destination CIDR block give the CIDR of spoke app-subnet(selec
 
 <img width="1917" height="770" alt="image" src="https://github.com/user-attachments/assets/8317b7fa-143a-4088-9cf2-41ce7cc6bf1e" />
 
+<img width="1592" height="757" alt="image" src="https://github.com/user-attachments/assets/cc721bab-f75b-40f0-9a3d-ce6cf7385f13" />
+
+### Step 7: Spoke App Subnet Route Table
+
+<img width="1919" height="820" alt="image" src="https://github.com/user-attachments/assets/2a67c3fa-fab7-420f-bf96-b967f5b59d5d" />
+
+<img width="1917" height="671" alt="image" src="https://github.com/user-attachments/assets/5c98f016-599f-4b18-ab66-4af60a37cb20" />
+
+select DRG and in destination CIDR block give the CIDR of hub-public-subnet(select the CIDR of hub-public-subnet from the network visualizer)
+
+<img width="1917" height="731" alt="image" src="https://github.com/user-attachments/assets/881aa5cd-0cdc-4747-b4a2-4791af3472f1" />
+
+<img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/f203bb88-57e8-4ef6-a01c-a658d77468ac" />
+
+<img width="1621" height="585" alt="image" src="https://github.com/user-attachments/assets/bd1c31c3-86e8-45f5-9f56-ec55b96a2fb3" />
+
+## Phase 3: Security Rules
+
+###  Step 8: Hub Security Rules
+
+Hub App Subnet Security List या NSG में:
+egress rule in hub public subnet security rule give the CIDR of app-subnet for ICMP
 
 
-Step 7: Spoke App Subnet Route Table
+<img width="1637" height="365" alt="image" src="https://github.com/user-attachments/assets/9dc69bca-20e6-4a0b-ae4e-dfde4fe96bc3" />
+
+now ingress rule in app subnet security list give the CIDR of hub public subnet
+
+<img width="1652" height="606" alt="image" src="https://github.com/user-attachments/assets/271b8f89-e925-45c7-9d34-dbcbd3f3e416" />
+
+
 
 
 
