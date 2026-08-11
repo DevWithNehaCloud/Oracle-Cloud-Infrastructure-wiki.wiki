@@ -1,4 +1,219 @@
-Step 1: Create DRG
+# OCI Hub-and-Spoke Connectivity Using DRG and Custom Image Validation
+
+## Objective
+
+The objective of this lab was to establish secure connectivity between Hub and Spoke VCNs using a Dynamic Routing Gateway (DRG), validate communication between instances, and verify that software installed on a hardened source VM was successfully inherited by a new private instance created from a Custom Image.
+
+---
+
+# DRG vs LPG Overview
+
+## What is LPG (Local Peering Gateway)?
+
+Local Peering Gateway (LPG) was used to connect two VCNs within the same OCI region.
+
+### Features
+
+- Connects VCNs in the same region.
+- Private communication between VCNs.
+- No internet traffic involved.
+- Simple VCN-to-VCN connectivity.
+
+### Limitations
+
+- Works only within the same region.
+- Requires separate LPGs in each VCN.
+- Not suitable for large-scale hub-and-spoke architectures.
+
+### Architecture
+
+```text
+VCN-A  <-- LPG -->  VCN-B
+```
+
+---
+
+## What is DRG (Dynamic Routing Gateway)?
+
+Dynamic Routing Gateway (DRG) is a virtual router used to connect VCNs with other OCI networks.
+
+DRG supports:
+
+- Hub-and-Spoke Architecture
+- Remote Peering
+- Site-to-Site VPN
+- FastConnect
+- Cross-region connectivity
+
+---
+
+## DRG Version 1
+
+### Features
+
+- Supported Remote Peering Connections (RPC).
+- Supported connectivity with on-premises networks.
+- Limited routing capabilities.
+- Less flexible route management.
+
+### Limitations
+
+- No advanced route distribution.
+- No centralized routing design.
+- Not ideal for complex architectures.
+
+---
+
+## DRG Version 2 (Current Recommended Version)
+
+DRG Version 2 introduced advanced routing and route distribution capabilities.
+
+### Features
+
+- Supports same-region VCN connectivity.
+- Supports cross-region VCN connectivity.
+- Supports Hub-and-Spoke architecture.
+- Multiple Route Tables.
+- Route Distribution.
+- Centralized network management.
+- Better scalability.
+
+### Benefits
+
+Instead of using LPGs for same-region connectivity and RPCs for cross-region connectivity, a single DRG can now be used for both.
+
+### Architecture
+
+```text
+                 DRG
+                  |
+    --------------------------------
+    |              |              |
+ Hub VCN       Spoke VCN-1    Spoke VCN-2
+```
+
+---
+
+# Lab Architecture
+
+## Hub VCN
+
+### Components
+
+- Public Subnet
+- Bastion / Jump Server
+- Public IP + Private IP
+- Hardened Source Instance
+
+---
+
+## Spoke VCN
+
+### Components
+
+- Private App Subnet
+- Application Server
+- No Public IP
+- Created using Custom Image
+
+---
+
+## High-Level Architecture
+
+```text
+                         Internet
+                             |
+                        Bastion VM
+                       (Hub VCN)
+                             |
+                             |
+                            DRG
+                             |
+                             |
+                  -----------------------
+                  |                     |
+             Spoke VCN             App Subnet
+                                       |
+                               spoke-swiggy-vm-01
+```
+
+---
+
+# Implementation Steps
+
+## Step 1 - Create Hub VCN
+
+Created a Hub VCN containing:
+
+- Public Subnet
+- Bastion Jump Server
+- Internet Access
+
+
+---
+
+## Step 2 - Create Spoke VCN
+
+Created a separate Spoke VCN containing:
+
+- Private App Subnet
+- No Public IP
+
+---
+
+## Step 3 - Harden the Bastion Server
+
+Installed required software on the Bastion Server.
+
+### Apache Installation
+
+```bash
+sudo dnf install -y httpd
+```
+
+### Zip Installation
+
+```bash
+sudo dnf install -y zip
+```
+
+### Unzip Installation
+
+```bash
+sudo dnf install -y unzip
+```
+
+---
+
+## Step 4 - Create Custom Image
+
+Created a custom image from the hardened Bastion Server.
+
+Navigation:
+
+```text
+Compute
+→ Bastion Server
+→ More Actions
+→ Create Custom Image
+```
+
+Image Name:
+
+```text
+bastion-jump-server-image
+```
+
+📸 Screenshot:
+- Custom Image Creation
+
+---
+
+<img width="1595" height="510" alt="image" src="https://github.com/user-attachments/assets/504ada01-1de4-43e8-b7e1-9f47a5eba4d6" />
+
+
+
+Step 1: Create DRG Networking → Dynamic Routing Gateways→ Create DRG
 
 <img width="1915" height="766" alt="image" src="https://github.com/user-attachments/assets/e68ece45-3f6c-4508-9df7-810b0174825c" />
 
@@ -41,9 +256,9 @@ if we select swiggy-dev-network-compartment we can see the spoke-swiggy-vcn-atta
 
 <img width="1622" height="631" alt="image" src="https://github.com/user-attachments/assets/23ce543d-faee-4ca1-b4dd-102ab0bf45fb" />
 
-so now we can say DRG has two legs or we can say two legs are now attached to DRG
+now we can say that the DRG has two VCN attachments: one attached to the Hub VCN and another attached to the Spoke VCN."
 
-### Now if we go to Network Visualizer and select the root and all its child compartment we can see the DRG and all its attachments
+### In the OCI Network Visualizer, by selecting the root compartment and all child compartments, we can view the DRG and all its VCN attachments, providing a complete picture of the hub-and-spoke network topology.
 
 <img width="1521" height="791" alt="image" src="https://github.com/user-attachments/assets/33ed1c13-43eb-4a42-913d-92c480d9c7a2" />
 
@@ -133,8 +348,7 @@ chmod 600 newprivatekey.pem
 <img width="932" height="130" alt="image" src="https://github.com/user-attachments/assets/47ac9df4-c6ef-4d57-9485-ef52f350e2c1" />
 
 
-
-spoke vm harden validation
+Validating Software and Hardening Inheritance on the Spoke VM Created from the Custom Image
 
 ~~~
 unzip -v
@@ -155,6 +369,8 @@ sudo systemctl status httpd
 
 <img width="1640" height="434" alt="image" src="https://github.com/user-attachments/assets/4eed1aed-f812-40b1-b207-ee78ce2886f5" />
 
+
+The validation confirms that all required software packages were successfully inherited from the source custom image to the Spoke VM.
 
 
 
