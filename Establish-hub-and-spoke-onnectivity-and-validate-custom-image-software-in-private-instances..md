@@ -211,7 +211,110 @@ bastion-jump-server-image
 
 <img width="1595" height="510" alt="image" src="https://github.com/user-attachments/assets/504ada01-1de4-43e8-b7e1-9f47a5eba4d6" />
 
+# Network Design
 
+## Hub VCN
+
+| Component | CIDR |
+|------------|------------|
+| Hub VCN | `10.0.0.0/24` |
+| Public Subnet | `10.0.0.0/25` |
+| Private Subnet | `10.0.0.128/25` |
+
+### Hub VCN Resources
+
+| Resource | Purpose |
+|-----------|----------|
+| Bastion Jump Server | Administrative Access |
+| DRG Attachment | Connectivity to Spoke VCN |
+
+---
+
+## Dev Spoke VCN
+
+| Component | CIDR |
+|------------|------------|
+| Dev Spoke VCN | `10.0.1.0/24` |
+| App Subnet | `10.0.1.0/26` |
+| Future Subnet 1 | `10.0.1.64/27` |
+| Future Subnet 2 | `10.0.1.96/27` |
+
+### Spoke VCN Resources
+
+| Resource | Purpose |
+|-----------|----------|
+| App Server (spoke-swiggy-vm-01) | Private Application Server |
+| DRG Attachment | Connectivity to Hub VCN |
+
+---
+
+## Hub-and-Spoke Architecture
+
+```text
+Hub VCN (10.0.0.0/24)
+│
+├── Public Subnet (10.0.0.0/25)
+│      └── Bastion Jump Server
+│
+└── Private Subnet (10.0.0.128/25)
+
+                │
+                │
+               DRG
+                │
+                │
+
+Dev Spoke VCN (10.0.1.0/24)
+│
+├── App Subnet (10.0.1.0/26)
+│      └── spoke-swiggy-vm-01
+│
+├── Future Subnet 1 (10.0.1.64/27)
+│
+└── Future Subnet 2 (10.0.1.96/27)
+```
+
+---
+
+## Routing Configuration
+
+### Hub VCN Route Table
+
+| Destination CIDR | Target |
+|------------------|---------|
+| `10.0.1.0/24` | DRG |
+
+### Spoke VCN Route Table
+
+| Destination CIDR | Target |
+|------------------|---------|
+| `10.0.0.0/24` | DRG |
+
+---
+
+## Security Rules
+
+### Hub VCN
+
+Allow communication to Spoke VCN:
+
+| Direction | Protocol | CIDR |
+|------------|----------|---------|
+| Ingress | ICMP | `10.0.1.0/24` |
+| Ingress | TCP 22 | `10.0.1.0/24` |
+| Egress | All Traffic | `10.0.1.0/24` |
+
+### Spoke VCN
+
+Allow communication from Hub VCN:
+
+| Direction | Protocol | CIDR |
+|------------|----------|---------|
+| Ingress | ICMP | `10.0.0.0/24` |
+| Ingress | TCP 22 | `10.0.0.0/24` |
+| Egress | All Traffic | `10.0.0.0/24` |
+
+---
 
 Step 1: Create DRG Networking → Dynamic Routing Gateways→ Create DRG
 
