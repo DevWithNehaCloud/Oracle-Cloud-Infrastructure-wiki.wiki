@@ -117,6 +117,20 @@ ping is working fine
 
 <img width="867" height="145" alt="image" src="https://github.com/user-attachments/assets/d84082fa-23e3-47ad-9408-4fa5a042f023" />
 
+<img width="997" height="40" alt="image" src="https://github.com/user-attachments/assets/24e58825-cda8-4880-934b-7e8644f2f993" />
+
+getting the below error
+
+<img width="917" height="157" alt="image" src="https://github.com/user-attachments/assets/9753d029-09dc-4053-98db-b01ff1a36aa0" />
+
+change the permission and it worked and I successfully logged in to spoke vm
+
+~~~
+chmod 600 newprivatekey.pem
+~~~
+
+
+<img width="932" height="130" alt="image" src="https://github.com/user-attachments/assets/47ac9df4-c6ef-4d57-9485-ef52f350e2c1" />
 
 
 
