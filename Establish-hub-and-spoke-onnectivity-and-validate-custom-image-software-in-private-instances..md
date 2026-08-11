@@ -120,6 +120,29 @@ ping is working fine
 
 
 
+spoke vm harden validation
+
+~~~
+unzip -v
+~~~
+
+<img width="1306" height="677" alt="image" src="https://github.com/user-attachments/assets/d038675e-03ce-4898-bb2d-cd9fcbd17d94" />
+
+~~~
+zip -v
+~~~
+
+<img width="1465" height="725" alt="image" src="https://github.com/user-attachments/assets/9a9dfcce-7e6b-491b-a799-f9e9ff443ba0" />
+
+
+~~~
+sudo systemctl status httpd
+~~~
+
+<img width="1640" height="434" alt="image" src="https://github.com/user-attachments/assets/4eed1aed-f812-40b1-b207-ee78ce2886f5" />
+
+
+
 
 
 
