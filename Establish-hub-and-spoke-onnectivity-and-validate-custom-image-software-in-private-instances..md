@@ -425,13 +425,13 @@ ping is working fine
 
 <img width="1595" height="717" alt="image" src="https://github.com/user-attachments/assets/5449c9ba-2679-4942-b645-79cb99705ddc" />
 
-
-
 <img width="802" height="429" alt="image" src="https://github.com/user-attachments/assets/bf66eb3b-9ecf-442f-a3ad-c2a17f662e0e" />
 
 <img width="1027" height="66" alt="image" src="https://github.com/user-attachments/assets/08422b1c-cdbb-488e-b557-3a837ca6396d" />
 
 <img width="1916" height="766" alt="image" src="https://github.com/user-attachments/assets/825b9eab-6112-4a2a-a7a6-3cddf62e9467" />
+
+The Network Path Analyzer reported **"Ingress access control: Security not applicable"** because the traffic was already blocked at the source (Hub) egress security rules and never reached the destination security evaluation stage.
 
 
 <img width="1697" height="755" alt="image" src="https://github.com/user-attachments/assets/cc4e24e2-988d-4734-88a5-55e8fd1b586a" />
