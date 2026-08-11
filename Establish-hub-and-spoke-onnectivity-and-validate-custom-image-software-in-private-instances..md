@@ -278,41 +278,41 @@ Dev Spoke VCN (10.0.1.0/24)
 
 ## Routing Configuration
 
-### Hub VCN Route Table
+### Hub VCN Public Subnet Route Table
 
 | Destination CIDR | Target |
 |------------------|---------|
-| `10.0.1.0/24` | DRG |
+| `10.0.1.0/26` | DRG |
 
-### Spoke VCN Route Table
+### Spoke dev app subnet Route Table
 
 | Destination CIDR | Target |
 |------------------|---------|
-| `10.0.0.0/24` | DRG |
+| `10.0.0.0/25` | DRG |
 
 ---
 
 ## Security Rules
 
-### Hub VCN
+### Hub public subnet security list
 
 Allow communication to Spoke VCN:
 
 | Direction | Protocol | CIDR |
 |------------|----------|---------|
-| Ingress | ICMP | `10.0.1.0/24` |
-| Ingress | TCP 22 | `10.0.1.0/24` |
-| Egress | All Traffic | `10.0.1.0/24` |
+| Egress | ICMP | `10.0.1.0/26` |
+| Egress | TCP 22 | `10.0.1.0/26` |
 
-### Spoke VCN
+
+### Security list of swiggy-dev-app-subnet
 
 Allow communication from Hub VCN:
 
 | Direction | Protocol | CIDR |
 |------------|----------|---------|
-| Ingress | ICMP | `10.0.0.0/24` |
-| Ingress | TCP 22 | `10.0.0.0/24` |
-| Egress | All Traffic | `10.0.0.0/24` |
+| Ingress | ICMP | `10.0.0.0/25` |
+| Ingress | TCP 22 | `10.0.0.0/25` |
+| Egress | All Protocol | `0.0.0.0/0` |
 
 ---
 
