@@ -299,9 +299,9 @@ Dev Spoke VCN (10.0.1.0/24)
 Allow communication to Spoke VCN:
 
 | Direction | Protocol | CIDR |
-|------------|----------|---------|
-| Egress | ICMP | `10.0.1.0/26` |
-| Egress | TCP 22 | `10.0.1.0/26` |
+|Ingress |TCP 22 |193.122.143.52/32|
+|Egress  | ICMP  | `10.0.1.0/26` |
+|Egress  | TCP 22| `10.0.1.0/26` |
 
 
 ### Security list of swiggy-dev-app-subnet
