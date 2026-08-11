@@ -298,10 +298,14 @@ Dev Spoke VCN (10.0.1.0/24)
 
 Allow communication to Spoke VCN:
 
+
 | Direction | Protocol | CIDR |
-|Ingress |TCP 22 |193.122.143.52/32|
-|Egress  | ICMP  | `10.0.1.0/26` |
-|Egress  | TCP 22| `10.0.1.0/26` |
+|-----------|----------|------|
+| Ingress | TCP 22 (SSH) | `122.168.64.153/32` |
+| Egress | ICMP | `10.0.1.0/26` |
+| Egress | TCP 22 (SSH) | `10.0.1.0/26` |
+
+**Note:** SSH access to the Bastion Server is restricted to a specific public IP (`193.122.143.52/32`) instead of allowing access from the entire internet (`0.0.0.0/0`).
 
 
 ### Security list of swiggy-dev-app-subnet
