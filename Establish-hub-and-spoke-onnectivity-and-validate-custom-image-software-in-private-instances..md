@@ -455,6 +455,11 @@ chmod 600 newprivatekey.pem
 
 <img width="932" height="130" alt="image" src="https://github.com/user-attachments/assets/47ac9df4-c6ef-4d57-9485-ef52f350e2c1" />
 
+Telnet is also working
+
+<img width="614" height="148" alt="image" src="https://github.com/user-attachments/assets/65aec6de-be6a-4cde-aa10-9be7c0e31d5a" />
+
+
 
 Validating Software and Hardening Inheritance on the Spoke VM Created from the Custom Image
 
