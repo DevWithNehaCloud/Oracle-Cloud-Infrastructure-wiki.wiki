@@ -459,9 +459,41 @@ Telnet is also working
 
 <img width="614" height="148" alt="image" src="https://github.com/user-attachments/assets/65aec6de-be6a-4cde-aa10-9be7c0e31d5a" />
 
+Reverse Ping Validation from Spoke VM to Hub VM
 
+<img width="805" height="76" alt="image" src="https://github.com/user-attachments/assets/9f339f3f-86fc-4bfb-85d5-6a1937590061" />
 
-Validating Software and Hardening Inheritance on the Spoke VM Created from the Custom Image
+Reverse ICMP connectivity from the Spoke VM to the Hub VM is not working and requires further troubleshooting.
+
+now we have to check the incoming (Ingress) security list of hub public subnet
+
+adding the private app subnet CIDR and protocol ICMP
+
+<img width="1577" height="542" alt="image" src="https://github.com/user-attachments/assets/bb327688-64e9-4dbd-906e-5557a49ded32" />
+
+now ping is workin fine
+
+<img width="1611" height="777" alt="image" src="https://github.com/user-attachments/assets/19d2c837-3aba-43ae-8ae4-28f98054d045" />
+
+## Reverse Connectivity Validation
+
+To validate bidirectional communication, ICMP connectivity was also tested from the Spoke VM to the Hub Bastion Server.
+
+```bash
+ping 10.0.0.54
+```
+
+Result:
+
+```text
+64 bytes from 10.0.0.54
+```
+
+**Validation Successful**
+
+This confirmed that routing and security rules were correctly configured in both directions between the Hub and Spoke VCNs.
+
+### Validating Software and Hardening Inheritance on the Spoke VM Created from the Custom Image
 
 ~~~
 unzip -v
