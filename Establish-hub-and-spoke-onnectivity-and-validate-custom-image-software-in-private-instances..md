@@ -471,7 +471,7 @@ adding the private app subnet CIDR and protocol ICMP
 
 <img width="1577" height="542" alt="image" src="https://github.com/user-attachments/assets/bb327688-64e9-4dbd-906e-5557a49ded32" />
 
-now ping is workin fine
+now ping is working fine
 
 <img width="1611" height="777" alt="image" src="https://github.com/user-attachments/assets/19d2c837-3aba-43ae-8ae4-28f98054d045" />
 
@@ -486,7 +486,7 @@ ping 10.0.0.54
 Result:
 
 ```text
-64 bytes from 10.0.0.54
+31 packets transmitted, 31 received, 0% packet loss
 ```
 
 **Validation Successful**
