@@ -411,7 +411,7 @@ select DRG and in destination CIDR block give the CIDR of hub-public-subnet(sele
 
 ###  Step 8: Hub Security Rules
 
-Hub App Subnet Security List या NSG में:
+Hub App Subnet Security List or in  NSG :
 egress rule in hub public subnet security rule give the CIDR of app-subnet for ICMP
 
 
@@ -423,7 +423,8 @@ now ingress rule in app subnet security list give the CIDR of hub public subnet
 
 ping is working fine
 
-<img width="1592" height="627" alt="image" src="https://github.com/user-attachments/assets/7a67d3b7-0b8e-4ad3-a32d-105f6433df7d" />
+<img width="1595" height="717" alt="image" src="https://github.com/user-attachments/assets/5449c9ba-2679-4942-b645-79cb99705ddc" />
+
 
 
 <img width="802" height="429" alt="image" src="https://github.com/user-attachments/assets/bf66eb3b-9ecf-442f-a3ad-c2a17f662e0e" />
