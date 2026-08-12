@@ -517,6 +517,213 @@ sudo systemctl status httpd
 
 The validation confirms that all required software packages were successfully inherited from the source custom image to the Spoke VM.
 
+# Troubleshooting Performed
+
+## Issue 1 - SSH Connection Hanging
+
+While attempting SSH connectivity from the Bastion Server to the private Spoke VM, the session continuously hung and never established a connection.
+
+### Investigation
+
+Used OCI Network Path Analyzer to trace the network path.
+
+Navigation:
+
+```text
+Networking
+→ Network Path Analyzer
+```
+
+### Root Cause
+
+Missing TCP egress rule in the Security List.
+
+### Resolution
+
+Added the required TCP egress rule and re-tested connectivity.
+
+📸 Screenshot:
+- Network Path Analyzer Result
+- Security List Update
+
+---
+
+## Issue 2 - SSH Key Authentication Failure
+
+After fixing the routing and security issue, SSH still failed.
+
+Error:
+
+```text
+Permission denied (publickey)
+```
+
+### Root Cause
+
+Incorrect private key was being used.
+
+### Resolution
+
+Created a new PEM file and copied the correct private key content.
+
+```bash
+mkdir keys
+cd keys
+vi newprivatekey.pem
+chmod 600 newprivatekey.pem
+```
+
+Successfully connected using:
+
+```bash
+ssh -i newprivatekey.pem opc@10.0.1.30
+```
+
+📸 Screenshot:
+- Successful SSH Login
+
+---
+
+# Connectivity Validation
+
+## ICMP Validation
+
+From Bastion Server:
+
+```bash
+ping 10.0.1.30
+```
+
+Result:
+
+```text
+0% Packet Loss
+```
+
+✅ Successful
+
+---
+
+## SSH Validation
+
+```bash
+ssh -i newprivatekey.pem opc@10.0.1.30
+```
+
+Result:
+
+```text
+[opc@spoke-swiggy-vm-01 ~]$
+```
+
+✅ Successful
+
+---
+
+# Custom Image Validation
+
+A new private instance was launched using the custom image created from the hardened Bastion Server.
+
+Instance Name:
+
+```text
+spoke-swiggy-vm-01
+```
+
+---
+
+## Apache Validation
+
+```bash
+rpm -qa | grep httpd
+```
+
+Result:
+
+```text
+httpd
+httpd-core
+httpd-tools
+httpd-filesystem
+```
+
+✅ Successful
+
+---
+
+## ZIP Validation
+
+```bash
+zip -v
+```
+
+✅ Successful
+
+---
+
+## UNZIP Validation
+
+```bash
+unzip -v
+```
+
+✅ Successful
+
+---
+
+## Combined Validation
+
+```bash
+rpm -qa | egrep 'httpd|zip|unzip'
+```
+
+Result:
+
+```text
+httpd packages found
+zip package found
+unzip package found
+```
+
+✅ Software successfully inherited from Custom Image
+
+---
+
+# Validation Summary
+
+| Validation Item | Status |
+|---------------|---------|
+| DRG Created | ✅ |
+| Hub VCN Attached | ✅ |
+| Spoke VCN Attached | ✅ |
+| Route Tables Configured | ✅ |
+| Security Lists Configured | ✅ |
+| ICMP Connectivity | ✅ |
+| SSH Connectivity | ✅ |
+| Custom Image Created | ✅ |
+| Spoke VM Created | ✅ |
+| Apache Validation | ✅ |
+| Zip Validation | ✅ |
+| Unzip Validation | ✅ |
+| Software Inheritance Verified | ✅ |
+
+Bidirectional connectivity between the Hub and Spoke VCNs was successfully established and validated using ICMP (Ping), TCP (Telnet), and SSH connectivity tests through the DRG." 🚀
+
+✅ Spoke VM → Hub VM ICMP Working
+✅ Hub VM → Spoke VM ICMP Working
+✅ DRG Routing Working in Both Directions
+✅ Security Lists Correctly Configured
+✅ Bidirectional Connectivity Verified
+
+
+---
+
+# Conclusion
+
+Successfully implemented a Hub-and-Spoke architecture using OCI DRG Version 2. Established secure connectivity between Hub and Spoke VCNs, validated routing and security configurations, resolved connectivity issues using Network Path Analyzer, and verified successful software inheritance by creating a Custom Image from a hardened Bastion Server and deploying a private application server from that image.
+
+This implementation demonstrates OCI networking, routing, DRG connectivity, custom image management, troubleshooting, and validation of software inheritance in a secure private environment.
+
 
 
 
