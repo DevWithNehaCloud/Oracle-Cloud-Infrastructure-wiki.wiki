@@ -12,8 +12,7 @@ It provides **outbound-only internet connectivity**, which means:
 
 ❌ Internet users cannot initiate connections to private instances.
 
-This helps maintain security while still allowing internet access when required. :contentReference[oaicite:0]{index=0}
-
+This helps maintain security while still allowing internet access when required. 
 ---
 
 ## Why Do We Need a NAT Gateway?
