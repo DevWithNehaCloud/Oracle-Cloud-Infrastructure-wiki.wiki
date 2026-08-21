@@ -92,7 +92,7 @@ To use a NAT Gateway, add the following route rule in the **Private Subnet Route
 |------------------|-------------|
 | 0.0.0.0/0 | NAT Gateway |
 
-This sends all internet-bound traffic through the NAT Gateway. :contentReference[oaicite:4]{index=4}
+This sends all internet-bound traffic through the NAT Gateway. 
 
 ---
 
@@ -124,3 +124,112 @@ At the same time, nobody from the internet can directly SSH or access that priva
 ## Conclusion
 
 A NAT Gateway provides secure outbound internet access for private instances. It allows servers to download updates, software, and access external services while keeping them protected from direct internet exposure. This makes it a common and recommended solution for production environments in OCI.
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+# Route Selection in OCI (Longest Prefix Match)
+
+## How Does OCI Choose a Route?
+
+When multiple route rules match the same destination, OCI uses the **Longest Prefix Match (LPM)** rule.
+
+This means OCI always selects the route with the **most specific CIDR block** (the route with the largest subnet mask).
+
+The more specific the route, the higher its priority.
+
+---
+
+## Example
+
+Consider the following route rules:
+
+| Destination CIDR | Target |
+|------------------|---------|
+| 0.0.0.0/0 | NAT Gateway |
+| 10.0.0.0/16 | DRG |
+| 10.0.1.0/24 | Service Gateway |
+
+Now suppose traffic is destined for:
+
+```text
+10.0.1.50
+```
+
+This IP matches all three routes:
+
+- 0.0.0.0/0
+- 10.0.0.0/16
+- 10.0.1.0/24
+
+OCI chooses:
+
+```text
+10.0.1.0/24 → Service Gateway
+```
+
+because **/24 is more specific than /16 and /0**.
+
+---
+
+## Another Example
+
+| Destination CIDR | Target |
+|------------------|---------|
+| 0.0.0.0/0 | NAT Gateway |
+| 192.168.0.0/16 | DRG |
+| 192.168.1.0/24 | LPG |
+
+Traffic Destination:
+
+```text
+192.168.1.25
+```
+
+Matching Routes:
+
+- 0.0.0.0/0
+- 192.168.0.0/16
+- 192.168.1.0/24
+
+Selected Route:
+
+```text
+192.168.1.0/24 → LPG
+```
+
+because **/24 is the longest prefix and therefore has the highest priority**.
+
+---
+
+## Interview Question
+
+### Q: If multiple route rules match a destination IP, how does OCI decide which route to use?
+
+### Answer:
+
+OCI uses the **Longest Prefix Match (LPM)** algorithm. When multiple routes match a destination IP, OCI selects the route with the most specific CIDR block (largest subnet mask). For example, if routes for `0.0.0.0/0`, `10.0.0.0/16`, and `10.0.1.0/24` all match the destination `10.0.1.50`, OCI chooses `10.0.1.0/24` because it is the most specific route.
+
+---
+
+## Quick Interview Tip
+
+Remember:
+
+```text
+/32 > /28 > /24 > /16 > /8 > /0
+```
+
+The route with the **longest prefix length** wins.
+
+This is called **Longest Prefix Match (LPM)**.
