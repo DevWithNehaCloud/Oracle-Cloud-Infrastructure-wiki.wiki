@@ -28,7 +28,7 @@ Common use cases:
 - Calling external APIs
 - Security patch downloads
 
-A NAT Gateway solves this problem without exposing the server to the internet. :contentReference[oaicite:1]{index=1}
+A NAT Gateway solves this problem without exposing the server to the internet. 
 
 ---
 
@@ -42,7 +42,7 @@ When a private instance sends traffic to the internet:
 4. The response comes back to the NAT Gateway.
 5. NAT Gateway forwards the response to the original private instance.
 
-The internet only sees the NAT Gateway's public IP, not the private instance. :contentReference[oaicite:2]{index=2}
+The internet only sees the NAT Gateway's public IP, not the private instance. 
 
 ---
 
@@ -79,7 +79,7 @@ The internet only sees the NAT Gateway's public IP, not the private instance. :c
 - Blocks inbound internet connections
 - Highly available managed OCI service
 - Supports TCP, UDP, and ICMP traffic
-- Improves security by keeping servers private :contentReference[oaicite:3]{index=3}
+- Improves security by keeping servers private 
 
 ---
 
