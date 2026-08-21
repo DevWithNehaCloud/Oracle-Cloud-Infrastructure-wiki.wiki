@@ -125,18 +125,124 @@ At the same time, nobody from the internet can directly SSH or access that priva
 
 A NAT Gateway provides secure outbound internet access for private instances. It allows servers to download updates, software, and access external services while keeping them protected from direct internet exposure. This makes it a common and recommended solution for production environments in OCI.
 
-
-
-
-
-
-
-
-
-
-
-
 ---
+
+STEPS
+
+1. login from bastion-jump-server to swiggy private server
+
+~~~
+mkdir keys
+~~~
+
+~~~
+cd keys
+~~~
+
+~~~
+vi privatekey.pem
+~~~
+paste the private key content and check
+
+~~~
+cat privatekey.pem
+~~~
+
+~~~
+chmod 600 privatekey.pem
+~~~
+
+<img width="543" height="83" alt="image" src="https://github.com/user-attachments/assets/c009bde5-2cbd-43b5-be1d-986b99057c85" />
+
+~~~
+pwd
+~~~
+
+~~~
+ssh -i /home/opc/keys/privatekey.pem opc@10.0.1.30
+~~~
+<img width="867" height="207" alt="image" src="https://github.com/user-attachments/assets/033fda6b-ed9f-4286-8d47-256f4f614e49" />
+
+
+2. After logging into the Private Instance, test the current Internet connectivity.
+
+<img width="1011" height="82" alt="image" src="https://github.com/user-attachments/assets/ed275838-3d68-4af2-844a-c56badb5202b" />
+
+its not working
+
+3. checked the route table
+
+<img width="1607" height="762" alt="image" src="https://github.com/user-attachments/assets/4ec70d6a-30ed-4c71-a72c-73e24d4df306" />
+
+
+4. checked the security list
+
+<img width="1716" height="805" alt="image" src="https://github.com/user-attachments/assets/bd994c2b-4ef7-4025-9285-5dacf8ff11a1" />
+
+
+5: Create the NAT Gateway
+
+Now that we have verified the existing connectivity, Route Table, and Security List configuration, we can proceed with creating the NAT Gateway.
+
+Now adding NAT Gateway in OCI Console
+
+Open the OCI Console ➔ Navigate to Networking ➔ Virtual Cloud Networks (VCN).
+
+In your spoke VCN, click on Gateways and verify whether a NAT Gateway already exists.
+
+If it does not exist, click Create NAT Gateway, provide a name, and create it.
+
+<img width="1692" height="810" alt="image" src="https://github.com/user-attachments/assets/33a531b5-d1da-41fe-994d-fe0a87490ea3" />
+
+<img width="1918" height="780" alt="image" src="https://github.com/user-attachments/assets/3296a427-946a-4b58-b9d2-708d100ba072" />
+
+its created
+
+<img width="1667" height="410" alt="image" src="https://github.com/user-attachments/assets/82a42210-9b95-4d74-b473-17c817878df1" />
+
+
+6. Now navigate to your Private Subnet and open its associated Route Table.
+
+Click Add Route Rules and enter the following details:
+
+Target Type: NAT Gateway
+Destination CIDR Block: 0.0.0.0/0
+Target NAT Gateway: Select your NAT Gateway
+Click Add Route Rules.
+
+<img width="1918" height="862" alt="image" src="https://github.com/user-attachments/assets/202fb161-2389-44f0-b1b3-8f621882fb03" />
+
+<img width="1918" height="767" alt="image" src="https://github.com/user-attachments/assets/9edd1a96-aa16-400e-af86-730424720e6c" />
+
+<img width="1628" height="727" alt="image" src="https://github.com/user-attachments/assets/1bda0286-67c8-48e3-a82a-0b1de53f6994" />
+
+7. again verify the internet connectivity
+
+<img width="1526" height="477" alt="image" src="https://github.com/user-attachments/assets/f3859e5e-9af2-4712-a79f-4495c35f9b0a" />
+
+It's working  now
+
+8. Install a Package to Verify Outbound Connectivity
+
+~~~
+sudo dnf install -y telnet
+~~~
+
+<img width="1923" height="896" alt="image" src="https://github.com/user-attachments/assets/ce106329-7aad-45a9-bcec-e21e04b29657" />
+
+installed successfully
+
+installing nginx
+
+~~~
+sudo dnf install -y nginx
+~~~
+
+<img width="1040" height="147" alt="image" src="https://github.com/user-attachments/assets/145a7776-9689-435c-8cc0-c3741db76708" />
+
+installed successfully
+
+
 
 # Route Selection in OCI (Longest Prefix Match)
 
