@@ -133,7 +133,29 @@ now adding service gateway in spoke-dev-route-table
 
 <img width="1640" height="680" alt="image" src="https://github.com/user-attachments/assets/bdc5db2d-e0ee-4427-9280-7b261a683bd2" />
 
+create the dynamic group and added private instance OCID
 
+
+<img width="1065" height="791" alt="image" src="https://github.com/user-attachments/assets/14464646-a25b-41d4-8e55-e9b2da0088f5" />
+
+<img width="1010" height="767" alt="image" src="https://github.com/user-attachments/assets/ce664f84-db30-4a0f-bccb-78ece943ccef" />
+
+<img width="1012" height="746" alt="image" src="https://github.com/user-attachments/assets/96810d7e-3d52-4258-815b-e66efb4c6ddc" />
+
+dynamic group has been created now
+
+<img width="1010" height="716" alt="image" src="https://github.com/user-attachments/assets/c45c6054-b810-4770-aac5-fbf289cd920f" />
+
+
+now Create a policy that grants Object Storage access to the Dynamic Group.
+
+## Policy Statement
+
+```text
+Allow dynamic-group DG-ObjectStorage-Test to read objects in compartment <Compartment-Name>
+```
+
+This policy allows instances in the Dynamic Group to read Object Storage objects.
 
 
 <img width="1921" height="642" alt="image" src="https://github.com/user-attachments/assets/1a1e20c1-c74f-47c9-bf7c-48a915763e2c" />
