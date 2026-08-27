@@ -149,6 +149,8 @@ dynamic group has been created now
 
 now Create a policy that grants Object Storage access to the Dynamic Group.
 
+give the compartment name where your bucket is
+
 ## Policy Statement
 
 ```text
