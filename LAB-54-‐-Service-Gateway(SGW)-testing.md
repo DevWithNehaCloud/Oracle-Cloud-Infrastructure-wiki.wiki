@@ -138,6 +138,30 @@ now adding service gateway in spoke-dev-route-table
 
 <img width="1921" height="642" alt="image" src="https://github.com/user-attachments/assets/1a1e20c1-c74f-47c9-bf7c-48a915763e2c" />
 
+~~~
+oci os object get \
+--auth instance_principal \
+--bucket-name demo-service-gw-bucket \
+--namespace-name idmubuehmgd8 \
+--name sample.txt \
+--file sample.txt
+~~~
 
+
+<img width="1827" height="390" alt="image" src="https://github.com/user-attachments/assets/22f39385-ed51-421a-90d8-7aea98420240" />
+
+~~~
+oci os object list \
+--auth instance_principal \
+--bucket-name demo-service-gw-bucket \
+--namespace-name idmubuehmgd8
+~~~
+
+<img width="862" height="166" alt="image" src="https://github.com/user-attachments/assets/36acec09-fe4b-40fa-ba76-4ac88bdbb8ef" />
+
+~~~
+cat sample.txt
+~~~
+<img width="1431" height="55" alt="image" src="https://github.com/user-attachments/assets/f2d90716-b323-4677-91c6-6751a93d21c4" />
 
 
