@@ -110,3 +110,34 @@ No Internet Exposure
 - Secure access to Oracle services from Private Subnets
 - Enterprise environments where Internet exposure must be minimized
 
+
+create jump server and connect private instance
+
+<img width="1407" height="385" alt="image" src="https://github.com/user-attachments/assets/db1f61c6-6eb7-4ebd-9712-00829c43dc40" />
+
+
+
+<img width="1916" height="720" alt="image" src="https://github.com/user-attachments/assets/819ff21b-0f80-434f-95a3-ef5edeff46aa" />
+
+<img width="1900" height="581" alt="image" src="https://github.com/user-attachments/assets/abf9b603-16a1-437b-89dd-e34dda5030d0" />
+
+<img width="1917" height="667" alt="image" src="https://github.com/user-attachments/assets/648769e6-3d64-49d8-bac8-d5cae7b1aad6" />
+
+service gateway has been created now in spoke vcn
+
+<img width="1636" height="527" alt="image" src="https://github.com/user-attachments/assets/1fe0fef2-8957-4574-9d56-9f38065e1788" />
+
+now adding service gateway in spoke-dev-route-table
+
+<img width="1917" height="682" alt="image" src="https://github.com/user-attachments/assets/248835bb-e882-4de7-b6f4-db2bde6314ac" />
+
+<img width="1640" height="680" alt="image" src="https://github.com/user-attachments/assets/bdc5db2d-e0ee-4427-9280-7b261a683bd2" />
+
+
+
+
+<img width="1921" height="642" alt="image" src="https://github.com/user-attachments/assets/1a1e20c1-c74f-47c9-bf7c-48a915763e2c" />
+
+
+
+
