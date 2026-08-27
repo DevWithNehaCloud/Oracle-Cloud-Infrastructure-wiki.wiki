@@ -160,6 +160,29 @@ This policy allows instances in the Dynamic Group to read Object Storage objects
 
 <img width="1921" height="642" alt="image" src="https://github.com/user-attachments/assets/1a1e20c1-c74f-47c9-bf7c-48a915763e2c" />
 
+
+install oci cli without nat gateway
+
+~~~
+cat /etc/os-release
+~~~
+
+~~~
+sudo dnf -y install oraclelinux-developer-release-el9
+~~~
+
+~~~
+sudo dnf install -y python39-oci-cli
+~~~
+
+~~~
+oci --version
+~~~
+
+~~~
+oci os ns get --auth instance_principal
+~~~
+
 ~~~
 oci os object list --auth instance_principal --bucket-name demo-service-gw-bucket --namespace-name idmubuehmgd8
 
