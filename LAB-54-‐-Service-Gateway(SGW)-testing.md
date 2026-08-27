@@ -2,11 +2,10 @@
 
 ## Overview
 
-A **Service Gateway** in Oracle Cloud Infrastructure (OCI) allows resources inside a VCN to **privately access Oracle services** without sending traffic over the public Internet.
-
+Service Gateway provides private connectivity from a VCN to Oracle services, allowing instances in private subnets to access public oracle services like Object Storage without requiring a public IP, Internet Gateway, or NAT Gateway.
 With a Service Gateway, instances in a **Private Subnet** can access services such as **Object Storage** while using only private IP addresses.
 
-The traffic remains on Oracle's private network and never traverses the Internet, which improves both security and performance. :contentReference[oaicite:0]{index=0}
+The traffic remains on Oracle's private network and never traverses the Internet, which improves both security and performance. 
 
 ---
 
