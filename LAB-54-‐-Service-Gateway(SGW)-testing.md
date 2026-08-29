@@ -212,3 +212,115 @@ cat sample.txt
 <img width="1431" height="55" alt="image" src="https://github.com/user-attachments/assets/f2d90716-b323-4677-91c6-6751a93d21c4" />
 
 
+
+# Service Gateway – Practical Implementation & Testing
+
+## Objective
+
+To verify that a **Private Instance can access Oracle Object Storage through a Service Gateway without requiring Internet access or a NAT Gateway.**
+
+## Implementation Steps
+
+### 1. Created a Private Instance
+
+- Created a Compute Instance in the **Private Subnet of the Spoke VCN**.
+
+### 2. Connected to the Private Instance
+
+- Connected to the Private Instance through the **Jump Server**.
+
+### 3. Created a Service Gateway
+
+- Created a **Service Gateway in the Spoke VCN**.
+- Configured the required route to allow traffic to Oracle Services through the Service Gateway.
+
+### 4. Created a Dynamic Group
+
+- Created a **Dynamic Group**.
+- Added the Private Instance to the Dynamic Group using its **Instance OCID** as the matching rule.
+
+### 5. Created an IAM Policy
+
+- Created an **IAM Policy** to allow the Dynamic Group to access **Object Storage**.
+
+### 6. Installed OCI CLI
+
+- Installed **OCI CLI** on the Private Instance **without using a NAT Gateway**.
+
+### 7. Verified Instance Principal Authentication
+
+- Used **Instance Principal authentication** to verify access to OCI services.
+
+    oci os ns get --auth instance_principal
+
+- Successfully retrieved the Object Storage namespace.
+
+### 8. Accessed the Object Storage Bucket
+
+- Accessed the Object Storage bucket from the Private Instance using **Instance Principal authentication**.
+- Verified that `sample.txt` was available in the bucket.
+
+    oci os object list \
+    --auth instance_principal \
+    --bucket-name demo-service-gw-bucket \
+    --namespace-name <NAMESPACE>
+
+### 9. Accessed `sample.txt`
+
+- Downloaded `sample.txt` from the Object Storage bucket to the Private Instance.
+
+    oci os object get \
+    --auth instance_principal \
+    --bucket-name demo-service-gw-bucket \
+    --namespace-name <NAMESPACE> \
+    --name sample.txt \
+    --file sample.txt
+
+- Verified the downloaded file and its content:
+
+    ls -l sample.txt
+    cat sample.txt
+
+## Result
+
+The **Private Instance successfully accessed the Object Storage bucket and `sample.txt` through the Service Gateway** using **Instance Principal authentication, Dynamic Group, and IAM Policy**, without requiring **Internet access or a NAT Gateway**.
+
+## Architecture
+
+    Spoke VCN
+         |
+    +----------------+
+    | Private        |
+    | Instance       |
+    +----------------+
+         |
+         | Instance Principal
+         v
+    +----------------+
+    | Dynamic Group  |
+    +----------------+
+         |
+         | IAM Policy
+         v
+    +----------------+
+    | Object Storage |
+    +----------------+
+         ^
+         |
+    +----------------+
+    | Service        |
+    | Gateway        |
+    +----------------+
+         |
+         v
+    Oracle Services Network
+
+## Key Takeaway
+
+- **Dynamic Group + IAM Policy** provides the required **authorization** for the Private Instance to access Object Storage.
+- **Instance Principal** allows the Private Instance to authenticate to OCI services without using API keys or an OCI configuration file.
+- **Service Gateway** provides **private connectivity to Oracle services** from the VCN.
+- The Private Instance can access **Object Storage without Internet access or a NAT Gateway**.
+- The successful access of `sample.txt` from the Private Instance confirms that the complete **Dynamic Group + IAM Policy + Instance Principal + Service Gateway** setup is working successfully.
+
+
