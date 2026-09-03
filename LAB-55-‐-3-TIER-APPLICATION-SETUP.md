@@ -271,4 +271,30 @@ The default security list was not used. Custom security lists were created for e
 
 <img width="1917" height="723" alt="image" src="https://github.com/user-attachments/assets/0b568e0b-d312-498c-b1b5-df6f8d724af1" />
 
+create instance in swiggy-compute-and-storage-compartment
+
+<img width="1917" height="701" alt="image" src="https://github.com/user-attachments/assets/8236cf33-98cb-4083-be01-10ed3664630e" />
+
+## Step 2: Create Public Load Balancer
+
+Created a public load balancer in the `swiggy-dev-web-subnet` to distribute incoming client traffic across the web tier instances.
+
+### Configuration Details
+
+* **Load Balancer Name:** `swiggy-dev-lb`
+* **Type:** Public Load Balancer
+* **Compartment:** `swiggy-dev-network`
+* **Subnet:** `swiggy-dev-web-subnet`
+* **Listener Protocol:** HTTP
+* **Listener Port:** 80
+* **Backend Set:** `swiggy-dev-web-bs`
+* **Health Check Protocol:** HTTP
+* **Health Check Port:** 80
+* **Health Check URL Path:** `/`
+
+The load balancer listener receives incoming requests on port `80` and forwards them to the backend web servers configured in the backend set. Health checks are enabled to continuously monitor backend availability and route traffic only to healthy instances.
+
+
+<img width="1917" height="747" alt="image" src="https://github.com/user-attachments/assets/798ee849-44d3-4b92-9a9c-6ada9c8476fb" />
+
 
