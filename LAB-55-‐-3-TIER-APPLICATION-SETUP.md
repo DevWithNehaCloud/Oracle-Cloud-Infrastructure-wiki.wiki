@@ -14,18 +14,22 @@ This architecture improves security, scalability, availability, and manageabilit
 
 ## Architecture Diagram with WAF
 
-```text
                     Internet
                         |
                         |
                  +------------+
-                 | OCI WAF    |
+                 |    DNS     |
+                 +------------+
+                        |
+                        |
+                 +------------+
+                 |  OCI WAF   |
                  +------------+
                         |
                         |
             +----------------------+
-            |  Public Load Balancer |
-            |    (Public Subnet)    |
+            | Public Load Balancer |
+            |   (Public Subnet)    |
             +----------------------+
                         |
                         |
@@ -35,17 +39,17 @@ This architecture improves security, scalability, availability, and manageabilit
                         |
                         |
         +----------------------------------+
-        |     Application Servers          |
+        |      Application Servers         |
         |    (App Subnet - Private)        |
         +----------------------------------+
                         |
                         |
         +----------------------------------+
-        |       Database Servers           |
+        |        Database Servers          |
         |     (DB Subnet - Private)        |
         +----------------------------------+
-```
 
+---
 
 ## OCI Components Used
 
@@ -71,7 +75,11 @@ User accesses the application using:
 
 https://myapplication.com
 
-The DNS record resolves to the Public IP of the OCI Load Balancer.
+- The DNS record resolves to the Public IP of the OCI Load Balancer.
+
+- OCI WAF inspects and filters malicious requests such as SQL Injection and XSS attacks.
+
+- Valid traffic is forwarded to the Public Load Balancer.
 
 ---
 
@@ -271,9 +279,6 @@ The default security list was not used. Custom security lists were created for e
 
 <img width="1917" height="723" alt="image" src="https://github.com/user-attachments/assets/0b568e0b-d312-498c-b1b5-df6f8d724af1" />
 
-create instance in swiggy-compute-and-storage-compartment
-
-<img width="1917" height="701" alt="image" src="https://github.com/user-attachments/assets/8236cf33-98cb-4083-be01-10ed3664630e" />
 
 ## Step 2: Create Public Load Balancer
 
@@ -296,5 +301,35 @@ The load balancer listener receives incoming requests on port `80` and forwards 
 
 
 <img width="1917" height="747" alt="image" src="https://github.com/user-attachments/assets/798ee849-44d3-4b92-9a9c-6ada9c8476fb" />
+
+<img width="1516" height="702" alt="image" src="https://github.com/user-attachments/assets/948eeaaa-b81f-409c-aea2-e9c173d3e9ac" />
+
+<img width="1917" height="550" alt="image" src="https://github.com/user-attachments/assets/c38111da-b6b0-4c6a-bbef-172583c6052c" />
+
+<img width="1910" height="542" alt="image" src="https://github.com/user-attachments/assets/90a32c1e-7cbb-4515-be28-384f21c81b2c" />
+
+<img width="1436" height="537" alt="image" src="https://github.com/user-attachments/assets/39220f73-7997-40c2-89b5-bbb08a3b40dc" />
+
+<img width="1526" height="683" alt="image" src="https://github.com/user-attachments/assets/e33a29f1-82ce-49d7-a4ac-940aa2369ff7" />
+
+<img width="1572" height="441" alt="image" src="https://github.com/user-attachments/assets/acfe4e7f-15fc-4aa0-8d8f-cd1025a189a1" />
+
+<img width="1402" height="502" alt="image" src="https://github.com/user-attachments/assets/bbc18ee3-dbf7-41b2-b5bb-b8129b23aac7" />
+
+<img width="1367" height="232" alt="image" src="https://github.com/user-attachments/assets/75c41f64-1d78-4614-b3cb-949af398fc53" />
+
+<img width="1681" height="607" alt="image" src="https://github.com/user-attachments/assets/5a23e026-2d6e-4b82-9ac8-6cc8112e65b6" />
+
+retention period for non-prod one month and for prod three month
+
+
+<img width="1821" height="477" alt="image" src="https://github.com/user-attachments/assets/128d35a5-c807-41df-8d27-16f78063ea6d" />
+
+
+<img width="1510" height="640" alt="image" src="https://github.com/user-attachments/assets/52df8d55-94f2-4080-ba18-b1fd6a92afec" />
+
+<img width="1917" height="702" alt="image" src="https://github.com/user-attachments/assets/a932b479-e0e2-4ccc-b6f1-8016b8c9f5da" />
+
+
 
 
