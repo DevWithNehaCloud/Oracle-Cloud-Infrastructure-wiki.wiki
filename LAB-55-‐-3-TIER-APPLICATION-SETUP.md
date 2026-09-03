@@ -245,3 +245,30 @@ Application Subnet
 ## Interview Explanation
 
 "In OCI, we implemented a Three-Tier Architecture where the Load Balancer was deployed in a public subnet and application servers were deployed in a private application subnet. Internet traffic first reached the public Load Balancer through its public IP address. The Listener accepted requests on port 80/443 and forwarded them to a Backend Set containing multiple application servers. The application servers processed business logic and communicated with database servers located in a separate private database subnet. For additional security, OCI WAF was deployed in front of the Load Balancer to protect against SQL Injection, XSS, and other web-based attacks."
+
+
+
+## Step 1: Create Web, App and DB Subnets
+
+Created three separate subnets for the three-tier architecture:
+
+* `swiggy-dev-web-subnet`
+* `swiggy-dev-app-subnet`
+* `swiggy-dev-db-subnet`
+
+Created a dedicated **route table** and **custom security list** for each subnet and attached them to their respective subnets.
+
+* `swiggy-dev-web-rt` → `swiggy-dev-web-sl`
+* `swiggy-dev-app-rt` → `swiggy-dev-app-sl`
+* `swiggy-dev-db-rt` → `swiggy-dev-db-sl`
+
+The default security list was not used. Custom security lists were created for each tier to implement tier-specific network access controls.
+
+
+<img width="1917" height="735" alt="image" src="https://github.com/user-attachments/assets/728b6625-72e6-4465-bce9-477c2a92c030" />
+
+<img width="1917" height="629" alt="image" src="https://github.com/user-attachments/assets/850f413e-c9bb-498f-ba99-e7f85c4c7415" />
+
+<img width="1917" height="723" alt="image" src="https://github.com/user-attachments/assets/0b568e0b-d312-498c-b1b5-df6f8d724af1" />
+
+
