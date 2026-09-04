@@ -409,7 +409,16 @@ adding traffic coming from web subnet to app subnet
 
 <img width="1652" height="287" alt="image" src="https://github.com/user-attachments/assets/7549c7c1-0a3b-40dd-8669-8429dbc9c1d8" />
 
+still load balancer backend server health is showing critical
+
+checked listener and found that it is listening on port 80
+
+<img width="1657" height="622" alt="image" src="https://github.com/user-attachments/assets/4cebd6de-4b13-44bc-bf92-5d79927b4dd6" />
 
 
+showing connection failed now update the health check and in place of TCP we will give HTTP
 
+<img width="1667" height="702" alt="image" src="https://github.com/user-attachments/assets/f7d390d1-c2fd-46e0-a7e7-79f3dee95b31" />
+
+<img width="1532" height="692" alt="image" src="https://github.com/user-attachments/assets/35e2036e-b47d-45c6-8cdd-dcaf8b8b65f2" />
 
