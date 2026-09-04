@@ -261,6 +261,11 @@ Application Subnet
 "In OCI, we implemented a Three-Tier Architecture where the Load Balancer was deployed in a public subnet and application servers were deployed in a private application subnet. Internet traffic first reached the public Load Balancer through its public IP address. The Listener accepted requests on port 80/443 and forwarded them to a Backend Set containing multiple application servers. The application servers processed business logic and communicated with database servers located in a separate private database subnet. For additional security, OCI WAF was deployed in front of the Load Balancer to protect against SQL Injection, XSS, and other web-based attacks."
 
 
+first login to jump server(hub-vcn, public subnet) and from there login to our private app server
+
+
+
+
 
 ## Step 1: Create Web, App and DB Subnets
 
@@ -422,3 +427,6 @@ showing connection failed now update the health check and in place of TCP we wil
 
 <img width="1532" height="692" alt="image" src="https://github.com/user-attachments/assets/35e2036e-b47d-45c6-8cdd-dcaf8b8b65f2" />
 
+## STEP 4 -
+
+login to private VM and will check if server level firewall is enable or not
