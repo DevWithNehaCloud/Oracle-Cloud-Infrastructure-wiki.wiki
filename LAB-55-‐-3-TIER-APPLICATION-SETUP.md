@@ -116,8 +116,11 @@ Backend Set contains one or more Application Servers.
 Example:
 
 Backend Set
+
 ├── App Server 1
+
 ├── App Server 2
+
 └── App Server 3
 
 The Load Balancer selects a healthy backend server using policies such as:
@@ -168,8 +171,11 @@ Application Server processes the response and sends it back through the Load Bal
 WAF (Web Application Firewall) is deployed in front of the Public Load Balancer.
 
 Traffic Flow:
-
+~~~
 Internet
+   |
+   |
+  DNS
    |
    |
 OCI WAF
@@ -182,7 +188,7 @@ Backend Set
 Application Servers
    |
 Database Servers
-
+~~~
 ---
 
 ## Purpose of WAF
@@ -330,6 +336,9 @@ retention period for non-prod one month and for prod three month
 
 <img width="1917" height="702" alt="image" src="https://github.com/user-attachments/assets/a932b479-e0e2-4ccc-b6f1-8016b8c9f5da" />
 
+load balancer is now created and showing the backend server health as critical
+
+<img width="1917" height="802" alt="image" src="https://github.com/user-attachments/assets/fffee430-2369-4716-9774-3d012651241d" />
 
 
 
