@@ -342,4 +342,45 @@ load balancer is now created and showing the backend server health as critical
 
 <img width="1652" height="467" alt="image" src="https://github.com/user-attachments/assets/e387c960-0444-4753-9f76-68b1e617c409" />
 
+now when I am am opening the public ip of load balancer on browser it is giving an error mentioned below
+
+<img width="1917" height="840" alt="image" src="https://github.com/user-attachments/assets/aa3f8bb2-f238-41ce-937a-270823f3e398" />
+
+So now we will do troubleshooting 
+## STEP-1
+first we will check in that VCN(spoke-dev-vcn) internet gateway is there or not if not create it
+
+<img width="1672" height="325" alt="image" src="https://github.com/user-attachments/assets/6ce24f1c-759e-4b95-b5bc-6c2234871891" />
+
+now attach internet gateway to route rule of web subnet custom route table
+
+<img width="1917" height="777" alt="image" src="https://github.com/user-attachments/assets/51054ae5-bf49-4595-91d3-61069b5dac33" />
+
+<img width="1917" height="675" alt="image" src="https://github.com/user-attachments/assets/675cdd51-652c-48d0-ac65-64c3dbdae919" />
+
+now IGW is attached to route rule of web subnet custom route table
+
+<img width="1632" height="670" alt="image" src="https://github.com/user-attachments/assets/cbf94e9a-a409-4364-a404-175ab201cc6e" />
+
+now again check the url and its still showing the same error
+
+<img width="1657" height="737" alt="image" src="https://github.com/user-attachments/assets/6b43b505-ccb9-4a76-a8a5-b571e9bcc196" />
+
+## STEP-2
+
+whether my web subnet custom security list is listening ingress on port 80 or not
+
+<img width="1625" height="672" alt="image" src="https://github.com/user-attachments/assets/393eb907-6204-486c-ab9e-683643215d9a" />
+
+<img width="1917" height="662" alt="image" src="https://github.com/user-attachments/assets/da81978c-0b8b-4b7b-8a23-de6671fefe00" />
+
+<img width="1631" height="677" alt="image" src="https://github.com/user-attachments/assets/80e784e3-a158-432f-9f3a-471326b41b6f" />
+
+now again checked the url and found that its still not running but the error is changed now its showing **502 bad gateway**
+
+
+
+
+
+
 
