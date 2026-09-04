@@ -264,8 +264,35 @@ Application Subnet
 first login to jump server(hub-vcn, public subnet) and from there login to our private app server
 
 
+<img width="602" height="47" alt="image" src="https://github.com/user-attachments/assets/74c5d3c7-fdfd-4f73-b4f2-be6ab948ecc9" />
 
+now install apache, it will not install because NAT gateway is missing.
 
+~~~
+yum install httpd
+~~~
+
+so now create the nat gateway in the vcn where your private VM is and attach it to the custom route table of app subnet
+
+<img width="1657" height="616" alt="image" src="https://github.com/user-attachments/assets/d8f0fcc0-e387-4433-8b99-61f9bfa94994" />
+
+now it is successfully installed.
+
+<img width="1200" height="470" alt="image" src="https://github.com/user-attachments/assets/2352e5a1-4e5c-40c4-8ea8-0e997471443a" />
+
+~~~
+cd /var/www/html/
+~~~
+
+~~~
+pwd
+~~~
+
+~~~
+vi index.html
+~~~
+
+paste the html application content and save it esc :wq!
 
 ## Step 1: Create Web, App and DB Subnets
 
@@ -429,4 +456,43 @@ showing connection failed now update the health check and in place of TCP we wil
 
 ## STEP 4 -
 
-login to private VM and will check if server level firewall is enable or not
+login again to private VM and will check if server level firewall is enable or not
+
+~~~
+systemctl status firewalld
+~~~
+
+<img width="1182" height="307" alt="image" src="https://github.com/user-attachments/assets/25b21809-9559-4b08-ab77-768b2142168b" />
+
+### Server-Level Firewall Configuration
+
+As we can see, the **server-level firewall (`firewalld`) is enabled** on the private server.
+
+We have two options to allow HTTP traffic on **port 80**:
+
+1. Disable the server-level firewall.
+2. Keep the firewall enabled and explicitly allow port 80.
+
+We verified the firewall status using:
+
+```bash
+systemctl status firewalld
+```
+
+Since the firewall is enabled, it can block incoming HTTP traffic on port 80 even if the OCI Security List or NSG allows it.
+
+For this lab, we will choose the first option and **disable the server-level firewall**:
+
+```bash
+sudo systemctl stop firewalld
+sudo systemctl disable firewalld
+```
+
+After disabling the firewall, port 80 traffic will no longer be blocked at the operating-system level.
+
+now the application is successfully hosted on application.
+
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/174dace5-2564-40cd-97d2-8ec960b00a11" />
+
+
+
