@@ -376,9 +376,38 @@ whether my web subnet custom security list is listening ingress on port 80 or no
 
 <img width="1631" height="677" alt="image" src="https://github.com/user-attachments/assets/80e784e3-a158-432f-9f3a-471326b41b6f" />
 
-now again checked the url and found that its still not running but the error is changed now its showing **502 bad gateway**
+now again checked the url and found that its still not running but this time  error has changed,  now its showing **502 bad gateway**
+
+<img width="1916" height="195" alt="image" src="https://github.com/user-attachments/assets/0a9301b1-f88d-405d-ad82-a2cc0d0d869e" />
+
+## STEP -3 
+
+till load balancer everything is fine now  so we don't need to check gateway and route table within the same VCN, traffic is reaching to the load balancer
+
+so now we have to check the egress rule and add the app subnet CIDR on TCP port 80 of **web subnet egress rule**
+
+<img width="1626" height="662" alt="image" src="https://github.com/user-attachments/assets/a56e997b-77c8-4fe0-9cc8-e8cc101d9d97" />
+
+adding traffic going from web subnet to app subnet
+
+<img width="1917" height="745" alt="image" src="https://github.com/user-attachments/assets/56cd8354-52eb-49cb-a7aa-5e0da4d09dd8" />
+
+<img width="1606" height="427" alt="image" src="https://github.com/user-attachments/assets/22e49fdb-9173-4e5c-961b-3f888d2844cc" />
 
 
+and
+
+so now we have to check the ingress rule and add the web subnet CIDR on TCP port 80 of **app subnet ingress rule** and in egress all allowed
+
+adding traffic coming from web subnet to app subnet
+
+<img width="1626" height="661" alt="image" src="https://github.com/user-attachments/assets/7bcc8e19-0855-487a-8556-8d5f312d136e" />
+
+<img width="1917" height="672" alt="image" src="https://github.com/user-attachments/assets/ca473af0-e324-4f91-8f91-e6fd390a3162" />
+
+<img width="1659" height="602" alt="image" src="https://github.com/user-attachments/assets/fa75d74b-aa5c-4e39-983d-389a4532418d" />
+
+<img width="1652" height="287" alt="image" src="https://github.com/user-attachments/assets/7549c7c1-0a3b-40dd-8669-8429dbc9c1d8" />
 
 
 
