@@ -340,5 +340,6 @@ load balancer is now created and showing the backend server health as critical
 
 <img width="1917" height="802" alt="image" src="https://github.com/user-attachments/assets/fffee430-2369-4716-9774-3d012651241d" />
 
+<img width="1652" height="467" alt="image" src="https://github.com/user-attachments/assets/e387c960-0444-4753-9f76-68b1e617c409" />
 
 
