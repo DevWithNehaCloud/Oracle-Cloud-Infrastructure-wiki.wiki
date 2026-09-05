@@ -591,6 +591,7 @@ the Load Balancer backend server health is now showing as OK (Healthy).
 
 <img width="1917" height="757" alt="image" src="https://github.com/user-attachments/assets/582090d6-cb8f-462c-b52e-96e5542b47e1" />
 
+<img width="1917" height="737" alt="image" src="https://github.com/user-attachments/assets/c6635809-31db-4f2c-add3-df7d65814e86" />
 
 The application is also successfully hosted and accessible on the backend server.
 
