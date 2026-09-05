@@ -546,7 +546,7 @@ This will allow the Load Balancer to check whether the backend server is respond
 
 <img width="1532" height="692" alt="image" src="https://github.com/user-attachments/assets/35e2036e-b47d-45c6-8cdd-dcaf8b8b65f2" />
 
-STEP 4 – Check OS-Level Firewall
+## STEP 7 – Check OS-Level Firewall
 
 At the OCI console level, we have already verified the complete network path end-to-end, including the Security Lists, Gateways, Route Tables, and Subnet configurations.
 
