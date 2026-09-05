@@ -261,7 +261,10 @@ Application Subnet
 "In OCI, we implemented a Three-Tier Architecture where the Load Balancer was deployed in a public subnet and application servers were deployed in a private application subnet. Internet traffic first reached the public Load Balancer through its public IP address. The Listener accepted requests on port 80/443 and forwarded them to a Backend Set containing multiple application servers. The application servers processed business logic and communicated with database servers located in a separate private database subnet. For additional security, OCI WAF was deployed in front of the Load Balancer to protect against SQL Injection, XSS, and other web-based attacks."
 
 
-First, log in to the Jump Server (Hub VCN - Public Subnet). From the Jump Server, connect to the Private Application Server located in the private subnet.
+First, log in to the **Jump Server (Hub VCN - Public Subnet)**. From the Jump Server, connect to the **Private Application Server** located in the private subnet.
+
+Now, we will prepare the **Private Application Server** to host the application.
+
 
 
 <img width="602" height="47" alt="image" src="https://github.com/user-attachments/assets/74c5d3c7-fdfd-4f73-b4f2-be6ab948ecc9" />
