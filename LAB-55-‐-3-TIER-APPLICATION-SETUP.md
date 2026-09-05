@@ -580,8 +580,10 @@ For this lab, we will choose the first option and **disable the server-level fir
 
 ```bash
 sudo systemctl stop firewalld
-sudo systemctl disable firewalld
 ```
+~~~
+sudo systemctl disable firewalld
+~~~
 
 After disabling the firewall, port 80 traffic will no longer be blocked at the operating-system level.
 
