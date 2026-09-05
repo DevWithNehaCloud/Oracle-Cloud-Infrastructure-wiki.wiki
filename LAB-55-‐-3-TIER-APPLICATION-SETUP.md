@@ -601,4 +601,16 @@ The application is also successfully hosted and accessible on the backend server
 <img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/174dace5-2564-40cd-97d2-8ec960b00a11" />
 
 
+## Load Balancer Policies
 
+- **Round Robin:** Distributes incoming requests sequentially and approximately equally across all healthy backend servers. It is suitable when backend servers have similar capacity.
+
+- **Weighted Round Robin:** Distributes traffic based on the weight assigned to each backend server. A server with a higher weight receives more traffic. For example, with Server 1 = weight 3 and Server 2 = weight 1, approximately **75% traffic goes to Server 1 and 25% to Server 2**.
+
+- **IP Hash:** Uses the client's source IP address to calculate a hash value and routes requests from the same client to the same backend server, providing client-to-server consistency.
+
+- **Least Connections:** Sends new requests to the backend server with the fewest active connections. It is useful when requests have different processing times.
+
+### Interview Answer
+
+> **Round Robin** distributes requests approximately equally across healthy backend servers. **Weighted Round Robin** distributes traffic based on the assigned weight of each server, allowing higher-capacity servers to handle more traffic. **IP Hash** uses the client's source IP to consistently route requests to a backend server, while **Least Connections** sends new requests to the backend server with the fewest active connections.
