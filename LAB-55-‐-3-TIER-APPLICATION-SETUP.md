@@ -589,6 +589,9 @@ After disabling the firewall, port 80 traffic will no longer be blocked at the o
 
 the Load Balancer backend server health is now showing as OK (Healthy).
 
+<img width="1917" height="757" alt="image" src="https://github.com/user-attachments/assets/582090d6-cb8f-462c-b52e-96e5542b47e1" />
+
+
 The application is also successfully hosted and accessible on the backend server.
 
 <img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/174dace5-2564-40cd-97d2-8ec960b00a11" />
