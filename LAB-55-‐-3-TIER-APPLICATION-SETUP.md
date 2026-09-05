@@ -261,22 +261,24 @@ Application Subnet
 "In OCI, we implemented a Three-Tier Architecture where the Load Balancer was deployed in a public subnet and application servers were deployed in a private application subnet. Internet traffic first reached the public Load Balancer through its public IP address. The Listener accepted requests on port 80/443 and forwarded them to a Backend Set containing multiple application servers. The application servers processed business logic and communicated with database servers located in a separate private database subnet. For additional security, OCI WAF was deployed in front of the Load Balancer to protect against SQL Injection, XSS, and other web-based attacks."
 
 
-first login to jump server(hub-vcn, public subnet) and from there login to our private app server
+First, log in to the Jump Server (Hub VCN - Public Subnet). From the Jump Server, connect to the Private Application Server located in the private subnet.
 
 
 <img width="602" height="47" alt="image" src="https://github.com/user-attachments/assets/74c5d3c7-fdfd-4f73-b4f2-be6ab948ecc9" />
 
-now install apache, it will not install because NAT gateway is missing.
+Now, try to install Apache on the private server. The installation will fail because the **NAT Gateway is not configured**, and the private server does not have internet access to download the required packages.
+
 
 ~~~
 yum install httpd
 ~~~
 
-so now create the nat gateway in the vcn where your private VM is and attach it to the custom route table of app subnet
+To provide internet access to the private server, create a **NAT Gateway** in the VCN where the private VM is deployed. After creating the NAT Gateway, update the **custom route table** associated with the Application Subnet and add a route rule that directs internet-bound traffic (`0.0.0.0/0`) to the NAT Gateway.
+
 
 <img width="1657" height="616" alt="image" src="https://github.com/user-attachments/assets/d8f0fcc0-e387-4433-8b99-61f9bfa94994" />
 
-now it is successfully installed.
+After configuring the NAT Gateway and updating the Application Subnet route table, the private server gained internet access. We were then able to successfully install Apache (httpd) on the private server.
 
 <img width="1200" height="470" alt="image" src="https://github.com/user-attachments/assets/2352e5a1-4e5c-40c4-8ea8-0e997471443a" />
 
@@ -292,7 +294,11 @@ pwd
 vi index.html
 ~~~
 
-paste the html application content and save it esc :wq!
+Create the `index.html` file and paste the sample HTML application content into it. Save the file and exit the editor.
+
+At this stage, we are hosting our first sample web application on the server. The application will be used later to validate the complete three-tier architecture setup, including networking, security rules, and load balancing.
+
+In the next steps, we will create and configure the **Web Subnet**, **Application Subnet**, and **Database Subnet**, apply the required security rules, and deploy a Load Balancer. Once the Load Balancer is attached to the backend servers, we will verify that the application is accessible through the load-balanced architecture.
 
 ## Step 1: Create Web, App and DB Subnets
 
@@ -358,7 +364,9 @@ The load balancer listener receives incoming requests on port `80` and forwards 
 
 <img width="1681" height="607" alt="image" src="https://github.com/user-attachments/assets/5a23e026-2d6e-4b82-9ac8-6cc8112e65b6" />
 
-retention period for non-prod one month and for prod three month
+Backup Retention
+Non-Production Environment: Retain backups for 1 month.
+Production Environment: Retain backups for 3 months.
 
 
 <img width="1821" height="477" alt="image" src="https://github.com/user-attachments/assets/128d35a5-c807-41df-8d27-16f78063ea6d" />
@@ -374,33 +382,63 @@ load balancer is now created and showing the backend server health as critical
 
 <img width="1652" height="467" alt="image" src="https://github.com/user-attachments/assets/e387c960-0444-4753-9f76-68b1e617c409" />
 
-now when I am am opening the public ip of load balancer on browser it is giving an error mentioned below
+Now, when we open the **Load Balancer Public IP** in the browser, we are getting the following error:
+
 
 <img width="1917" height="840" alt="image" src="https://github.com/user-attachments/assets/aa3f8bb2-f238-41ce-937a-270823f3e398" />
 
-So now we will do troubleshooting 
-## STEP-1
-first we will check in that VCN(spoke-dev-vcn) internet gateway is there or not if not create it
+## STEP 1 – Check the Internet Gateway
+
+First, we will check whether an **Internet Gateway (IGW)** is available in the **Spoke VCN (`spoke-dev-vcn`)**.
+
+* If the Internet Gateway is already present, we will verify its configuration.
+* If it is not present, we will create an **Internet Gateway** in the VCN.
+* We will also make sure that the required route is configured in the appropriate **Route Table** to allow internet traffic.
+
 
 <img width="1672" height="325" alt="image" src="https://github.com/user-attachments/assets/6ce24f1c-759e-4b95-b5bc-6c2234871891" />
 
-now attach internet gateway to route rule of web subnet custom route table
+Next, we will update the Custom Route Table associated with the Web Subnet.
+
+Add a route rule with:
+
+Destination: 0.0.0.0/0
+Target Type: Internet Gateway
+Target: Internet Gateway of spoke-dev-vcn
+
+This will allow the Web Subnet to communicate with the internet through the Internet Gateway.
 
 <img width="1917" height="777" alt="image" src="https://github.com/user-attachments/assets/51054ae5-bf49-4595-91d3-61069b5dac33" />
 
 <img width="1917" height="675" alt="image" src="https://github.com/user-attachments/assets/675cdd51-652c-48d0-ac65-64c3dbdae919" />
 
-now IGW is attached to route rule of web subnet custom route table
+The Internet Gateway (IGW) is now successfully added to the Custom Route Table of the Web Subnet.
 
 <img width="1632" height="670" alt="image" src="https://github.com/user-attachments/assets/cbf94e9a-a409-4364-a404-175ab201cc6e" />
 
-now again check the url and its still showing the same error
+## STEP 2 – Recheck the Load Balancer
+
+Now, we will open the **Load Balancer Public IP** in the browser again.
+
+The **same error is still displayed**, which means the issue is not resolved by adding the Internet Gateway route.
+
+We will continue troubleshooting by checking the **Load Balancer listener, backend set, health status, and security rules**.
+
 
 <img width="1657" height="737" alt="image" src="https://github.com/user-attachments/assets/6b43b505-ccb9-4a76-a8a5-b571e9bcc196" />
 
-## STEP-2
+## STEP 2 – Check Security List for Port 80
 
-whether my web subnet custom security list is listening ingress on port 80 or not
+Next, we will check whether the **Custom Security List** attached to the **Web Subnet** allows **ingress traffic on port 80 (HTTP)**.
+
+Verify that an **Ingress Rule** is configured to allow:
+
+* **Protocol:** TCP
+* **Source CIDR:** `0.0.0.0/0`
+* **Destination Port:** `80`
+
+If port 80 is not allowed, we will add the required ingress rule to the Web Subnet's Custom Security List.
+
 
 <img width="1625" height="672" alt="image" src="https://github.com/user-attachments/assets/393eb907-6204-486c-ab9e-683643215d9a" />
 
@@ -408,15 +446,37 @@ whether my web subnet custom security list is listening ingress on port 80 or no
 
 <img width="1631" height="677" alt="image" src="https://github.com/user-attachments/assets/80e784e3-a158-432f-9f3a-471326b41b6f" />
 
-now again checked the url and found that its still not running but this time  error has changed,  now its showing **502 bad gateway**
+## STEP 3 – Recheck the Application
+
+Now, we will check the Load Balancer URL again.
+
+This time, the error has changed from the previous error to:
+
+**502 Bad Gateway**
+
+This indicates that the **Load Balancer is reachable**, but it is unable to get a valid response from the **backend server**.
+
+We will continue troubleshooting by checking the **backend server connectivity, Apache service, port 80, and backend health status**.
+
 
 <img width="1916" height="195" alt="image" src="https://github.com/user-attachments/assets/0a9301b1-f88d-405d-ad82-a2cc0d0d869e" />
 
-## STEP -3 
+## STEP 4 – Check Web Subnet Egress Rule
 
-till load balancer everything is fine now  so we don't need to check gateway and route table within the same VCN, traffic is reaching to the load balancer
+Till the **Load Balancer**, everything is working fine. Since the request is reaching the Load Balancer, we do not need to check the **Internet Gateway or Route Table** within the same VCN again.
 
-so now we have to check the egress rule and add the app subnet CIDR on TCP port 80 of **web subnet egress rule**
+Now, we will check the **egress rule** of the Web Subnet's Custom Security List.
+
+We need to allow traffic from the **Web Subnet to the Application Subnet** on **TCP port 80**.
+
+Add an egress rule with:
+
+* **Destination:** Application Subnet CIDR
+* **Protocol:** TCP
+* **Destination Port:** `80`
+
+This will allow the Load Balancer in the Web Subnet to forward HTTP traffic to the backend servers in the Application Subnet.
+
 
 <img width="1626" height="662" alt="image" src="https://github.com/user-attachments/assets/a56e997b-77c8-4fe0-9cc8-e8cc101d9d97" />
 
@@ -427,11 +487,22 @@ adding traffic going from web subnet to app subnet
 <img width="1606" height="427" alt="image" src="https://github.com/user-attachments/assets/22e49fdb-9173-4e5c-961b-3f888d2844cc" />
 
 
-and
+## STEP 4 – Check App Subnet Ingress Rule
 
-so now we have to check the ingress rule and add the web subnet CIDR on TCP port 80 of **app subnet ingress rule** and in egress all allowed
+Now, we will check the **Ingress Rule** of the Application Subnet's Custom Security List.
 
-adding traffic coming from web subnet to app subnet
+We need to allow traffic coming from the **Web Subnet to the Application Subnet** on **TCP port 80**.
+
+Add an ingress rule with:
+
+* **Source:** Web Subnet CIDR
+* **Protocol:** TCP
+* **Destination Port:** `80`
+
+The **egress rule** of the Application Subnet is already allowed for all.
+
+This rule allows HTTP traffic from the **Web Subnet to the Application Subnet**.
+
 
 <img width="1626" height="661" alt="image" src="https://github.com/user-attachments/assets/7bcc8e19-0855-487a-8556-8d5f312d136e" />
 
@@ -441,22 +512,46 @@ adding traffic coming from web subnet to app subnet
 
 <img width="1652" height="287" alt="image" src="https://github.com/user-attachments/assets/7549c7c1-0a3b-40dd-8669-8429dbc9c1d8" />
 
-still load balancer backend server health is showing critical
+## STEP 5 – Check Load Balancer Listener
 
-checked listener and found that it is listening on port 80
+The **Load Balancer backend server health is still showing as Critical**.
+
+We checked the **Load Balancer Listener** and confirmed that it is correctly configured to listen on **port 80**.
+
+Since the listener is working correctly, we will now check the **Backend Set and Health Check configuration**, followed by testing connectivity to the backend server on port 80.
+
 
 <img width="1657" height="622" alt="image" src="https://github.com/user-attachments/assets/4cebd6de-4b13-44bc-bf92-5d79927b4dd6" />
 
 
-showing connection failed now update the health check and in place of TCP we will give HTTP
+## STEP 6 – Update Backend Health Check
+
+The backend health check is showing **Connection Failed**.
+
+We will now update the **Load Balancer Health Check** configuration.
+
+Previously, the health check protocol was set to **TCP**. We will change it to **HTTP** and use **port 80**.
+
+* **Protocol:** HTTP
+* **Port:** 80
+* **Path:** `/`
+
+This will allow the Load Balancer to check whether the backend server is responding correctly to an HTTP request.
+
 
 <img width="1667" height="702" alt="image" src="https://github.com/user-attachments/assets/f7d390d1-c2fd-46e0-a7e7-79f3dee95b31" />
 
 <img width="1532" height="692" alt="image" src="https://github.com/user-attachments/assets/35e2036e-b47d-45c6-8cdd-dcaf8b8b65f2" />
 
-## STEP 4 -
+STEP 4 – Check OS-Level Firewall
 
-login again to private VM and will check if server level firewall is enable or not
+At the OCI console level, we have already verified the complete network path end-to-end, including the Security Lists, Gateways, Route Tables, and Subnet configurations.
+
+Since these configurations are correct, the next step is to troubleshoot at the server/OS level.
+
+One thing we have not checked yet is the OS-level firewall on the private VM. We need to verify whether the firewall is enabled and, if enabled, whether it is blocking port 80.
+
+Log in to the Private VM and check the firewall status:
 
 ~~~
 systemctl status firewalld
@@ -490,7 +585,9 @@ sudo systemctl disable firewalld
 
 After disabling the firewall, port 80 traffic will no longer be blocked at the operating-system level.
 
-now the application is successfully hosted on application.
+the Load Balancer backend server health is now showing as OK (Healthy).
+
+The application is also successfully hosted and accessible on the backend server.
 
 <img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/174dace5-2564-40cd-97d2-8ec960b00a11" />
 
