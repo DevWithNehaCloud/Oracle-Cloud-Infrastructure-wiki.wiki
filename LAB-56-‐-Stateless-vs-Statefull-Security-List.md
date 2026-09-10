@@ -28,7 +28,7 @@ If traffic is allowed by a stateful rule, OCI automatically permits the **return
 
 Suppose we have a web server:
 
-Client
+  Client
    |
    | TCP Port 80
    v
