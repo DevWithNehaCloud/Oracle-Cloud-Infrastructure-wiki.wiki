@@ -662,3 +662,74 @@ Database Tier
 - **Public DNS** manages external, internet-facing traffic reaching the Load Balancer.
 - **Private DNS** manages internal, secure communication between application and database tiers.
 - Using hostnames instead of static IP addresses makes cloud infrastructure decoupled, resilient, and easy to maintain during maintenance or failovers.
+
+
+Streps to host our 
+
+
+
+# Load Balancer and Application Validation
+
+## 1. Load Balancer Health Check
+
+After configuring the Load Balancer and backend application server, we verified the health of the backend server from the OCI Load Balancer console.
+
+The backend server was showing **Healthy**, which confirmed that the Load Balancer was able to successfully communicate with the application server.
+
+![Load Balancer Backend Health - Healthy](./images/load-balancer-health-ok.png)
+
+> **Result:** Load Balancer backend health is **OK / Healthy**.
+
+---
+
+## 2. ITSM Application Validation
+
+The ITSM ticketing tool HTML content was deployed on the application server.
+
+We placed the HTML content under the web server directory and configured the `index.html` file. The application was then accessed through the **public IP address of the OCI Load Balancer**.
+
+Example:
+
+```text
+http://<Load-Balancer-Public-IP>
+
+<img width="1915" height="872" alt="image" src="https://github.com/user-attachments/assets/eaf326d2-63df-45fd-866a-087e2ba2b15b" />
+
+Result: The ITSM application was successfully accessible through the Load Balancer public IP.
+
+Next Step: Configure Custom DNS
+
+The next step is to configure a custom DNS name for the application instead of accessing it using the Load Balancer public IP.
+
+We will purchase/register a domain through GoDaddy and then create a DNS record that points the domain name to the OCI Load Balancer public IP address.
+
+The high-level flow will be:
+
+User Browser
+     |
+     |  https://www.<domain-name>
+     v
+GoDaddy DNS
+     |
+     |  DNS A Record
+     v
+OCI Load Balancer Public IP
+     |
+     v
+Backend Application Server
+     |
+     v
+ITSM Ticketing Tool
+
+Planned DNS Configuration
+
+After purchasing the domain from GoDaddy, we will:
+
+1. Open the GoDaddy DNS Management page.
+2. Locate the DNS Records section.
+3. Add an A Record.
+4. Configure the record to point to the OCI Load Balancer public IP.
+5. Save the DNS configuration.
+6. Wait for DNS propagation.
+7. Verify that the domain name resolves to the OCI Load Balancer.
+8. Access the ITSM application using the custom domain name.
