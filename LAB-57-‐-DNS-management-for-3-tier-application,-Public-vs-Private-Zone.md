@@ -676,7 +676,7 @@ After configuring the Load Balancer and backend application server, we verified 
 
 The backend server was showing **Healthy**, which confirmed that the Load Balancer was able to successfully communicate with the application server.
 
-![Load Balancer Backend Health - Healthy](./images/load-balancer-health-ok.png)
+<img width="1917" height="722" alt="image" src="https://github.com/user-attachments/assets/2ec10b79-edd7-471a-9404-81b4f8675bfd" />
 
 > **Result:** Load Balancer backend health is **OK / Healthy**.
 
@@ -690,7 +690,7 @@ We placed the HTML content under the web server directory and configured the `in
 
 Example:
 
-```text
+
 http://<Load-Balancer-Public-IP>
 
 <img width="1915" height="872" alt="image" src="https://github.com/user-attachments/assets/eaf326d2-63df-45fd-866a-087e2ba2b15b" />
