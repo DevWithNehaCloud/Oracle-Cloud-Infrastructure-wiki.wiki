@@ -778,7 +778,7 @@ nslookup tickettool.nehapro.online
 
 
 
-Note: Ping may fail if ICMP traffic is not allowed. A successful nslookup is sufficient to confirm DNS resolution. This confirms that tickettool.vivekpatil.co.in is correctly resolving to the public OCI Load Balancer.
+## Note: Ping may fail if ICMP traffic is not allowed. A successful nslookup is sufficient to confirm DNS resolution. This confirms that nslookup tickettool.nehapro.online is correctly resolving to the public OCI Load Balancer.
 
 
 ## verify the CNAME using CLI
