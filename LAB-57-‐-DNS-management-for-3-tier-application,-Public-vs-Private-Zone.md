@@ -733,3 +733,29 @@ After purchasing the domain from GoDaddy, we will:
 6. Wait for DNS propagation.
 7. Verify that the domain name resolves to the OCI Load Balancer.
 8. Access the ITSM application using the custom domain name.
+
+🌐 Configure Public DNS A Record in GoDaddy
+Map your purchased custom domain to your verified OCI Public Load Balancer IP address using the GoDaddy DNS Management console.
+
+🛠️ Step-by-Step Instructions
+
+Log in to your [GoDaddy Account](https://account.godaddy.com/
+First, go to GoDaddy or any other DNS management vendor and buy a domain name
+
+<img width="1917" height="851" alt="image" src="https://github.com/user-attachments/assets/e7f50c27-8ca9-44b5-9af1-08fb1858289f" />
+
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/501392c7-4de0-4744-8b4b-9c8d90031e34" />
+
+2. Now we to map our load balancer ip with a name. Go to DNS management
+
+<img width="1917" height="852" alt="image" src="https://github.com/user-attachments/assets/21512070-d283-4418-bd89-dd1ed25a3de8" />
+
+<img width="1646" height="380" alt="image" src="https://github.com/user-attachments/assets/2c6b0335-4a19-4faf-b67c-c6d9b1777f4a" />
+
+<img width="1136" height="170" alt="image" src="https://github.com/user-attachments/assets/c11eb9d7-f65b-4e71-8dda-8b26b1d68d7e" />
+
+
+<img width="831" height="309" alt="image" src="https://github.com/user-attachments/assets/982e5f41-4ea5-4d15-9ea2-26a5adac4111" />
+
+<img width="1917" height="972" alt="image" src="https://github.com/user-attachments/assets/20e9cef0-5f68-442a-b3ec-adf483a8ce62" />
+
