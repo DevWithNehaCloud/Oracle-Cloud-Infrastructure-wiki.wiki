@@ -701,7 +701,12 @@ print("             SCRIPT COMPLETED")
 print("==============================================")
 ~~~
 
-2. run that script in the oci code editor then check in console 
+2.  run that script in the oci code editor
+
+<img width="1042" height="292" alt="image" src="https://github.com/user-attachments/assets/da77d43e-966f-4a28-8632-543f4cb828c2" />
+
+
+3. now check the csv file in console (object storage bucket)
 
 <img width="1917" height="620" alt="image" src="https://github.com/user-attachments/assets/17be36a7-7d55-42e7-baaf-6d5dd1fb68d3" />
 
