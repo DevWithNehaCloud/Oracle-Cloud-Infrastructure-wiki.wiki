@@ -754,6 +754,9 @@ First, go to GoDaddy or any other DNS management vendor and buy a domain name
 
 <img width="1136" height="170" alt="image" src="https://github.com/user-attachments/assets/c11eb9d7-f65b-4e71-8dda-8b26b1d68d7e" />
 
+~~~
+nslookup tickettool.nehapro.online
+~~~
 
 <img width="831" height="309" alt="image" src="https://github.com/user-attachments/assets/982e5f41-4ea5-4d15-9ea2-26a5adac4111" />
 
@@ -771,10 +774,18 @@ First, go to GoDaddy or any other DNS management vendor and buy a domain name
 
 <img width="1900" height="967" alt="image" src="https://github.com/user-attachments/assets/07ff853d-22fd-4b20-8eb0-d2e4c836bded" />
 
+<img width="842" height="76" alt="image" src="https://github.com/user-attachments/assets/8343aae7-72ba-49d9-8081-72b030f9fe23" />
+
+
+
+Note: Ping may fail if ICMP traffic is not allowed. A successful nslookup is sufficient to confirm DNS resolution. This confirms that tickettool.vivekpatil.co.in is correctly resolving to the public OCI Load Balancer.
 
 
 ## verify the CNAME using CLI
 
 ~~~
-nslookup -type=CNAME itsmtool.anjaneesinghpro.website
+nslookup -type=CNAME supporttickettool.nehapro.online
 ~~~
+
+<img width="1116" height="286" alt="image" src="https://github.com/user-attachments/assets/90e6fb09-9b79-4d45-b5b5-d567b66e7753" />
+
