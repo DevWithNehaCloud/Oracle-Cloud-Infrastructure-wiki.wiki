@@ -759,3 +759,22 @@ First, go to GoDaddy or any other DNS management vendor and buy a domain name
 
 <img width="1917" height="972" alt="image" src="https://github.com/user-attachments/assets/20e9cef0-5f68-442a-b3ec-adf483a8ce62" />
 
+## Create a CNAME Record in GoDaddy
+
+1. Again go to DNS management page and click on Add new record. Select type CNAME and give name which you want to add before the domain name.
+
+<img width="1287" height="207" alt="image" src="https://github.com/user-attachments/assets/24dd8e8d-7eaa-41b6-8786-51dab5b24ffe" />
+
+<img width="1306" height="77" alt="image" src="https://github.com/user-attachments/assets/1a6e1a37-14cc-47fb-a8c2-6b261530a4ab" />
+
+<img width="1122" height="175" alt="image" src="https://github.com/user-attachments/assets/750cc1ae-9f05-4fcd-9a1d-27411955b447" />
+
+<img width="1900" height="967" alt="image" src="https://github.com/user-attachments/assets/07ff853d-22fd-4b20-8eb0-d2e4c836bded" />
+
+
+
+## verify the CNAME using CLI
+
+~~~
+nslookup -type=CNAME itsmtool.anjaneesinghpro.website
+~~~
