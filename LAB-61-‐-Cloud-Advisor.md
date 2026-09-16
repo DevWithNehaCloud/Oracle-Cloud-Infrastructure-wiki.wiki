@@ -346,3 +346,28 @@ Improved resource utilization
 **What is OCI Cloud Advisor?**
 
 OCI Cloud Advisor is a governance and optimization service that analyzes OCI resources and provides recommendations related to cost, performance, availability, and security. It helps identify underutilized compute instances, unattached block volumes, unused public IPs, and security risks. For example, if a compute instance consistently shows very low CPU utilization, Cloud Advisor may recommend resizing or stopping the instance to reduce costs and improve resource efficiency.
+
+
+
+<img width="1917" height="731" alt="image" src="https://github.com/user-attachments/assets/23d140f8-3dec-42e2-8a7d-8afbcc298e3c" />
+
+<img width="1917" height="771" alt="image" src="https://github.com/user-attachments/assets/84b0e105-2723-48f7-b072-9861433b895e" />
+
+<img width="1917" height="792" alt="image" src="https://github.com/user-attachments/assets/0d9be05a-e77a-4e61-ad8c-32cded642b78" />
+
+<img width="1917" height="696" alt="image" src="https://github.com/user-attachments/assets/31d29e71-71e0-45fa-98c9-53d948a892e0" />
+
+<img width="1917" height="611" alt="image" src="https://github.com/user-attachments/assets/6571b87f-3ae0-4824-bbe7-7d42461eb71c" />
+
+<img width="1917" height="777" alt="image" src="https://github.com/user-attachments/assets/622ddf9a-2510-45e2-bc2c-ab5e4d461380" />
+
+<img width="1912" height="565" alt="image" src="https://github.com/user-attachments/assets/fb70c116-3579-4665-a19b-219972a549aa" />
+
+<img width="1531" height="657" alt="image" src="https://github.com/user-attachments/assets/6c45b0de-85a9-4eea-9975-a4dea7edc634" />
+
+<img width="657" height="110" alt="image" src="https://github.com/user-attachments/assets/c3b245df-b515-4807-a3b0-4daa8f5114fd" />
+
+<img width="1917" height="737" alt="image" src="https://github.com/user-attachments/assets/457d1784-c4ba-46f2-8afc-bce4bcb654c5" />
+
+
+
