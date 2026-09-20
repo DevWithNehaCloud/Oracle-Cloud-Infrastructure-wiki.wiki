@@ -703,6 +703,10 @@ print("==============================================")
 
 2.  run that script in the oci code editor
 
+~~~
+python compute_capacity_inventory.py
+~~~
+
 <img width="1042" height="292" alt="image" src="https://github.com/user-attachments/assets/da77d43e-966f-4a28-8632-543f4cb828c2" />
 
 
