@@ -27,7 +27,8 @@ OCI Budgets is a governance tool used to track and manage cloud spending across 
 2. Open the **Navigation Menu** (top-left corner).
 3. Scroll to **Billing & Cost Management** and select **Budgets**.
 
-*(Insert Screenshot: OCI Navigation Menu showing Billing & Cost Management > Budgets)*
+<img width="1916" height="735" alt="image" src="https://github.com/user-attachments/assets/8f8a3af0-3a67-4ec9-88b5-681089305019" />
+
 
 ---
 
@@ -40,7 +41,8 @@ OCI Budgets is a governance tool used to track and manage cloud spending across 
    * **Budget Amount:** Enter the maximum spending limit in your account currency (e.g., `0.10` or `1.00` SGD for near-zero spend tracking).
    * **Budget Start Day:** Select the monthly reset day (typically day `1` of the month).
 
-*(Insert Screenshot: Create Budget configuration form filled with details)*
+<img width="867" height="626" alt="image" src="https://github.com/user-attachments/assets/cb6fc76d-6376-49ec-897c-9186aff27551" />
+
 
 ---
 
@@ -52,7 +54,10 @@ OCI Budgets is a governance tool used to track and manage cloud spending across 
    * **Email Message (Optional):** Enter a custom notification message with actionable remediation steps.
 2. Click **Create Budget** at the bottom to finalize.
 
-*(Insert Screenshot: Alert Rules setup showing 100% Actual Spend threshold and recipient email)*
+<img width="850" height="545" alt="image" src="https://github.com/user-attachments/assets/4c1b576c-616d-4d12-bc88-29524112ca07" />
+
+<img width="1912" height="620" alt="image" src="https://github.com/user-attachments/assets/1ee0655c-af91-440d-b9ae-7c1ffd8348a8" />
+
 
 ---
 
@@ -61,4 +66,9 @@ OCI Budgets is a governance tool used to track and manage cloud spending across 
 2. Confirm the displayed values for **Current Spend**, **Budget Amount**, and **Forecasted Spend**.
 3. Check the linked **Alert Rules** tab within the budget details page to ensure triggers are properly registered.
 
-*(Insert Screenshot: Active Budget dashboard showing spend metrics and alert rules)*
+<img width="1662" height="437" alt="image" src="https://github.com/user-attachments/assets/8447dcdc-6fa9-4c42-a427-1f2cea109346" />
+
+<img width="1667" height="701" alt="image" src="https://github.com/user-attachments/assets/dbc17571-1c2e-440f-8806-e8b88ce38158" />
+
+<img width="1652" height="602" alt="image" src="https://github.com/user-attachments/assets/448f0f47-69ac-43ca-8ba4-15ba6b3d9998" />
+
