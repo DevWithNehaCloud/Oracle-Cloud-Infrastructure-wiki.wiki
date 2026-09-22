@@ -94,7 +94,8 @@ create public vm in hub vcn in both the region
 <img width="1652" height="525" alt="image" src="https://github.com/user-attachments/assets/c10a053b-73b8-43b1-b819-c8326c8ab064" />
 
 
+login to primary region jump server
 
-
+<img width="1080" height="156" alt="image" src="https://github.com/user-attachments/assets/9d15149c-8d1a-469a-be63-4e7811b2ddba" />
 
 
