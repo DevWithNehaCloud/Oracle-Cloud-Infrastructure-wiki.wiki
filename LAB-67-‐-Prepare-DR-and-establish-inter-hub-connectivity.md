@@ -49,7 +49,7 @@ attach soke vcn to DRG
 
 <img width="1657" height="592" alt="image" src="https://github.com/user-attachments/assets/e45f42da-9b32-4ef2-9cdd-e2b05ef2671b" />
 
-attach RPC in both the region
+create  RPC connection in both the region
 primary region
 
 <img width="1677" height="422" alt="image" src="https://github.com/user-attachments/assets/7802338e-f868-4ce8-80fe-e4db1c6bf8db" />
@@ -72,6 +72,11 @@ Paste it in a primary region RPC
 <img width="1530" height="552" alt="image" src="https://github.com/user-attachments/assets/17464417-54db-414a-8e1c-08eb339d4929" />
 <img width="1527" height="77" alt="image" src="https://github.com/user-attachments/assets/35453c44-d8ce-4a54-b08d-32316bc8a30c" />
 
+verify the peer status in both the region
+
+<img width="1656" height="815" alt="image" src="https://github.com/user-attachments/assets/beea93fc-2a35-41e0-86cf-4e949849a601" />
+
+<img width="1662" height="595" alt="image" src="https://github.com/user-attachments/assets/36ddfd14-3e46-4683-9a1c-6642cdb7e001" />
 
 
 
