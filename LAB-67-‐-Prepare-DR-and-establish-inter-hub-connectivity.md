@@ -35,4 +35,48 @@
 
 <img width="1672" height="712" alt="image" src="https://github.com/user-attachments/assets/643a4dd2-7434-411b-8c02-d28a1beed566" />
 
+create DRG in secondary(DR) region to connect hub and spoke vcn
+
+<img width="1672" height="537" alt="image" src="https://github.com/user-attachments/assets/7562a52a-b913-47de-8cce-238de82d934a" />
+
+attach hub vcn to DRG
+
+<img width="1917" height="707" alt="image" src="https://github.com/user-attachments/assets/fbfe6d15-bf93-4410-b7cd-d06edea73e9d" />
+
+attach soke vcn to DRG
+
+<img width="1917" height="697" alt="image" src="https://github.com/user-attachments/assets/6c219887-405a-447b-8d9c-f47b015eac0f" />
+
+<img width="1657" height="592" alt="image" src="https://github.com/user-attachments/assets/e45f42da-9b32-4ef2-9cdd-e2b05ef2671b" />
+
+attach RPC in both the region
+primary region
+
+<img width="1677" height="422" alt="image" src="https://github.com/user-attachments/assets/7802338e-f868-4ce8-80fe-e4db1c6bf8db" />
+
+<img width="1566" height="53" alt="image" src="https://github.com/user-attachments/assets/bf2cd0d3-ef87-4cea-bb33-93f3ea4f0d4c" />
+
+secondary region
+
+<img width="1671" height="511" alt="image" src="https://github.com/user-attachments/assets/3710f2a4-aba6-4893-953a-ee0048e0a4be" />
+
+Copy the OCID of RPC from secondary(DR) region
+
+<img width="1662" height="557" alt="image" src="https://github.com/user-attachments/assets/36378904-98b3-4643-ab73-12913a607e40" />
+
+
+Paste it in a primary region RPC
+
+<img width="1660" height="490" alt="image" src="https://github.com/user-attachments/assets/bdca1508-0fb3-4d6d-beb8-3273252ca771" />
+
+<img width="1530" height="552" alt="image" src="https://github.com/user-attachments/assets/17464417-54db-414a-8e1c-08eb339d4929" />
+<img width="1527" height="77" alt="image" src="https://github.com/user-attachments/assets/35453c44-d8ce-4a54-b08d-32316bc8a30c" />
+
+
+
+
+
+
+
+
 
