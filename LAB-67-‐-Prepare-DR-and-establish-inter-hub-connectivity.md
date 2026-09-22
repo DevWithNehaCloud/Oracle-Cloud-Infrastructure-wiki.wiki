@@ -91,11 +91,30 @@ create public vm in hub vcn in both the region
 
 <img width="1650" height="535" alt="image" src="https://github.com/user-attachments/assets/75ef458a-bac3-4187-9496-3a476359a8bd" />
 
-<img width="1652" height="525" alt="image" src="https://github.com/user-attachments/assets/c10a053b-73b8-43b1-b819-c8326c8ab064" />
+<img width="1657" height="451" alt="image" src="https://github.com/user-attachments/assets/b05ebb83-5040-4af8-8d1c-ce4a9461a57f" />
+
 
 
 login to primary region jump server
 
 <img width="1080" height="156" alt="image" src="https://github.com/user-attachments/assets/9d15149c-8d1a-469a-be63-4e7811b2ddba" />
+
+ping the private IP of secondary region server
+
+ping is not working because no security list for ICMP is configured in both the region
+
+<img width="862" height="67" alt="image" src="https://github.com/user-attachments/assets/2f2cc492-a177-44c6-b211-cc0496979c06" />
+
+
+
+now configure the security rule in both the region
+
+<img width="1657" height="530" alt="image" src="https://github.com/user-attachments/assets/1a1a8217-7636-41c0-8105-91bc9a08d932" />
+
+<img width="1671" height="682" alt="image" src="https://github.com/user-attachments/assets/efa68450-80cf-4c1a-9112-a569b71ee9ed" />
+
+now ping is working fine
+
+<img width="1220" height="487" alt="image" src="https://github.com/user-attachments/assets/ef9d8e89-321d-444a-a6b4-bef464a08a4f" />
 
 
