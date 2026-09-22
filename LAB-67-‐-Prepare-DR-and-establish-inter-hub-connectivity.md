@@ -79,6 +79,19 @@ verify the peer status in both the region
 <img width="1662" height="595" alt="image" src="https://github.com/user-attachments/assets/36ddfd14-3e46-4683-9a1c-6642cdb7e001" />
 
 
+open ashburn primary region hub vcn route table and add the route for DRG and put the CIDR of DR(secondary) region Hub vcn
+
+<img width="1917" height="702" alt="image" src="https://github.com/user-attachments/assets/0b87cd6b-c6f0-4418-b9d7-84051fac3cb6" />
+
+now open hyd secondry region hub vcn route table and add the route for DRG and put the CIDR of primary region Hub vcn
+
+<img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/f44fc03c-fb7a-4851-853e-bd7949f5750a" />
+
+create public vm in hub vcn in both the region 
+
+<img width="1650" height="535" alt="image" src="https://github.com/user-attachments/assets/75ef458a-bac3-4187-9496-3a476359a8bd" />
+
+<img width="1652" height="525" alt="image" src="https://github.com/user-attachments/assets/c10a053b-73b8-43b1-b819-c8326c8ab064" />
 
 
 
