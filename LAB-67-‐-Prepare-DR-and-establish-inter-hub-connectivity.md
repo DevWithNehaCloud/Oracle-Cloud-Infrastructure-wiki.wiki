@@ -1,5 +1,8 @@
 # Prepare DR and Establish Inter-Region Hub Connectivity Using DRG and RPC
 
+> **Lab Note:** For this lab, Ashburn was used as the Primary region and Hyderabad as the DR (Secondary) region because Hyderabad had already been subscribed for testing and learning purposes. In a production environment, the DR region should be selected based on business requirements, compliance, latency, disaster recovery strategy, and regulatory considerations.
+
+
 ## Objective
 
 The objective of this lab is to prepare a Disaster Recovery (DR) environment in a secondary OCI region (Hyderabad), establish private connectivity between the primary region (Ashburn) and DR region using DRG and Remote Peering Connection (RPC), and validate connectivity using private IP communication.
