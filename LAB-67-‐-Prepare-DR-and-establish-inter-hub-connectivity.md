@@ -478,7 +478,11 @@ I configured DRG route rules, established RPC peering, configured security rules
 ### What troubleshooting did you perform?
 
 Initially, the test VM was deployed in the Hyderabad Spoke VCN. After identifying the issue, I deployed the VM in the Hyderabad Hub VCN, verified routing and security configurations, and successfully established connectivity.
-## create hub vcn in secondary(DR) region
+
+
+## STEPS
+
+## Creating the Hub VCN in the Hyderabad DR region
 
 <img width="1917" height="735" alt="image" src="https://github.com/user-attachments/assets/e0e733ff-76dc-4409-88bd-020198cf81d1" />
 
