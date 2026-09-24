@@ -34,6 +34,17 @@ and paste it on notepad file
 
 <img width="1917" height="267" alt="image" src="https://github.com/user-attachments/assets/9801950e-8b87-4325-8606-152eb1e5aa4e" />
 
+we are opting second option here
+
+click on Launch cloud shell connection
+
+<img width="1662" height="662" alt="image" src="https://github.com/user-attachments/assets/4c6b2db2-e26b-4cc6-a115-772226d1c663" />
+
+<img width="1917" height="837" alt="image" src="https://github.com/user-attachments/assets/8edc661e-32d9-414a-a607-5d5bbc498bdc" />
+
+<img width="1651" height="772" alt="image" src="https://github.com/user-attachments/assets/4da9e882-132f-4172-9297-d53cf9fdf685" />
+
+
 
 
 
