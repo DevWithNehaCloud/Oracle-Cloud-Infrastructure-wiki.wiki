@@ -624,6 +624,17 @@ chmod 600 /home/opc/.ssh/authorized_keys
 chown opc:opc /home/opc/.ssh/authorized_keys
 ~~~
 
+
+Interview Answer
+
+### chmod 600
+
+### Sets secure permissions on the authorized_keys file so that only the owner can read and modify it.
+
+chown opc:opc
+
+### Changes the ownership of the authorized_keys file to the opc user and group, ensuring SSH authentication works correctly for the OPC account.
+
 ### verify it
 
 ~~~
