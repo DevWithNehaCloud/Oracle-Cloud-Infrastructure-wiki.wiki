@@ -697,7 +697,7 @@ new-opc-key.ppk
 
 <img width="827" height="517" alt="image" src="https://github.com/user-attachments/assets/f71167e4-ba01-4f45-8a45-d8447ed58871" />
 
-
+### Note to remember :- PuTTY uses the private key for authentication, but the corresponding public key must be present in the server's authorized_keys file. During SSH authentication, the server validates the private key against the stored public key. Therefore, after generating a new key pair, I updated the authorized_keys file with the new public key and used the matching private key in PuTTY.
 
 
 
