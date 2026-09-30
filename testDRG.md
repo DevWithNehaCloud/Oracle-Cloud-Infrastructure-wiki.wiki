@@ -464,21 +464,21 @@ I would create a Serial Console Connection, reboot the instance, access the GRUB
 
 <img width="1607" height="516" alt="image" src="https://github.com/user-attachments/assets/2578359e-300a-49e4-8ecd-38fbc82ec784" />
 
-click on instance
+### 1.click on instance
 
 <img width="1595" height="717" alt="image" src="https://github.com/user-attachments/assets/1b921acf-5483-47b7-a72d-78b1b2b43e99" />
 
-click enter 2 or 3 times you will get the login prompt
+### 2.click enter 2 or 3 times you will get the login prompt
 
 <img width="1917" height="826" alt="image" src="https://github.com/user-attachments/assets/a2e0a94f-8486-4e3d-b158-83ef2ae57a80" />
 
-Duplicate the browser tab and keep the Cloud Shell session open. In the second tab, reboot the instance. Immediately return to the Cloud Shell console and press Esc repeatedly during startup until the GRUB boot menu appears.
+### 3.Duplicate the browser tab and keep the Cloud Shell session open. In the second tab, reboot the instance. Immediately return to the Cloud Shell console and press Esc repeatedly during startup until the GRUB boot menu appears.
 
 <img width="1602" height="801" alt="image" src="https://github.com/user-attachments/assets/e3d34c3a-9a86-4e37-92bc-049817d0d3bf" />
 
 <img width="1532" height="745" alt="image" src="https://github.com/user-attachments/assets/ff96681a-5f2e-492e-8105-5b5e05d87078" />
 
-<img width="1917" height="632" alt="image" src="https://github.com/user-attachments/assets/762d7074-1612-4c32-bd36-b17516ef8301" />
+
 
 ### Accessing the Correct GRUB Menu
 
@@ -486,21 +486,18 @@ Initially, after rebooting the instance and repeatedly pressing the **Esc** key,
 
 The `grub>` prompt does not allow editing the Linux boot entry required for recovery using `init=/bin/bash`.
 
-**Screenshot: GRUB Command Prompt**
 
 > The below screen shows the GRUB command prompt (`grub>`), which is not the menu required for SSH key recovery.
 
-![Screenshot](Add Screenshot Here)
+<img width="1917" height="632" alt="image" src="https://github.com/user-attachments/assets/762d7074-1612-4c32-bd36-b17516ef8301" />
 
 To access the correct GRUB boot menu, I rebooted the instance again. During the boot process, instead of continuously pressing **Esc**, I pressed the **Up Arrow** and **Down Arrow** keys repeatedly. This paused the automatic boot sequence and allowed me to capture the actual GRUB boot menu.
 
 From this menu, I was able to select the Oracle Linux boot entry and press **`e`** to edit the boot configuration.
 
-**Screenshot: GRUB Boot Menu**
 
 > The below screen shows the actual GRUB boot menu used for troubleshooting and recovery. From this menu, the boot entry can be edited by pressing **`e`** and adding **`init=/bin/bash`** to boot into recovery mode.
 
-![Screenshot](Add Screenshot Here)
 
 <img width="1392" height="717" alt="image" src="https://github.com/user-attachments/assets/c84257f0-dd36-428b-acbc-6f0c155d299a" />
 
@@ -516,15 +513,17 @@ A Bash shell prompt appeared:
 bash-5.1#
 ```
 
-This confirms that the instance has successfully booted into the recovery shell.
+### This confirms that the instance has successfully booted into the recovery shell.
 
-From this recovery environment, administrative tasks such as resetting SSH keys, modifying system files, updating configurations, and troubleshooting boot issues can be performed without requiring normal SSH access.
+### From this recovery environment, administrative tasks such as resetting SSH keys, modifying system files, updating configurations, and troubleshooting boot issues can be performed without requiring normal SSH access.
 
 bash-5.1#
 
 <img width="1924" height="758" alt="image" src="https://github.com/user-attachments/assets/ad6d7dc8-386e-40b3-90d4-46af88ec1b6c" />
 
-now run the below commands
+### ### Prepare the Recovery Environment
+
+Execute the following commands to remount the root filesystem in read-write mode, load the required system policies, and access the SSH configuration directory for key recovery.
 
 ~~~
 mount -o remount,rw /
@@ -545,7 +544,7 @@ ls -l
 
 <img width="1262" height="225" alt="image" src="https://github.com/user-attachments/assets/e3cb4ac9-deea-4c58-9988-5fa3238bf9b2" />
 
-taking the backup of the existing key
+### taking the backup of the existing key
 
 ~~~
 cp authorized_keys authorized_keys.bak
@@ -557,15 +556,15 @@ ls -l
 
 <img width="852" height="130" alt="image" src="https://github.com/user-attachments/assets/81c39155-0348-4369-9fe9-d474ed49387e" />
 
-Generate a New SSH Key Pair
+### Generate a New SSH Key Pair
 
-Generate a new RSA SSH key pair from the recovery shell using the following command:
+### Generate a new RSA SSH key pair from the recovery shell using the following command:
 
 ~~~
 ssh-keygen -t rsa -b 4096
 ~~~
 
-press enter again enter
+### press enter again enter
 
 <img width="1307" height="426" alt="image" src="https://github.com/user-attachments/assets/5a8c7838-2b60-4462-8cb6-3aa907c7e8fc" />
 
@@ -581,7 +580,8 @@ cat /root/.ssh/id_rsa.pub
 
 ### Backup the Existing SSH Key
 
-Create a backup of the current `authorized_keys` file before replacing it with the new public key.
+### Create a backup of the current `authorized_keys` file before replacing it with the new public key.
+
 ~~~
 cd /home/opc/.ssh
 cp authorized_keys authorized_keys.bak
@@ -614,14 +614,14 @@ cat /home/opc/.ssh/authorized_keys
 this is the exact same key as old one was
 
 
-Step 4: Permission Fix
+###  Permission Fix
 
 ~~~
 chmod 600 /home/opc/.ssh/authorized_keys
 chown opc:opc /home/opc/.ssh/authorized_keys
 ~~~
 
-verify it
+### verify it
 
 ~~~
 ls -l /home/opc/.ssh
@@ -629,7 +629,7 @@ ls -l /home/opc/.ssh
 
 <img width="1011" height="172" alt="image" src="https://github.com/user-attachments/assets/183bd258-c8fb-4cbf-ae59-3f6d0c7fbfd3" />
 
-Before Reboot
+### Before Reboot
 
 Run:
 
@@ -637,7 +637,7 @@ Run:
 cat /root/.ssh/id_rsa
 ~~~
 
-copy the private key and save it to notepad
+### copy the private key and save it to notepad
 
 <img width="1192" height="507" alt="image" src="https://github.com/user-attachments/assets/2b5ebb6b-1f93-4cff-ab4d-9693c83dc7ad" />
 
@@ -657,9 +657,9 @@ Save the file as:
 new-opc-key.ppk
 ```
 
-No passphrase is required because no passphrase was configured during SSH key generation (Enter was pressed for all prompts).
+### No passphrase is required because no passphrase was configured during SSH key generation (Enter was pressed for all prompts).
 
-This creates a new `.ppk` file that can be used for PuTTY authentication.
+### This creates a new `.ppk` file that can be used for PuTTY authentication.
 
 now reboot the server
 
@@ -671,9 +671,9 @@ now reboot the server
 
 ### Verify SSH Key Recovery
 
-The previous PuTTY session will no longer work because it is still using the old private key.
+### The previous PuTTY session will no longer work because it is still using the old private key.
 
-When attempting to reconnect, you may receive an error such as:
+### When attempting to reconnect, you may receive an error such as:
 
 ```text
 Server refused our key
@@ -685,15 +685,15 @@ or
 Key mismatch
 ```
 
-Open a new PuTTY session and configure it to use the newly created:
+### Open a new PuTTY session and configure it to use the newly created:
 
 ```text
 new-opc-key.ppk
 ```
 
-Connect using the new private key to regain SSH access to the instance.
+### Connect using the new private key to regain SSH access to the instance.
 
-login successful with new opc private key
+### login successful with new opc private key
 
 <img width="827" height="517" alt="image" src="https://github.com/user-attachments/assets/f71167e4-ba01-4f45-8a45-d8447ed58871" />
 
