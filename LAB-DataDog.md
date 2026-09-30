@@ -38,6 +38,14 @@ now got an email from oracle
 
 <img width="915" height="617" alt="image" src="https://github.com/user-attachments/assets/85c3a4a0-a25d-4b80-bd2e-dad6a2469a23" />
 
+<img width="1687" height="642" alt="image" src="https://github.com/user-attachments/assets/c1115dcf-315c-4d34-82b0-445ff7931db6" />
+
+go to datadog site
+
+<img width="1917" height="497" alt="image" src="https://github.com/user-attachments/assets/ae2df2c0-0510-4369-b96c-672a49f2a964" />
+
+<img width="1912" height="872" alt="image" src="https://github.com/user-attachments/assets/525a171a-93d2-4baf-b11d-c9f8ce1d0bf9" />
+
 
 
 
