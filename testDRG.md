@@ -611,8 +611,11 @@ cat /home/opc/.ssh/authorized_keys
 
 <img width="1916" height="151" alt="image" src="https://github.com/user-attachments/assets/9e6dd6ed-dfd2-4fbc-a5e7-c53260ec7100" />
 
-this is the exact same key as old one was
+### Verify the Updated Public Key
 
+Verify that the contents of the `authorized_keys` file match the newly generated public key.
+
+The output should be identical to the contents of `/root/.ssh/id_rsa.pub`, confirming that the new public key has been successfully updated.
 
 ###  Permission Fix
 
