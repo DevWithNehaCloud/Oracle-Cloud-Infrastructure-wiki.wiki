@@ -1,3 +1,324 @@
+# Integrate Datadog with Oracle Cloud Infrastructure (OCI)
+
+## Overview
+
+Datadog is a cloud monitoring and observability platform that can collect metrics, logs, events, and resource information from Oracle Cloud Infrastructure (OCI).
+
+In this lab, I integrated my OCI tenancy with Datadog using the OCI QuickStart Integration and verified resource discovery, metrics collection, log collection configuration, and dashboard creation.
+
+---
+
+# Lab Environment
+
+| Component | Value |
+|------------|---------|
+| Monitoring Tool | Datadog |
+| Cloud Provider | Oracle Cloud Infrastructure (OCI) |
+| Tenancy Name | cloudtenant26 |
+| Integration Method | OCI QuickStart Integration |
+| Datadog Account | Personal Lab |
+
+---
+
+# Architecture
+
+```text
+OCI Tenancy
+     │
+     ├── Metrics
+     ├── Logs
+     ├── Resources
+     │
+     ▼
+Datadog OCI Integration
+     │
+     ▼
+Datadog Dashboard
+```
+
+---
+
+# Step 1 - Login to Datadog
+
+1. Open Datadog.
+2. Sign in to your Datadog account.
+3. Navigate to:
+
+```text
+Integrations
+```
+
+4. Search for:
+
+```text
+Oracle Cloud Infrastructure
+```
+
+---
+
+# Step 2 - Configure OCI Integration
+
+1. Open the Oracle Cloud Infrastructure integration.
+2. Click:
+
+```text
+Add New Tenancy
+```
+
+3. Configure the OCI QuickStart Integration.
+4. Complete the deployment process.
+5. Wait until the integration status shows as Installed.
+
+After deployment, Datadog automatically creates the required OCI resources needed for monitoring and resource discovery.
+
+---
+
+# Step 3 - Verify OCI Resource Discovery
+
+Navigate to:
+
+```text
+Infrastructure
+```
+
+Datadog successfully discovered resources from the OCI tenancy.
+
+Verification:
+
+```text
+Cloud resources in cloudtenant26
+```
+
+This confirmed that Datadog was successfully connected to the OCI tenancy.
+
+---
+
+# Step 4 - Verify Metrics Collection
+
+Navigate to:
+
+```text
+Metrics
+→ Explorer
+```
+
+Search:
+
+```text
+oci
+```
+
+Several OCI metrics became available.
+
+Example metric:
+
+```text
+oci.objectstorage.object_count
+```
+
+Filter used:
+
+```text
+tenancy_name:cloudtenant26
+```
+
+---
+
+# Step 5 - Validate Object Storage Metrics
+
+Query used:
+
+```text
+sum:oci.objectstorage.object_count{tenancy_name:cloudtenant26} by {name}.as_count()
+```
+
+Datadog successfully identified the Object Storage buckets.
+
+Detected Buckets:
+
+```text
+compute-capacity-inventory
+test-bucket
+swiggy-tf-state-bucket
+```
+
+This confirmed that OCI Object Storage metrics were successfully reaching Datadog.
+
+---
+
+# Step 6 - Create Dashboard
+
+From Metrics Explorer:
+
+```text
+Share
+→ Save to Dashboard
+```
+
+Dashboard Name:
+
+```text
+OCI Monitoring Dashboard
+```
+
+Added Widget:
+
+```text
+oci.objectstorage.object_count
+```
+
+The dashboard successfully displayed OCI Object Storage metrics collected from the tenancy.
+
+---
+
+# Step 7 - Verify Log Collection Configuration
+
+Navigate to:
+
+```text
+Integrations
+→ Oracle Cloud Infrastructure
+→ Log Collection
+```
+
+Verification:
+
+```text
+Enabled (37)
+Disabled (0)
+```
+
+This confirmed that log collection was enabled for OCI services.
+
+---
+
+# Datadog Agent vs OCI Integration
+
+## Without Datadog Agent
+
+Using only OCI Integration:
+
+```text
+OCI
+ │
+ ▼
+Datadog
+```
+
+Available Features:
+
+- Resource Discovery
+- Cloud Metrics
+- Object Storage Metrics
+- OCI Logs
+- Dashboards
+- Events
+
+No Datadog Agent installation is required.
+
+---
+
+## With Datadog Agent
+
+The Datadog Agent is installed directly on an OCI Compute Instance.
+
+```text
+OCI Compute Instance
+        │
+        ▼
+Datadog Agent
+        │
+        ▼
+Datadog
+```
+
+Additional Monitoring Features:
+
+- CPU Utilization
+- Memory Utilization
+- Disk Usage
+- Process Monitoring
+- Application Logs
+- Custom Metrics
+- APM Tracing
+
+---
+
+# Where is the Datadog Agent Installed?
+
+The Datadog Agent is installed on an OCI Compute Instance.
+
+Example:
+
+```text
+Compute Instance
+├── Oracle Linux
+└── Datadog Agent
+```
+
+A dedicated Agent Server is not required.
+
+Typically, the Agent is installed on:
+
+- Application Servers
+- Web Servers
+- Database Servers
+- Middleware Servers
+
+that require detailed monitoring.
+
+---
+
+# Important Observation
+
+During this lab:
+
+- No OCI Compute Instances existed.
+- No Load Balancers existed.
+- No Datadog Agent was installed.
+
+Even without an Agent, Datadog successfully collected:
+
+- OCI Resource Information
+- Object Storage Metrics
+- OCI Metadata
+- Dashboard Data
+
+This demonstrates that OCI QuickStart Integration can provide monitoring visibility without installing a Datadog Agent.
+
+---
+
+# Interview Answer
+
+### How did you integrate OCI with Datadog?
+
+I integrated OCI with Datadog using the OCI QuickStart Integration. After the deployment completed successfully, Datadog automatically discovered resources from my OCI tenancy. I verified Object Storage metrics in Metrics Explorer, confirmed log collection configuration, and created an OCI Monitoring Dashboard. I also learned the difference between agent-based and agentless monitoring in Datadog.
+
+---
+
+# Conclusion
+
+Successfully integrated Oracle Cloud Infrastructure (OCI) with Datadog and verified:
+
+- OCI Resource Discovery
+- OCI Metrics Collection
+- Object Storage Monitoring
+- Dashboard Creation
+- Log Collection Configuration
+- Agent vs Agentless Monitoring
+
+The integration was validated using OCI tenancy:
+
+```text
+cloudtenant26
+```
+
+Datadog successfully detected OCI resources and collected OCI metrics without requiring a Datadog Agent installation.
+
+
+
+## STEPS
+
 <img width="1896" height="845" alt="image" src="https://github.com/user-attachments/assets/ffba2aeb-d47e-460a-aa17-fe2950b29ea7" />
 
 <img width="1001" height="690" alt="image" src="https://github.com/user-attachments/assets/476833a9-c723-4dfd-b369-5f8a058145b4" />
