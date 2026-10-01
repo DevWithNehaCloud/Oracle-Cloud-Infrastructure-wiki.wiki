@@ -392,5 +392,20 @@ go to datadog site
 
 
 
+## Bits AI Overview
+
+Bits AI is Datadog's AI-powered assistant that can analyze metrics, logs, dashboards, alerts, and incidents using natural language queries.
+
+In this lab environment, the Bits AI interface was available, but AI Credits were not allocated to the account. Therefore, AI-assisted analysis was not tested.
+
+Common use cases:
+- Analyze metrics using natural language
+- Investigate alerts
+- Correlate logs and metrics
+- Generate dashboards and monitoring insights
+
+
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/646a6975-df85-48f6-8b8a-ea8141c75d1c" />
+
 
 
