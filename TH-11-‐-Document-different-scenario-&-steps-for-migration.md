@@ -830,3 +830,89 @@ Migration is considered successful when:
 # 🎯 Interview Summary
 
 Cloud migration starts with discovery and inventory collection, followed by cost estimation, architecture design, dependency mapping, and landing zone setup. Connectivity is established between source and target environments, and workloads are deployed in Development, QA, and UAT environments for validation. After security testing and final data synchronization, production cutover is performed. A Go/No-Go decision is taken, and a rollback plan remains available until the migration is fully stabilized. Once the environment is stable, hypercare support, optimization, and project closure activities are completed.
+
+
+
+### 📝 Industry Notes
+
+#### 1. Inter-Cloud Migration (OCI ↔ Azure ↔ AWS)
+
+Inter-Cloud Migration is commonly used when organizations want to avoid vendor lock-in and take advantage of services offered by different cloud providers.
+
+For example:
+
+- AWS may provide better services for certain workloads.
+- Azure may be preferred for Microsoft-based workloads.
+- OCI may offer better pricing for Oracle workloads.
+
+If a company depends entirely on a single cloud provider, future pricing, licensing, or service limitations may create operational risks. To reduce this dependency, organizations may migrate workloads between cloud providers or adopt a multi-cloud strategy.
+
+**Interview Note:**
+
+> One common reason for Inter-Cloud Migration is avoiding vendor lock-in and leveraging the strengths of multiple cloud providers.
+
+---
+
+#### 2. Inter-Region Migration (OCI Ashburn → OCI Hyderabad)
+
+Inter-Region Migration is commonly used for:
+
+- Disaster Recovery (DR)
+- Business Continuity
+- Regional Expansion
+- Regulatory Requirements
+- Reducing latency for users in another geography
+
+If a complete cloud region becomes unavailable because of a large-scale outage, natural disaster, or regional service disruption, workloads can continue running from another region.
+
+Organizations maintain secondary regions and Disaster Recovery (DR) environments to ensure business continuity and minimize service disruption during regional outages. Critical workloads should not rely on a single region, as failures or large-scale incidents can impact availability.
+
+**Interview Note:**
+
+> Inter-Region Migration is primarily performed for Disaster Recovery, Business Continuity, and reducing dependency on a single region.
+
+---
+
+#### 3. On-Premises to Cloud Migration
+
+Organizations migrate from on-premises environments to the cloud to avoid managing physical infrastructure.
+
+In traditional data centers, companies must purchase:
+
+- Servers
+- Storage
+- Memory
+- Network Equipment
+- Backup Hardware
+
+During periods of high demand, hardware procurement can become expensive and time-consuming. Cloud platforms eliminate the need to purchase and maintain physical infrastructure because resources can be provisioned on demand.
+
+This is one reason many organizations move from on-premises environments to cloud platforms.
+
+**Interview Note:**
+
+> On-Premises to Cloud Migration helps organizations avoid hardware procurement challenges and provides scalability without purchasing physical infrastructure.
+
+---
+
+#### 4. Inter-Tenancy Migration
+
+Inter-Tenancy Migration is commonly used when resources must be moved between different OCI tenancies.
+
+Typical scenarios include:
+
+- Company mergers
+- Company acquisitions
+- Business unit separation
+- Organizational restructuring
+- Regulatory or ownership changes
+
+Example:
+
+A company acquires another company that already has its own OCI tenancy. To standardize operations, applications and resources may be migrated into a common tenancy.
+
+Another example is when a business unit becomes an independent organization and requires its own OCI tenancy.
+
+**Interview Note:**
+
+> Inter-Tenancy Migration is usually performed during mergers, acquisitions, ownership transfers, or organizational restructuring.
