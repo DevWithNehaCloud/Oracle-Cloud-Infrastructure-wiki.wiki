@@ -2,9 +2,16 @@
 
 ## Overview
 
-Datadog is a cloud monitoring and observability platform that can collect metrics, logs, events, and resource information from Oracle Cloud Infrastructure (OCI).
+### Datadog is a cloud monitoring and observability platform that can collect metrics, logs, events, and resource information from Oracle Cloud Infrastructure (OCI).
 
 In this lab, I integrated my OCI tenancy with Datadog using the OCI QuickStart Integration and verified resource discovery, metrics collection, log collection configuration, and dashboard creation.
+
+
+## Why Organizations Choose Datadog Alongside OCI Monitoring
+
+OCI Monitoring and Logging Analytics work well for OCI resources. However, in hybrid or multi-cloud environments (OCI, AWS, Azure, On-Premises), teams often need to manage multiple monitoring dashboards.
+
+Datadog provides a single platform to monitor resources across different environments, making troubleshooting, alerting, and root-cause analysis faster and more efficient.
 
 ---
 
