@@ -1,4 +1,3 @@
-# LAB-68: Create Console Connection to Troubleshoot OPC Key Lost Issue
 
 ## Introduction
 
