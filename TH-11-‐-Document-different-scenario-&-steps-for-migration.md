@@ -853,7 +853,7 @@ If a company depends entirely on a single cloud provider, future pricing, licens
 
 ---
 
-#### 2. Inter-Region Migration (OCI Ashburn → OCI Hyderabad)
+#### 2. Inter-Region Migration (OCI Ashburn → OCI Phoenix)
 
 Inter-Region Migration is commonly used for:
 
