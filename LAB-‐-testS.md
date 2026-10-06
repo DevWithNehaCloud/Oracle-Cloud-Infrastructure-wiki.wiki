@@ -22,4 +22,19 @@ as of now for lab I have disabled the option of file scan(It was asking for file
 
 <img width="1911" height="632" alt="image" src="https://github.com/user-attachments/assets/f6f5f04f-cc98-4219-a417-a059652edb2a" />
 
+in report it is showing nothing because vulnerability scanning is disable
+
+<img width="1921" height="777" alt="image" src="https://github.com/user-attachments/assets/f7b370d8-e08c-4f63-895f-d5009d2285bf" />
+
+now enabling it by clicking on 3 dots
+
+
+
+
+
+
+
+
+
+
 
