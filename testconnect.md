@@ -90,6 +90,21 @@ now creating express route
 <img width="1657" height="317" alt="image" src="https://github.com/user-attachments/assets/0dee5d19-6a87-4665-9628-0c0a7e5a0f9d" />
 
 
+now everything is done from Azure side so now we have to go to OCI and create fast connect
+
+<img width="1917" height="677" alt="image" src="https://github.com/user-attachments/assets/5140e475-fd5f-44b0-825b-ee3417aa4ea8" />
+
+<img width="1676" height="402" alt="image" src="https://github.com/user-attachments/assets/e3479be6-7eff-4113-9728-e821ae4e1e92" />
+
+<img width="1916" height="763" alt="image" src="https://github.com/user-attachments/assets/d92c5ae6-db8b-49a0-9129-b6086eb1fa7f" />
+
+<img width="1401" height="706" alt="image" src="https://github.com/user-attachments/assets/7ad11501-8172-4298-8c01-244f9aaaeb18" />
+
+copy the service key from Azure
+
+<img width="1380" height="567" alt="image" src="https://github.com/user-attachments/assets/943f1100-9586-49fc-82ad-d1e4abf69f33" />
+
+
 
 
 
