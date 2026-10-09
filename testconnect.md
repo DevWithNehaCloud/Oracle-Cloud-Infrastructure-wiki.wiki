@@ -138,6 +138,19 @@ now go to Azure express route select your expressroute and click on setting -> c
 
 <img width="1295" height="827" alt="image" src="https://github.com/user-attachments/assets/47d1abbf-5758-47a5-8f88-9a0ab86f805d" />
 
+uncheck enable connection monitor
 
+<img width="1287" height="760" alt="image" src="https://github.com/user-attachments/assets/44ce9c1d-f693-4210-8bdd-62d9dc188a24" />
+
+<img width="1901" height="827" alt="image" src="https://github.com/user-attachments/assets/8aba3969-72e1-4ca2-9b00-a150000c4bc8" />
+
+
+<img width="1656" height="807" alt="image" src="https://github.com/user-attachments/assets/c0ee4f16-cc85-4973-b75b-46b0bc617ee0" />
+
+<img width="935" height="805" alt="image" src="https://github.com/user-attachments/assets/21deecc8-c93c-4b80-b03f-f62fc343164c" />
+
+<img width="1951" height="506" alt="image" src="https://github.com/user-attachments/assets/45c5caa3-ea5e-408f-afb4-fee9c1f2494f" />
+
+<img width="1916" height="865" alt="image" src="https://github.com/user-attachments/assets/326ec249-9fc3-4ab8-9865-dfbfe9611af3" />
 
 
