@@ -157,3 +157,13 @@ now open both the vm oci and azure and check ping
 
 <img width="1226" height="825" alt="image" src="https://github.com/user-attachments/assets/8e478fe0-7e6e-48e8-8470-1a08d7fd3e22" />
 
+<img width="1922" height="873" alt="image" src="https://github.com/user-attachments/assets/43700e28-5a55-466d-9c0e-cc347cdba285" />
+
+<img width="1918" height="706" alt="image" src="https://github.com/user-attachments/assets/686e6936-12a8-4d76-8a56-cb66d52d8a31" />
+
+<img width="552" height="752" alt="image" src="https://github.com/user-attachments/assets/720e3a67-1682-445e-9d18-d2c624ddb983" />
+
+<img width="511" height="430" alt="image" src="https://github.com/user-attachments/assets/11c4ab86-9c8d-4f73-8c0a-92a9a774280a" />
+
+<img width="1372" height="545" alt="image" src="https://github.com/user-attachments/assets/edb3f99d-8081-40e2-a22c-7c76fa85bbd5" />
+
