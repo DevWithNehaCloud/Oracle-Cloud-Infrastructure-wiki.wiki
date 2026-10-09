@@ -11,8 +11,7 @@ enter your personal information and credit card details to sign in.
 
 creating Resource group
 
-
-
+<img width="886" height="831" alt="image" src="https://github.com/user-attachments/assets/b3d16443-69fd-4383-9619-7519747ab436" />
 
 creating VCN
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/ec591d9f-c529-4c50-9258-7c1da732a4d1" />
@@ -30,6 +29,57 @@ creating VCN
 <img width="1917" height="662" alt="image" src="https://github.com/user-attachments/assets/e6e9a637-3c91-4ff0-95a6-2955fe261538" />
 
 <img width="1610" height="407" alt="image" src="https://github.com/user-attachments/assets/2e031c25-9a12-4dce-a72a-c791cc26563e" />
+
+now creating subnet for Gateway
+
+<img width="1345" height="826" alt="image" src="https://github.com/user-attachments/assets/b0edb48c-7048-43c2-9b03-0684244b9aa8" />
+
+<img width="861" height="831" alt="image" src="https://github.com/user-attachments/assets/d52b50cb-8d26-4379-8ac1-1da9edff0ee7" />
+
+<img width="1091" height="532" alt="image" src="https://github.com/user-attachments/assets/424d889b-8297-4d74-810f-9e66d1f2638c" />
+
+now creating virtual network gateway
+
+<img width="1917" height="827" alt="image" src="https://github.com/user-attachments/assets/caaf71a0-e57e-4fbf-a697-3d372a5491b6" />
+
+<img width="701" height="827" alt="image" src="https://github.com/user-attachments/assets/1a3f4f4b-4c32-49bc-bdf9-24a63fa574ce" />
+
+now creating virtual machine
+
+<img width="1917" height="707" alt="image" src="https://github.com/user-attachments/assets/ec78f699-f162-48cd-9fa4-bc8c4299b1d9" />
+
+<img width="1290" height="707" alt="image" src="https://github.com/user-attachments/assets/d27108b9-cc79-47fc-b6d7-9462cf20dc48" />
+
+<img width="1341" height="780" alt="image" src="https://github.com/user-attachments/assets/1a30dc50-9108-4a44-a76f-fca94778ea60" />
+
+
+<img width="902" height="397" alt="image" src="https://github.com/user-attachments/assets/3d66f12e-fce3-4304-8609-a11fdd996f7a" />
+
+
+<img width="1077" height="545" alt="image" src="https://github.com/user-attachments/assets/ecfae2d8-66fd-4cee-9f52-5cd85fb14360" />
+
+<img width="1145" height="617" alt="image" src="https://github.com/user-attachments/assets/c64c89e8-a048-4994-b3ec-4f4d0dc4433a" />
+
+<img width="1352" height="620" alt="image" src="https://github.com/user-attachments/assets/e79775e3-c3a2-445a-ae69-0f5d378dbae7" />
+
+<img width="1660" height="762" alt="image" src="https://github.com/user-attachments/assets/3c079ab4-3999-46d7-917e-c8aae4fb1fd3" />
+
+<img width="1087" height="716" alt="image" src="https://github.com/user-attachments/assets/3e48d181-99d8-41f6-98f2-1adb6b8de0da" />
+
+<img width="1907" height="760" alt="image" src="https://github.com/user-attachments/assets/7b611f41-084e-47b2-a8a5-8f8b6f7c8692" />
+
+<img width="1716" height="705" alt="image" src="https://github.com/user-attachments/assets/326763fe-24c2-47fe-9478-eabddeed6a5c" />
+
+<img width="1916" height="627" alt="image" src="https://github.com/user-attachments/assets/e0dc5370-76e2-4298-9b02-ace6736efbb1" />
+
+
+now creating express route
+
+<img width="1916" height="822" alt="image" src="https://github.com/user-attachments/assets/609ea7b6-e837-4cbb-a690-c21d6c3a78e3" />
+
+
+
+
 
 
 
