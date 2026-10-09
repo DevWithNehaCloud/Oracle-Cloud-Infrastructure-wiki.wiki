@@ -167,3 +167,17 @@ now open both the vm oci and azure and check ping
 
 <img width="1372" height="545" alt="image" src="https://github.com/user-attachments/assets/edb3f99d-8081-40e2-a22c-7c76fa85bbd5" />
 
+add rute rule to DRG in OCI
+
+<img width="1696" height="576" alt="image" src="https://github.com/user-attachments/assets/cbd9afb0-240d-492f-a65c-61f37ac8830b" />
+
+now pinging from OCI to Azure
+
+<img width="810" height="367" alt="image" src="https://github.com/user-attachments/assets/8f66959a-c75b-4d9c-9393-0fcfb5360baf" />
+
+now pinging from Azure to OCI
+
+<img width="970" height="432" alt="image" src="https://github.com/user-attachments/assets/b443cda6-a10f-4384-b507-dda6b96f90cd" />
+
+<img width="1702" height="551" alt="image" src="https://github.com/user-attachments/assets/cc4fac5d-66fd-44e8-8da5-f840483f7a0c" />
+
