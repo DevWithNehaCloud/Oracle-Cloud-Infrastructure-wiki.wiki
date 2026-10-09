@@ -78,6 +78,16 @@ now creating express route
 
 <img width="1916" height="822" alt="image" src="https://github.com/user-attachments/assets/609ea7b6-e837-4cbb-a690-c21d6c3a78e3" />
 
+<img width="1497" height="757" alt="image" src="https://github.com/user-attachments/assets/3205233b-1366-407a-9810-821087371544" />
+
+<img width="851" height="467" alt="image" src="https://github.com/user-attachments/assets/b8d1eda6-e593-406c-9319-6c73926ee3c6" />
+
+
+<img width="1585" height="812" alt="image" src="https://github.com/user-attachments/assets/bdd0065e-3fb1-47fa-86c5-bbe9d62ac2d3" />
+
+<img width="965" height="590" alt="image" src="https://github.com/user-attachments/assets/9972f330-a9b5-429d-bf1d-c792c20f72a2" />
+
+<img width="1657" height="317" alt="image" src="https://github.com/user-attachments/assets/0dee5d19-6a87-4665-9628-0c0a7e5a0f9d" />
 
 
 
