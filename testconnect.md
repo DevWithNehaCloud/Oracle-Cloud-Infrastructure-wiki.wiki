@@ -130,4 +130,14 @@ now it is showing configuration match after 2 to 4 minutes
 
 <img width="1657" height="481" alt="image" src="https://github.com/user-attachments/assets/8ffb79f9-30bb-4dd1-9504-72c4105d42da" />
 
+now go to Azure express route select your expressroute and click on setting -> connection and create connection
+
+<img width="1377" height="665" alt="image" src="https://github.com/user-attachments/assets/e229178d-0687-4037-a484-b80f0d4f5816" />
+
+<img width="1207" height="832" alt="image" src="https://github.com/user-attachments/assets/4ae414ce-98af-4db0-af70-40262b4a38c1" />
+
+<img width="1295" height="827" alt="image" src="https://github.com/user-attachments/assets/47d1abbf-5758-47a5-8f88-9a0ab86f805d" />
+
+
+
 
