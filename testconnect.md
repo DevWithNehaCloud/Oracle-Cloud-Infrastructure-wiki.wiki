@@ -153,4 +153,7 @@ uncheck enable connection monitor
 
 <img width="1916" height="865" alt="image" src="https://github.com/user-attachments/assets/326ec249-9fc3-4ab8-9865-dfbfe9611af3" />
 
+now open both the vm oci and azure and check ping
+
+<img width="1226" height="825" alt="image" src="https://github.com/user-attachments/assets/8e478fe0-7e6e-48e8-8470-1a08d7fd3e22" />
 
