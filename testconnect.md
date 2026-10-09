@@ -114,5 +114,20 @@ copy the service key from Azure
 
 <img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/1e6949f9-f809-4ad1-a526-9511e0e152b1" />
 
+<img width="1650" height="660" alt="image" src="https://github.com/user-attachments/assets/0b910d88-9eaf-4ce3-866a-0e7d91fda12c" />
+
+now both side it is showing provisioned
+
+<img width="1657" height="542" alt="image" src="https://github.com/user-attachments/assets/c78ecc07-e4d4-4f0b-a6ce-18233f74c3d2" />
+
+<img width="1662" height="472" alt="image" src="https://github.com/user-attachments/assets/47fa4573-34ca-403e-9224-8be8aa8c321d" />
+
+<img width="1377" height="352" alt="image" src="https://github.com/user-attachments/assets/4a7cb098-ec1c-4b33-9ff3-8267deaba536" />
+
+<img width="1132" height="275" alt="image" src="https://github.com/user-attachments/assets/3d7f1825-8478-4af2-83e6-1fb72833b31f" />
+
+now it is showing configuration match after 2 to 4 minutes
+
+<img width="1657" height="481" alt="image" src="https://github.com/user-attachments/assets/8ffb79f9-30bb-4dd1-9504-72c4105d42da" />
 
 
