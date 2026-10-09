@@ -110,5 +110,9 @@ copy the service key from Azure
 <img width="1906" height="570" alt="image" src="https://github.com/user-attachments/assets/db65e7ef-e3b0-4da8-8669-746017f7b43f" />
 
 
+<img width="1917" height="771" alt="image" src="https://github.com/user-attachments/assets/c60af1eb-4ee3-4d8f-9215-5626c9d5b47e" />
+
+<img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/1e6949f9-f809-4ad1-a526-9511e0e152b1" />
+
 
 
