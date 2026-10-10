@@ -10,19 +10,8 @@ I also configured the required security rules and firewall settings on both side
 
 ## 2. Lab Architecture
 
-```mermaid
-flowchart TD
-    A["OCI Compute Instance<br/>bastion-server<br/>10.0.0.91"] --> B["OCI Workload Subnet<br/>10.0.0.0/25"]
-    B --> C["OCI Route Table"]
-    C --> D["Dynamic Routing Gateway (DRG)"]
-    D --> E["OCI FastConnect Virtual Circuit"]
-    E --> F["Oracle–Azure Native Interconnect"]
-    F --> G["Azure ExpressRoute Circuit"]
-    G --> H["Azure ExpressRoute Gateway"]
-    H --> I["Azure Hub VNet<br/>Azure-Hub-VNet"]
-    I --> J["Azure Workload Subnet<br/>10.10.1.0/24"]
-    J --> K["Azure Test VM<br/>Azure-Test-VM<br/>10.10.1.4"]
-```
+<img width="1156" height="796" alt="image" src="https://github.com/user-attachments/assets/20312d56-76a0-46e1-add1-32bc7131f359" />
+
 
 ## 3. Lab Architecture and IP Address Plan
 
