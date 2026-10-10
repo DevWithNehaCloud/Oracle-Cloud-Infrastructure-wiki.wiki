@@ -934,3 +934,37 @@ now pinging from OCI to Azure
 now pinging from Azure to OCI
 
 <img width="970" height="432" alt="image" src="https://github.com/user-attachments/assets/b443cda6-a10f-4384-b507-dda6b96f90cd" />
+
+
+
+## Note :- 
+
+
+### BGP is a dynamic routing protocol that helps different networks share routes with each other. ASN is a number that identifies a network in BGP. In my OCI FastConnect and Azure ExpressRoute lab, BGP helps OCI and Azure learn each other's network routes automatically. However, route tables, gateway configuration, and security rules must still be configured and validated.
+
+
+## Interview Questions & Answers
+
+### Q1. What is OCI FastConnect?
+OCI FastConnect provides private network connectivity to Oracle Cloud Infrastructure.
+
+### Q2. What is Azure ExpressRoute?
+Azure ExpressRoute provides private network connectivity to Microsoft Azure.
+
+### Q3. What is BGP?
+BGP is a dynamic routing protocol that helps different networks exchange routing information.
+
+### Q4. What is an ASN?
+ASN stands for Autonomous System Number. It identifies an Autonomous System in BGP routing.
+
+### Q5. What is the role of DRG in OCI?
+DRG (Dynamic Routing Gateway) connects OCI VCNs to external networks through supported network connectivity options.
+
+### Q6. Do we still need route tables when using BGP?
+Yes. BGP exchanges routes, but route tables and security rules must still be configured correctly.
+
+### Q7. How did you verify connectivity?
+I verified the network configuration and performed ping tests between the OCI and Azure test environments. The ping tests were successful in my lab.
+
+### Q8. What would you check if connectivity failed?
+I would check BGP status, advertised and learned routes, route tables, security rules, and operating system firewall settings.
