@@ -29,8 +29,7 @@ Useful for monitoring successful network-level traffic. | Useful for investigati
 
 ## STEPS
 
-
-<img width="1534" height="513" alt="image" src="https://github.com/user-attachments/assets/ab950dd3-5bb5-41db-ac59-33b683f5ab98" />
+<img width="892" height="285" alt="image" src="https://github.com/user-attachments/assets/cfb21a56-7164-4740-a8af-780f91c5db06" />
 
 <img width="1534" height="609" alt="image" src="https://github.com/user-attachments/assets/79634b0b-eeee-4fb0-950d-57f467efc090" />
 
