@@ -87,3 +87,53 @@ now checking the flow log in oci console
 <img width="1340" height="653" alt="image" src="https://github.com/user-attachments/assets/f8946da2-3e0b-4551-9fa2-97ead4eff6ec" />
 
 
+## Note: Real-Time Network Troubleshooting Scenario
+
+Suppose the Application Team reports:
+
+"Our application server is unable to connect to the database server on port 1521."
+
+As an OCI Administrator, I would follow these troubleshooting steps:
+
+### 1. Check Network Path Analyzer (NPA)
+
+First, I will use OCI Network Path Analyzer to check whether connectivity is possible between the Application Server and Database Server.
+
+I will provide the following details:
+
+- Source IP: Application Server private IP
+- Destination IP: Database Server private IP
+- Destination Port: 1521
+- Protocol: TCP
+
+I will check the configured network path, route tables, Security Lists, and Network Security Groups (NSGs) to identify possible connectivity issues.
+
+### 2. Check VCN Flow Logs
+
+Next, I will check VCN Flow Logs for the relevant source IP, destination IP, destination port, and time range.
+
+I will investigate whether the traffic is recorded as **ACCEPT** or **REJECT**.
+
+- **ACCEPT:** Traffic was accepted at the monitored network point.
+- **REJECT:** Traffic was rejected at the monitored network point.
+
+This helps me investigate the actual network traffic and identify possible network security or connectivity issues.
+
+### 3. Perform Server-Side Troubleshooting
+
+If the traffic is ACCEPT but the application is still unable to connect, I will perform additional server-side checks.
+
+I will verify:
+
+- Whether the database listener is running.
+- Whether the database service is available.
+- Whether the database port 1521 is listening.
+- Whether the operating system firewall allows the connection.
+- Whether the application is using the correct database IP and port.
+- Whether database logs show any connection errors.
+
+**Conclusion:**
+
+Network Path Analyzer helps me check the expected connectivity based on the configured network path and security rules, while VCN Flow Logs help me investigate the actual observed network traffic records.
+
+Both tools are complementary and useful for real-time network troubleshooting in OCI.
