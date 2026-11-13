@@ -338,11 +338,11 @@ Email Notification
 
 ```
 
-```
+---
 
 
 
-~~~
+
 ### Workflow Explanation
 
 - Cloud Guard monitors eligible resources within the configured Target.
