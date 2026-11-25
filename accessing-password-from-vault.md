@@ -42,4 +42,51 @@ This rule includes all matching Compute Instances in that compartment as members
 
 5. now login to the instance
 
+after installing OCI CLI 
 
+~~~
+oci --version
+~~~
+
+<img width="457" height="76" alt="image" src="https://github.com/user-attachments/assets/3744a968-edb6-4989-a549-4b5e14fa13b6" />
+
+6. Instance Principal Authentication Test
+
+~~~
+oci os ns get --auth instance_principal
+~~~
+
+<img width="716" height="107" alt="image" src="https://github.com/user-attachments/assets/32b652f0-e8aa-42b2-87a0-c4f82b7b59c0" />
+
+7. Now Retrieve Vault Secret 
+
+~~~
+oci secrets secret-bundle get --secret-id '<YOUR_SECRET_OCID>' --stage CURRENT --auth instance_principal
+~~~
+
+<img width="1905" height="471" alt="image" src="https://github.com/user-attachments/assets/003039c7-48e2-4cb3-9749-c6cc45a58b1e" />
+
+
+8. now Decode the Secret
+
+~~~
+echo 'VGVzdFBhc3N3b3JkQDEyMw==' | base64 --decode
+~~~
+
+<img width="1199" height="51" alt="image" src="https://github.com/user-attachments/assets/a6670126-9bad-4e21-a631-7f0dbe27980c" />
+
+
+
+As an OCI Infrastructure Engineer, I was responsible for implementing secure credential management using OCI Vault.
+
+First, I created an OCI Vault and a Master Encryption Key using AES-256 encryption.
+
+Then, I stored the database credentials as a Secret in Vault.
+
+I created a Dynamic Group for the Compute Instances and configured an IAM policy to allow them to read the specific Secret using Instance Principal authentication.
+
+I also tested the access from the Compute Instance using OCI CLI to verify that the instance could successfully retrieve the Secret without storing any OCI API private keys.
+
+After validating the access, I provided the Secret OCID, region, and authentication details to the Application Team so they could integrate OCI Vault with the application using OCI SDK.
+
+I was also responsible for access control, monitoring, auditing, and coordinating secret rotation.
