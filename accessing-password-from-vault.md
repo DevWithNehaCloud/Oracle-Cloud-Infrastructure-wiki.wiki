@@ -1,3 +1,614 @@
+# OCI Lab: Dynamic Group + Vault Access Using Instance Principal
+
+## 1. Lab Overview
+
+### Objective
+
+Implement secure credential management using OCI Vault, Dynamic Groups, IAM Policies, and Instance Principal Authentication.
+
+The objective is to allow an OCI Compute Instance to securely retrieve a database password stored in OCI Vault without storing OCI user API keys or credentials on the Compute Instance.
+
+### Real-World Use Case
+
+In a production environment, an application running on an OCI Compute Instance needs to connect to a database.
+
+Instead of storing database credentials in application configuration files or source code, we store them securely in OCI Vault.
+
+The application can retrieve the credentials at runtime using Instance Principal authentication.
+
+### Architecture Flow
+
+```text
+                    OCI TENANCY
+                         |
+                         |
+                     OCI VAULT
+                         |
+                Master Encryption Key
+                     (AES-256)
+                         |
+                         |
+                    DB_PASSWORD
+                      (Secret)
+                         |
+                         |
+                     IAM POLICY
+                         |
+                         |
+                   DYNAMIC GROUP
+                    VaultAccessDG
+                         |
+                         |
+                  COMPUTE INSTANCE
+                     (test-vault)
+                         |
+                         |
+              INSTANCE PRINCIPAL AUTH
+                         |
+                         |
+                   OCI CLI / SDK
+                         |
+                         |
+                 RETRIEVE VAULT SECRET
+                         |
+                         |
+                  APPLICATION RUNTIME
+                         |
+                         |
+                   ORACLE DATABASE
+```
+
+---
+
+## 2. Lab Environment
+
+| Parameter | Configuration |
+|---|---|
+| Cloud Provider | Oracle Cloud Infrastructure |
+| Region | Ashburn (us-ashburn-1) |
+| Compartment | swiggy-dev-network-compartment |
+| Compute Instance | test-vault |
+| Operating System | Oracle Linux Server 9.8 |
+| OCI CLI Version | 3.95.1 |
+| Authentication | Instance Principal |
+| Vault Name | DG-Test-Vault |
+| Encryption Key | DG-Test-Encryption-Key |
+| Secret Name | DB_PASSWORD |
+| Dynamic Group | VaultAccessDG |
+| IAM Policy | VaultAccessPolicy |
+
+**Note:** Replace actual OCIDs with the appropriate OCIDs from your OCI environment. Never publish real passwords or private keys in a public GitHub repository.
+
+---
+
+## 3. Step 1: Create OCI Vault
+
+Navigate to:
+
+Identity & Security → Key Management & Secret Management → Vault
+
+Create a new Vault.
+
+Configuration:
+
+| Parameter | Value |
+|---|---|
+| Vault Name | DG-Test-Vault |
+| Compartment | swiggy-dev-network-compartment |
+| Region | Ashburn |
+| Status | Active |
+
+The Vault provides secure storage and management of encryption keys and secrets.
+
+---
+
+## 4. Step 2: Create Master Encryption Key
+
+Navigate to:
+
+Vault → Master Encryption Keys → Create Key
+
+Configuration:
+
+| Parameter | Value |
+|---|---|
+| Key Name | DG-Test-Encryption-Key |
+| Protection Mode | Software |
+| Algorithm | AES |
+| Key Length | 256 bits |
+
+The Master Encryption Key is used to encrypt the Secret stored in OCI Vault.
+
+Selected Configuration:
+
+Software Protection Mode with AES-256 encryption.
+
+---
+
+## 5. Step 3: Create a Secret
+
+Navigate to:
+
+Vault → Secrets → Create Secret
+
+Configuration:
+
+| Parameter | Value |
+|---|---|
+| Secret Name | DB_PASSWORD |
+| Description | Test database password for Dynamic Group lab |
+| Encryption Key | DG-Test-Encryption-Key |
+| Secret Content | TestPassword@123 |
+| Cross-Region Replication | Disabled |
+| Automatic Rotation | Disabled |
+
+For this lab, we used a dummy database password.
+
+After creating the Secret, copy its Secret OCID.
+
+```bash
+SECRET_OCID=<YOUR_SECRET_OCID>
+```
+
+**Important:** The Secret OCID identifies the Secret resource. It is not the actual password.
+
+---
+
+## 6. Step 4: Create Dynamic Group
+
+Navigate to:
+
+Identity & Security → Domains → Default Domain → Dynamic Groups
+
+Create a Dynamic Group.
+
+Configuration:
+
+| Parameter | Value |
+|---|---|
+| Name | VaultAccessDG |
+| Description | Allow Compute Instances to access Vault Secret |
+
+### Matching Rule
+
+```text
+instance.compartment.id = '<COMPARTMENT_OCID>'
+```
+
+Replace `<COMPARTMENT_OCID>` with the OCID of the compartment containing the Compute Instance.
+
+### Purpose
+
+This matching rule automatically includes matching Compute Instances in the specified compartment as members of the Dynamic Group.
+
+When a new matching Compute Instance is created in the same compartment, it can automatically become a member of this Dynamic Group.
+
+---
+
+## 7. Step 5: Create IAM Policy
+
+Navigate to:
+
+Identity & Security → Policies → Create Policy
+
+Configuration:
+
+| Parameter | Value |
+|---|---|
+| Policy Name | VaultAccessPolicy |
+| Description | Allow Dynamic Group to read a specific Vault Secret |
+
+### Policy Statement
+
+```text
+Allow dynamic-group VaultAccessDG to read secret-bundles in compartment swiggy-dev-network-compartment where target.secret.id='<SECRET_OCID>'
+```
+
+Replace `<SECRET_OCID>` with the actual Secret OCID.
+
+### Policy Explanation
+
+- Allow: Grants permission.
+- dynamic-group VaultAccessDG: Specifies the Dynamic Group.
+- read secret-bundles: Allows reading Secret Bundle contents.
+- compartment: Defines the compartment scope.
+- target.secret.id: Restricts access to the specified Secret OCID.
+
+### Security Principle
+
+We followed the Principle of Least Privilege by granting access to the specific Secret instead of granting broad access to all Vault Secrets.
+
+---
+
+## 8. Step 6: Prepare Compute Instance
+
+We used a Linux Compute Instance in the same compartment.
+
+During SSH troubleshooting, the SSH connection initially failed because inbound TCP port 22 was not allowed.
+
+We checked the Security List and allowed SSH traffic.
+
+### SSH Ingress Rule
+
+| Parameter | Value |
+|---|---|
+| Source CIDR | Authorized client public IP |
+| Protocol | TCP |
+| Destination Port | 22 |
+| Direction | Ingress |
+
+After allowing SSH traffic, we successfully connected to the Linux Compute Instance using PuTTY.
+
+### Operating System Verification
+
+Command:
+
+```bash
+cat /etc/os-release
+```
+
+Output confirmed:
+
+```text
+NAME="Oracle Linux Server"
+VERSION="9.8"
+ID="ol"
+VERSION_ID="9.8"
+PRETTY_NAME="Oracle Linux Server 9.8"
+```
+
+---
+
+## 9. Step 7: Configure Internet Connectivity
+
+Initially, OCI CLI installation failed because the required outbound connectivity was not available.
+
+We checked the VCN networking configuration.
+
+### Internet Gateway
+
+- Created and attached an Internet Gateway to the VCN.
+- Added a default route in the subnet route table.
+
+Route Rule:
+
+| Destination CIDR | Target |
+|---|---|
+| 0.0.0.0/0 | Internet Gateway |
+
+### Egress Security Rule
+
+For the lab connectivity test, we configured:
+
+| Parameter | Value |
+|---|---|
+| Destination CIDR | 0.0.0.0/0 |
+| Protocol | All Protocols |
+| Direction | Egress |
+
+After configuring the outbound rule, package installation started working.
+
+### Networking Concept
+
+- Ingress: Traffic entering the Compute Instance.
+- Egress: Traffic leaving the Compute Instance.
+- Stateful Security Rules: Return traffic for an established connection is automatically allowed.
+
+For outbound software downloads, inbound TCP 80 and 443 rules are not required when using stateful security rules.
+
+### Production Recommendation
+
+Instead of allowing all protocols to all destinations, restrict outbound traffic to required destinations and ports.
+
+For example:
+
+- Allow TCP 443 for HTTPS package downloads.
+- Allow TCP 80 only when HTTP access is required.
+- Restrict unnecessary outbound traffic.
+
+---
+
+## 10. Step 8: Install OCI CLI
+
+We used Oracle Linux Server 9.8.
+
+### Enable Developer Repository
+
+```bash
+sudo dnf -y install oraclelinux-developer-release-el9
+```
+
+### Install OCI CLI
+
+```bash
+sudo dnf install -y python39-oci-cli
+```
+
+### Verify Installation
+
+```bash
+oci --version
+```
+
+Output:
+
+```text
+3.95.1
+```
+
+OCI CLI was successfully installed.
+
+---
+
+## 11. Step 9: Verify Instance Principal Authentication
+
+We used Instance Principal authentication instead of configuring OCI user API keys.
+
+Command:
+
+```bash
+oci os ns get --auth instance_principal
+```
+
+Successful output:
+
+```json
+{
+  "data": "YOUR_OBJECT_STORAGE_NAMESPACE"
+}
+```
+
+### What Does This Confirm?
+
+- OCI CLI is working.
+- The Compute Instance can authenticate using its instance identity.
+- Instance Principal authentication is successful.
+- OCI APIs can be accessed using the instance identity.
+
+No OCI user API private key was configured on the Compute Instance.
+
+---
+
+## 12. Step 10: Retrieve Secret from OCI Vault
+
+We used the Secret OCID copied during Secret creation.
+
+Command:
+
+```bash
+oci secrets secret-bundle get \
+  --secret-id '<SECRET_OCID>' \
+  --stage CURRENT \
+  --auth instance_principal
+```
+
+### Successful Output
+
+The command returned the Secret Bundle details.
+
+Important fields:
+
+| Field | Meaning |
+|---|---|
+| secret-id | Identifies the Secret |
+| content | Base64-encoded Secret content |
+| content_type | BASE64 |
+| stages | CURRENT and LATEST |
+| version-number | Secret version number |
+| time-of-deletion | Null when deletion is not scheduled |
+
+We successfully retrieved the Secret Bundle from OCI Vault.
+
+---
+
+## 13. Step 11: Decode Base64 Secret Content
+
+The Secret Bundle content was returned in Base64 format.
+
+For our lab, the returned Base64 value was:
+
+```text
+VGVzdFBhc3N3b3JkQDEyMw==
+```
+
+We decoded it using:
+
+```bash
+echo 'VGVzdFBhc3N3b3JkQDEyMw==' | base64 --decode
+```
+
+Output:
+
+```text
+TestPassword@123
+```
+
+### Result
+
+The original dummy password was successfully retrieved and decoded.
+
+This confirmed that:
+
+1. Instance Principal authentication was successful.
+2. The Compute Instance was included in the Dynamic Group.
+3. The IAM Policy allowed access to the specified Secret.
+4. The Compute Instance successfully retrieved the Secret Bundle.
+5. The Secret content was successfully decoded.
+
+**Important:** This was a validation test. In production, applications should retrieve and consume secrets securely at runtime rather than exposing passwords in terminal output or application logs.
+
+---
+
+## 14. What Did We Achieve as an OCI Infrastructure Engineer?
+
+Our responsibility was to implement and validate secure credential management infrastructure.
+
+| Infrastructure Activity | Responsibility |
+|---|---|
+| OCI Vault creation | Infrastructure Team |
+| Master Encryption Key creation | Infrastructure Team |
+| Database Secret creation | Infrastructure Team, coordinating with DBA |
+| Dynamic Group creation | Infrastructure Team |
+| IAM Policy configuration | Infrastructure Team |
+| Instance Principal authentication | Infrastructure Team |
+| OCI CLI installation | Infrastructure Team |
+| Secret retrieval validation | Infrastructure Team |
+| Access control and permissions | Infrastructure Team |
+| Monitoring and audit | Infrastructure Team |
+| Secret rotation coordination | Infrastructure Team + DBA + Application Team |
+
+---
+
+## 15. What Information Do We Provide to the Application Team?
+
+After completing the infrastructure configuration and access validation, we provide the Application Team with the following information:
+
+| Information | Details |
+|---|---|
+| OCI Region | us-ashburn-1 |
+| Vault Name | DG-Test-Vault |
+| Secret Name | DB_PASSWORD |
+| Secret OCID | <SECRET_OCID> |
+| Authentication Method | Instance Principal |
+| Dynamic Group | VaultAccessDG |
+| Access Permission | IAM Policy configured |
+| Retrieval Method | OCI SDK / OCI API |
+
+### Handover Message to Application Team
+
+The OCI Infrastructure Team has configured OCI Vault, created the Master Encryption Key, stored the database credentials as a Secret, and configured Dynamic Group and IAM Policy permissions.
+
+The Compute Instance has been validated successfully using Instance Principal authentication.
+
+The application can now integrate with OCI Vault using the OCI SDK and retrieve the required Secret at runtime using the provided Secret OCID and region.
+
+The database password should not be hardcoded in the application source code or configuration files.
+
+**Important:** We provide the Secret OCID and access details, not the decoded database password.
+
+---
+
+## 16. Responsibility Separation: Infrastructure vs DBA vs Application Team
+
+| Team | Responsibilities |
+|---|---|
+| OCI Infrastructure Team | Vault, Encryption Keys, Secrets, Dynamic Groups, IAM Policies, access control, audit and monitoring |
+| Database Team | Database user creation, password generation, password changes, database availability and administration |
+| Application Team | OCI SDK integration, runtime Secret retrieval, application configuration and database connectivity |
+
+### End-to-End Production Flow
+
+```text
+Database Team
+     |
+     | Creates database user and password
+     |
+     v
+OCI Infrastructure Team
+     |
+     | Creates Vault and Encryption Key
+     | Stores database password as Secret
+     | Configures Dynamic Group and IAM Policy
+     |
+     v
+Application Team
+     |
+     | Integrates OCI SDK
+     | Uses Instance Principal
+     | Retrieves Secret at runtime
+     |
+     v
+Oracle Database
+     |
+     | Application establishes DB connection
+     |
+     v
+Application Running Successfully
+```
+
+---
+
+## 17. What Is Not Yet Completed?
+
+The Infrastructure configuration and Secret retrieval validation are completed.
+
+The following activities are planned for the next phase:
+
+- [ ] Python application development.
+- [ ] OCI SDK integration.
+- [ ] Runtime Secret retrieval from application code.
+- [ ] Database connectivity testing.
+- [ ] Secret version rotation practical.
+- [ ] IAM permission failure and troubleshooting practical.
+- [ ] OCI Audit Logs verification.
+- [ ] Production-style secret rotation workflow.
+
+These activities will extend the current lab into an end-to-end application integration scenario.
+
+---
+
+## 18. Important Interview Questions
+
+### Q1. Why did you use OCI Vault?
+
+We used OCI Vault to securely store and manage sensitive credentials such as database passwords instead of hardcoding them in application configuration files.
+
+### Q2. Why did you use Dynamic Groups?
+
+Dynamic Groups identify OCI resources such as Compute Instances based on matching rules and allow us to grant IAM permissions to those resources.
+
+### Q3. What is Instance Principal Authentication?
+
+Instance Principal allows an OCI Compute Instance to authenticate to OCI services using its own identity without storing user API keys on the instance.
+
+### Q4. Why did you create an IAM Policy?
+
+The Dynamic Group identifies the Compute Instance, while the IAM Policy grants the required permissions to access the Vault Secret.
+
+### Q5. Why did you retrieve the Secret manually?
+
+We retrieved the Secret using OCI CLI to validate Instance Principal authentication, IAM permissions, and Vault access before handing over the integration details to the Application Team.
+
+### Q6. Does the Infrastructure Team provide the database password to the Application Team?
+
+Normally, we provide the Secret OCID, region, and authentication details. The application retrieves the actual password securely from OCI Vault at runtime.
+
+### Q7. Who manages database password rotation?
+
+The Database Team manages the actual database password change. The Infrastructure Team coordinates updating the Secret version in Vault, and the Application Team ensures that the application uses the latest credential.
+
+### Q8. Does changing the Secret in Vault automatically change the database password?
+
+No. Updating a Secret in Vault does not change the actual database password. The database password must also be changed in the database, with coordination between the DBA, Infrastructure, and Application Teams.
+
+---
+
+## 19. Final Lab Outcome
+
+**Successfully implemented and validated secure Secret access using OCI Vault, Dynamic Groups, IAM Policies, and Instance Principal Authentication.**
+
+The Compute Instance retrieved a database password from OCI Vault without requiring OCI user API private keys.
+
+This lab demonstrates an important real-world OCI Infrastructure Engineering use case: secure credential management and controlled workload access to sensitive resources.
+
+### Lab Status
+
+**Completed:**
+- Infrastructure Setup
+- Vault and Encryption Key Configuration
+- Secret Creation
+- Dynamic Group and IAM Policy Configuration
+- Instance Principal Authentication
+- Secret Retrieval and Base64 Decoding
+
+**Next Phase:**
+Application Integration using Python and OCI SDK.
+
+
+
+
+
+## STEPS
 1. created vault and master encryption key in the same compartment where our instance is
 
 <img width="1677" height="561" alt="image" src="https://github.com/user-attachments/assets/990de41d-b293-40d3-a201-c859cc115e93" />
