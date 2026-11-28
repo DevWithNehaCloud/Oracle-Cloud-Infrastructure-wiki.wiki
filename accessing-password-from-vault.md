@@ -701,3 +701,80 @@ I also tested the access from the Compute Instance using OCI CLI to verify that 
 After validating the access, I provided the Secret OCID, region, and authentication details to the Application Team so they could integrate OCI Vault with the application using OCI SDK.
 
 I was also responsible for access control, monitoring, auditing, and coordinating secret rotation.
+
+creating new secret version in oci vault
+
+<img width="1917" height="805" alt="image" src="https://github.com/user-attachments/assets/82149ef4-cb92-4e07-a27c-635671aa61d1" />
+
+<img width="1632" height="807" alt="image" src="https://github.com/user-attachments/assets/50d52f3d-9326-4cb8-a76c-d1b183c93447" />
+
+<img width="1917" height="765" alt="image" src="https://github.com/user-attachments/assets/1a61d1f7-7bee-4266-8c39-c93eb7494562" />
+
+<img width="1632" height="486" alt="image" src="https://github.com/user-attachments/assets/88f74bf0-7422-46e9-b8b1-3e6826985456" />
+
+now check the new version from server
+
+~~~
+oci secrets secret-bundle get --secret-id 'your secret OCID' --stage CURRENT --auth instance_principal
+~~~
+
+<img width="1917" height="477" alt="image" src="https://github.com/user-attachments/assets/a8d17f31-eeec-44a3-95e0-6d440daf8524" />
+
+decode the new secret version
+
+~~~
+echo 'TmV3VGVzdFBhc3N3b3JkQDQ1Ng==' | base64 --decode
+~~~
+<img width="919" height="51" alt="image" src="https://github.com/user-attachments/assets/b4624bcb-ff26-4b35-b022-2ddfc0cc0cc6" />
+
+you can also check the old version
+
+~~~
+oci secrets secret-bundle get --secret-id 'your secret OCID' --version-number 1 --auth instance_principal
+~~~
+
+<img width="1917" height="452" alt="image" src="https://github.com/user-attachments/assets/ffb82de5-026a-43ca-818b-b4ff46cdc8fb" />
+
+
+## Step 7: IAM Permission Troubleshooting
+
+### Objective
+To understand how OCI IAM policies control access to Vault secrets and troubleshoot authorization issues.
+Scenario
+Assume that the application team reports an issue while retrieving a secret from OCI Vault using Instance Principal authentication.
+
+The Compute Instance returns a NotAuthorizedOrNotFound error.
+Practical Approach
+We will simulate this real-world scenario by temporarily modifying the IAM policy and removing the permission required to access the specific Vault secret.
+
+We will then:
+1. Temporarily remove or modify the secret access permission in the VaultAccessPolicy.
+2. Attempt to retrieve the secret from the Compute Instance using OCI CLI and Instance Principal authentication.
+3. Observe and analyze the authorization error.
+4. Restore the original IAM policy statement.
+5. Retry the secret retrieval command.
+6. Verify that the Compute Instance can successfully access the Vault secret again.
+Expected Outcome
+- Understand how IAM policies control access to OCI Vault secrets.
+- Identify authorization failures caused by missing IAM permissions.
+- Troubleshoot NotAuthorizedOrNotFound errors.
+- Restore the required IAM permissions and validate secret access.
+Note: This is a controlled lab exercise. IAM policy changes should be carefully reviewed before implementation in production environments.
+
+
+<img width="1919" height="615" alt="image" src="https://github.com/user-attachments/assets/2ee9db87-8c4f-4c7e-b8b3-93a715746fc9" />
+
+### we are changing in the dynamic group policy instead of read verb we changing as inspect for testing purpose only
+
+<img width="1536" height="772" alt="image" src="https://github.com/user-attachments/assets/e24c41bf-457f-4918-8de4-cd25ef5391ec" />
+
+now running the same command in server and it should give an authorization error
+
+
+
+
+
+
+
+
+
