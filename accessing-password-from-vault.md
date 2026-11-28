@@ -812,6 +812,13 @@ Note: Audit events are generated for OCI API activities. The exact event details
 
 
 
+<img width="1917" height="766" alt="image" src="https://github.com/user-attachments/assets/6b997c4f-1aee-47cd-b330-abd96255bc7a" />
+
+<img width="1917" height="815" alt="image" src="https://github.com/user-attachments/assets/2a361d22-51ae-42a8-8f92-80de4be8282c" />
+
+<img width="1585" height="772" alt="image" src="https://github.com/user-attachments/assets/ef42410a-e823-4c40-b587-008cac605042" />
+
+<img width="1542" height="452" alt="image" src="https://github.com/user-attachments/assets/dba213ca-29e9-4aea-a759-cfdc1b4b715f" />
 
 
 
