@@ -768,7 +768,51 @@ Note: This is a controlled lab exercise. IAM policy changes should be carefully 
 
 <img width="1536" height="772" alt="image" src="https://github.com/user-attachments/assets/e24c41bf-457f-4918-8de4-cd25ef5391ec" />
 
-now running the same command in server and it should give an authorization error
+now will run the same command in server and it should give an authorization error
+
+~~~
+oci secrets secret-bundle get --secret-id 'ocid1.vaultsecret.oc1.iad.amaaaaaa72peuoqagz23otzkcmyos4tyf7dml2twrfdrwp2sph4lu346haza' --stage CURRENT --auth instance_principal
+~~~
+
+<img width="1917" height="432" alt="image" src="https://github.com/user-attachments/assets/3acd0389-52fd-4c5d-83cb-84a3eef44303" />
+
+
+now changing back to read permission
+
+no authorization error now. error resolved by correcting the policy statement(verb)
+
+<img width="1917" height="472" alt="image" src="https://github.com/user-attachments/assets/49ae2141-74aa-4566-9469-39e97d53633e" />
+
+## Step 9: OCI Audit Logs – Secret Access Activity
+
+## Objective
+
+To monitor and investigate secret access activities performed by a Compute Instance using Instance Principal authentication.
+Scenario
+As an OCI Cloud Administrator, we need to track when a Compute Instance accesses a secret stored in OCI Vault.
+
+OCI Audit Logs help us monitor API activities and investigate who performed an action, which resource was accessed, and when the operation occurred.
+Practical Approach
+We will:
+1. Navigate to Observability & Management → Audit in the OCI Console.
+2. Select the appropriate region (US Ashburn).
+3. Select the relevant compartment.
+4. Configure the date and time filters.
+5. Search for Vault-related API activities.
+6. Identify the GetSecretBundle operation, if recorded.
+7. Open the event details and review the available information.
+8. Verify the event timestamp, request details, principal identity, and resource information, wherever available.
+Expected Outcome
+- Understand how OCI Audit Logs capture API activities.
+- Identify secret retrieval activities.
+- Investigate which principal performed an API operation.
+- Monitor access to sensitive resources stored in OCI Vault.
+- Understand how Audit Logs support security monitoring and troubleshooting.
+Note: Audit events are generated for OCI API activities. The exact event details and principal information depend on the API event and the available audit record.
+
+
+
+
 
 
 
