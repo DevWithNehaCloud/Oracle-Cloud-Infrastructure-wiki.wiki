@@ -821,9 +821,20 @@ Note: Audit events are generated for OCI API activities. The exact event details
 <img width="1542" height="452" alt="image" src="https://github.com/user-attachments/assets/dba213ca-29e9-4aea-a759-cfdc1b4b715f" />
 
 
+### I use OCI Audit Logs to track who accessed sensitive resources,
+### which action was performed, when it happened, and whether the
+### request was successful or failed.
+
+### For example, I can verify Secret access through Instance Principal
+### by checking the authentication type, principal ID, resource ID,
+### source IP, timestamp, and response status.
 
 
+## **Next Practical: Retrieving Secrets Using the OCI Python SDK**
 
+So far, we have successfully retrieved secrets from OCI Vault using the OCI CLI. Now, we will perform the same operation using a Python application with the OCI Python SDK.
+
+In real-world environments, applications can use the OCI SDK to securely retrieve secrets from OCI Vault instead of hardcoding passwords in the application source code.
 
 
 
