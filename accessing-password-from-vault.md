@@ -914,3 +914,5 @@ The Python application successfully authenticated with OCI using Instance Princi
 - Secret Stage: CURRENT
 
 This confirms that an application can securely retrieve secrets from OCI Vault using the OCI Python SDK without storing credentials directly in its source code.
+
+
