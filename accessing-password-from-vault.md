@@ -979,3 +979,14 @@ Used for basic retrieval testing | Better approach for application integration
 </div></div><p><span><span><strong>Important Security Notes:</strong></span></span></p><ul><li><div><div><p><span>Never print actual passwords, API keys, or other secret values in production logs.</span></p></div></div></li><li><div><div><p><span>Do not commit passwords or credentials to GitHub.</span></p></div></div></li><li><div><div><p><span>Keep Secret OCIDs and other environment-specific identifiers in configuration where appropriate.</span></p></div></div></li><li><div><div><p><span>Use IAM policies to grant only the required permissions.</span></p></div></div></li><li><div><div><p><span>Rotate secrets periodically and coordinate database password changes with the DBA and application team.</span></p></div></div></li></ul><!--EndFragment-->
 </body>
 </html>
+
+
+Step 1: Final checklist
+- [x] Dynamic Group created
+- [x] IAM Policy tested
+- [x] Vault and Master Encryption Key created
+- [x] Secret retrieval through OCI CLI successful
+- [x] Secret version rotation tested
+- [x] Audit Logs verified
+- [x] Python SDK retrieval successful
+- [x] Production-safe Python code verified
