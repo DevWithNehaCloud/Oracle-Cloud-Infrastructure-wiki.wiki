@@ -990,3 +990,24 @@ Step 1: Final checklist
 - [x] Audit Logs verified
 - [x] Python SDK retrieval successful
 - [x] Production-safe Python code verified
+
+As an OCI Infrastructure Engineer, I was responsible for creating and configuring OCI Vault, Master Encryption Keys, and Secrets.
+
+For example, we stored database credentials securely in OCI Vault instead of keeping passwords in application configuration files.
+
+After creating the secret, we shared the Secret OCID and required configuration details with the DBA and Application teams.
+
+We configured Dynamic Groups and IAM policies to allow authorized compute instances to access the secret using Instance Principal authentication.
+
+The application retrieves the current secret dynamically through OCI SDK or REST API.
+
+This approach avoids hardcoding database passwords and improves credential security and management.
+
+
+No, rotating a secret in OCI Vault does not automatically change the actual database password.
+
+When a new secret version is created in OCI Vault, the DBA team must update the password in the database separately.
+
+After that, the application retrieves the updated secret from OCI Vault using the Secret OCID and the CURRENT version.
+
+This ensures that the application uses the latest credentials securely.
