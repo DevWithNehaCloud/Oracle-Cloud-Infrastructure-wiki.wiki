@@ -916,3 +916,66 @@ The Python application successfully authenticated with OCI using Instance Princi
 This confirms that an application can securely retrieve secrets from OCI Vault using the OCI Python SDK without storing credentials directly in its source code.
 
 
+Python SDK – Retrieve OCI Vault Secret Using Instance Principal (New Code)
+
+
+~~~
+import oci
+import base64
+
+# OCI Vault Secret OCID
+SECRET_OCID = "ocid1.vaultsecret.oc1.iad.amaaaaaa72peuoqagz23otzkcmyos4tyf7dml2twrfdrwp2sph4lu346haza"
+
+# Authenticate using Instance Principal
+signer = oci.auth.signers.InstancePrincipalsSecurityTokenSigner()
+
+# Initialize OCI Secrets Client
+client = oci.secrets.SecretsClient(
+    config={},
+    signer=signer,
+    service_endpoint="https://secrets.vaults.us-ashburn-1.oci.oraclecloud.com"
+)
+
+# Retrieve the CURRENT version of the secret
+response = client.get_secret_bundle(
+    secret_id=SECRET_OCID,
+    stage="CURRENT"
+)
+
+# Decode the Base64-encoded secret
+content = response.data.secret_bundle_content.content
+secret_value = base64.b64decode(content).decode("utf-8")
+
+# Display only non-sensitive information
+print("Secret retrieved successfully!")
+print("Secret Version:", response.data.version_number)
+print("Secret is available securely in memory.")
+~~~
+
+~~~
+python3 get_secret_final.py
+~~~
+
+<img width="822" height="197" alt="image" src="https://github.com/user-attachments/assets/d47a8f86-3f8a-4d09-8165-cdc2cad870b6" />
+
+
+output
+
+~~~
+Secret retrieved successfully!
+Secret Version: 2
+Secret is available securely in memory.
+~~~
+
+<html>
+<body>
+<!--StartFragment--><h3><span><strong>Security Improvement</strong></span></h3><div><div>
+Previous Code | New Code
+-- | --
+Printed actual secret password | Does not print the password
+Exposed sensitive information in terminal output | Keeps secret value in Python memory
+Used for basic retrieval testing | Better approach for application integration
+
+</div></div><p><span><span><strong>Important Security Notes:</strong></span></span></p><ul><li><div><div><p><span>Never print actual passwords, API keys, or other secret values in production logs.</span></p></div></div></li><li><div><div><p><span>Do not commit passwords or credentials to GitHub.</span></p></div></div></li><li><div><div><p><span>Keep Secret OCIDs and other environment-specific identifiers in configuration where appropriate.</span></p></div></div></li><li><div><div><p><span>Use IAM policies to grant only the required permissions.</span></p></div></div></li><li><div><div><p><span>Rotate secrets periodically and coordinate database password changes with the DBA and application team.</span></p></div></div></li></ul><!--EndFragment-->
+</body>
+</html>
