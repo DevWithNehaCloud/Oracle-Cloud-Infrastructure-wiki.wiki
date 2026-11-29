@@ -836,7 +836,81 @@ So far, we have successfully retrieved secrets from OCI Vault using the OCI CLI.
 
 In real-world environments, applications can use the OCI SDK to securely retrieve secrets from OCI Vault instead of hardcoding passwords in the application source code.
 
+first checking python SDK is installed or not
+
+~~~
+python3 -c "import oci; print(oci.__version__)"
+~~~
+
+open nano editor
+
+~~~
+nano get_secret.py
+~~~
+
+
+paste python code
+
+~~~
+import oci
+import base64
+
+# Secret OCID
+SECRET_OCID = "ocid1.vaultsecret.oc1.iad.amaaaaaa72peuoqagz23otzkcmyos4tyf7dml2twrfdrwp2sph4lu346haza"
+
+# Authenticate using Instance Principal
+signer = oci.auth.signers.InstancePrincipalsSecurityTokenSigner()
+
+# Create OCI Secrets Client
+client = oci.secrets.SecretsClient(
+    config={},
+    signer=signer,
+    service_endpoint="https://secrets.vaults.us-ashburn-1.oci.oraclecloud.com"
+)
+
+# Retrieve the current secret bundle
+response = client.get_secret_bundle(
+    secret_id=SECRET_OCID,
+    stage="CURRENT"
+)
+
+# Decode the secret content
+content = response.data.secret_bundle_content.content
+decoded_secret = base64.b64decode(content).decode("utf-8")
+
+print("Secret retrieved successfully!")
+print("Secret Version:", response.data.version_number)
+print("Secret Value:", decoded_secret)
+
+~~~
+
+press ctrl+o, enter, ctrl_x
+
+checking the saved content
+
+~~~
+cat get_secret.py
+~~~
+
+now run Python script 
+
+~~~
+python3 get_secret.py
+~~~
+
+
+<img width="622" height="137" alt="image" src="https://github.com/user-attachments/assets/caacb20a-4a48-4531-8a66-bdbe620931cd" />
 
 
 
+### Python SDK Execution – Successful Secret Retrieval
 
+The Python application successfully authenticated with OCI using Instance Principal authentication and retrieved the current secret version from OCI Vault.
+
+**Execution Result:**
+- Authentication: Successful
+- Secret Retrieval: Successful
+- Secret Version: 2
+- Secret Stage: CURRENT
+
+This confirms that an application can securely retrieve secrets from OCI Vault using the OCI Python SDK without storing credentials directly in its source code.
