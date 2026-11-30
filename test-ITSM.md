@@ -12,4 +12,9 @@ click on setup brazil instance because its a latest one
 
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/9e152935-15da-42a3-a1fc-11487b06afbe" />
 
+<img width="1922" height="860" alt="image" src="https://github.com/user-attachments/assets/178137c8-fab5-4996-93c0-32dab417f0fc" />
+
+<img width="1917" height="767" alt="image" src="https://github.com/user-attachments/assets/c674f1c9-8d88-49b1-8fe2-fbee5cdb541d" />
+
+<img width="1917" height="402" alt="image" src="https://github.com/user-attachments/assets/7af242e7-f727-47d2-840a-38270b2be263" />
 
