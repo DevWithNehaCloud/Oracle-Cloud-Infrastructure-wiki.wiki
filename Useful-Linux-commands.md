@@ -1,5 +1,5 @@
 # Linux Commands for OCI Cloud Administrator
-## Complete Daily Operations & Interview Cheat Sheet
+## Complete Daily Operations & important Sheet
 
 **Role:** OCI Cloud Administrator / OCI Cloud Engineer  
 **OS:** Oracle Linux 8 / 9, RHEL-based Linux
