@@ -471,7 +471,7 @@ One IPSec Tunnel UP and Second Tunnel DOWN
 
 ---
 
-# 4. Complete Interview Answer - Simple English
+# 4. Complete Interview Answer 
 
 **Question: In OCI Site-to-Site VPN, one IPSec tunnel is UP and the second tunnel is DOWN. How will you troubleshoot this issue?**
 
