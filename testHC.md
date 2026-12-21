@@ -50,4 +50,15 @@ Later in this Oracle Console wizard, you will also get the option to create an A
 
 <img width="1917" height="775" alt="image" src="https://github.com/user-attachments/assets/69d23101-9907-467c-86c3-12f7b6850a85" />
 
+<img width="1912" height="657" alt="image" src="https://github.com/user-attachments/assets/e9990f44-130e-4216-a2a2-fb857f1fa2ef" />
+
+<img width="1910" height="262" alt="image" src="https://github.com/user-attachments/assets/7f191586-f62e-40f8-ba34-14d301254e7f" />
+
+According to Oracle documentation, you select an existing Dynamic Group in the Agent Configuration; there is no need to create a new domain.
+
+## One more important thing: the Logging Agent also needs permission to send logs. For this, we will need to add the following policy later:
+
+<img width="1897" height="187" alt="image" src="https://github.com/user-attachments/assets/504ba997-82c1-40ae-baa9-e21c3396b720" />
+
+<img width="1376" height="178" alt="image" src="https://github.com/user-attachments/assets/3ca2adad-7d82-44ff-b0f1-320c63aec1ca" />
 
