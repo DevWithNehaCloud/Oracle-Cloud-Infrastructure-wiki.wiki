@@ -65,3 +65,8 @@ According to Oracle documentation, you select an existing Dynamic Group in the A
 <img width="1907" height="675" alt="image" src="https://github.com/user-attachments/assets/d7c10428-5709-4136-8d92-aef727550615" />
 
 
+<img width="1917" height="652" alt="image" src="https://github.com/user-attachments/assets/4b9965a8-5618-4d03-95a0-22a08ba9b3e4" />
+
+<img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/80eca730-0ade-4d7a-8b05-aafbc1122186" />
+
+<img width="1917" height="652" alt="image" src="https://github.com/user-attachments/assets/2ef44efb-b933-41a8-9a00-b4d6d5668052" />
