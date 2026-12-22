@@ -70,3 +70,152 @@ According to Oracle documentation, you select an existing Dynamic Group in the A
 <img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/80eca730-0ade-4d7a-8b05-aafbc1122186" />
 
 <img width="1917" height="652" alt="image" src="https://github.com/user-attachments/assets/2ef44efb-b933-41a8-9a00-b4d6d5668052" />
+
+
+Now the next task is to create a dummy application on our Compute Instance that continuously generates logs.
+
+Step 1: Create a log file on the instance
+In the OCI Console, the status of the test-dg-os instance should be Running.
+
+Run these commands in its terminal:
+
+~~~
+mkdir -p /var/log/myapp
+
+cat > /var/log/myapp/application.log <<EOF
+$(date) - Application started successfully
+$(date) - Database connection successful
+$(date) - Application health check passed
+EOF
+
+cat /var/log/myapp/application.log
+~~~
+
+
+This will create the first three log entries for our dummy application.
+
+For now, just do this much and send the output. After that, we will create a small script that writes a new log entry every 10 seconds. Then we will verify in OCI Logging whether the agent is collecting the logs or not.
+
+<img width="802" height="356" alt="image" src="https://github.com/user-attachments/assets/f069351b-5143-4558-9b67-ea498be537ca" />
+
+Three log entries have also been written successfully in this.
+
+Step 2: Generate logs continuously
+Now we will create a small shell script that will write a new entry to the application log every 10 seconds.
+
+Run these commands in the same PuTTY terminal:
+
+Create the script
+
+~~~
+cat > /root/generate-logs.sh <<'EOF'
+#!/bin/bash
+
+while true
+do
+  echo "$(date) - Application is running successfully" >> /var/log/myapp/application.log
+  sleep 10
+done
+EOF
+~~~
+
+<img width="1232" height="266" alt="image" src="https://github.com/user-attachments/assets/1f241621-e763-487d-a3a2-6e90efeea33c" />
+
+## 2. give Execute permission 
+
+~~~
+chmod +x /root/generate-logs.sh
+~~~
+
+## 3. Run in the Background 
+
+~~~
+nohup /root/generate-logs.sh >/tmp/generate-logs.out 2>&1 &
+~~~
+
+## 4. Check it
+
+~~~
+tail -f /var/log/myapp/application.log
+~~~
+
+<img width="1307" height="382" alt="image" src="https://github.com/user-attachments/assets/b477a02b-b2fa-467a-8d45-a9a233df4f7e" />
+
+
+Now a new entry should appear every 10 seconds.
+
+Press Ctrl + C to exit. This will not stop the background script. Then we will check in OCI Logging whether our Logging Agent is collecting these entries or not.
+
+
+Step 3: Verify in the OCI Console
+
+1. Open the OCI Console.
+
+1. Go to Observability & Management → Logging → Agent Configurations.
+
+1. Select the compartment Hub_Network_compartment.
+
+1. Open App-Log-Agent-Config.
+
+1. Check its Status and Details.
+
+We need to verify that the configuration is Active and that the agent is collecting the logs.
+
+<img width="1917" height="616" alt="image" src="https://github.com/user-attachments/assets/a68eb810-00be-4970-979b-33bc895d6e4f" />
+
+But the Active status right now only means that the configuration is active. We also need to verify the actual log ingestion.
+
+Step 4: Check logs in OCI Logging
+In the OCI Console:
+
+1. Open Observability & Management → Logging → Logs.
+
+1. Select the compartment Hub_Network_compartment.
+
+1. Find test-dg-application-log.
+
+1. Open that log.
+
+1. Open the Explore Log or Search option.
+
+In the time range, select Last 1 hour.
+
+<img width="1917" height="757" alt="image" src="https://github.com/user-attachments/assets/f52dfa0b-e454-499e-b8fc-e97c0d1aa2bd" />
+
+<img width="1587" height="567" alt="image" src="https://github.com/user-attachments/assets/28f45c98-688b-4f80-ad6b-52c3833d12da" />
+
+
+This means our first part is working completely:
+Compute Instance → Log File → OCI Logging Agent → OCI Logging
+
+Now we will build the second part: Service Connector Hub → Object Storage. With this, these logs will be sent to the bucket automatically.
+
+## Step 5: Create Connector
+Go to the OCI Console:
+
+1. Observability & Management → Logging → Connectors
+
+1. Select the compartment: Hub_Network_compartment
+
+1. Click Create connector.
+
+
+<img width="1917" height="637" alt="image" src="https://github.com/user-attachments/assets/55bed4d7-691b-4619-b0e5-11941b1f9ce8" />
+
+
+<img width="1917" height="630" alt="image" src="https://github.com/user-attachments/assets/41368cee-5427-4d7c-9cc2-30d0bf9e8ade" />
+
+<img width="1807" height="607" alt="image" src="https://github.com/user-attachments/assets/ad017418-1ff6-4899-92c4-3e6ef0db73d3" />
+
+<img width="1917" height="612" alt="image" src="https://github.com/user-attachments/assets/d12c6024-f896-4a13-aaad-d8bd3c5d915c" />
+
+
+We will leave Task (optional) blank for now. We don't need to do any filtering or transformation at the moment.
+
+Enable logs: Leave Logs disabled for now. If needed later, we can enable connector tracking.
+
+<img width="1917" height="415" alt="image" src="https://github.com/user-attachments/assets/c7ce932e-3e54-459e-9d56-9c61f674a1a9" />
+
+<img width="1922" height="612" alt="image" src="https://github.com/user-attachments/assets/6305f8c3-dfbc-42fa-b6f9-27bb03017b8f" />
+
+<img width="1670" height="810" alt="image" src="https://github.com/user-attachments/assets/c3a6dabb-495f-4dfb-af95-4afafcd20fb9" />
