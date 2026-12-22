@@ -219,3 +219,29 @@ Enable logs: Leave Logs disabled for now. If needed later, we can enable connect
 <img width="1922" height="612" alt="image" src="https://github.com/user-attachments/assets/6305f8c3-dfbc-42fa-b6f9-27bb03017b8f" />
 
 <img width="1670" height="810" alt="image" src="https://github.com/user-attachments/assets/c3a6dabb-495f-4dfb-af95-4afafcd20fb9" />
+
+Now let's do the final practical test.
+
+Step 1. Go to your Compute Instance in PuTTY and run this command:
+
+~~~
+echo "$(date) - SERVICE CONNECTOR HUB TEST SUCCESS" >> /var/log/myapp/application.log
+~~~
+
+
+Step 2. Go to OCI Logging, open Explore Log, and verify the new entry.
+
+Step 3. Wait a little while. The Batch time in your Connector is 420000 ms, which is 7 minutes. Therefore, it may take some time to see the delivery in Object Storage.
+
+Step 4. Open Object Storage → Buckets → app-logs-bucket → Objects.
+
+You should see the new object/file there.
+
+<img width="1917" height="755" alt="image" src="https://github.com/user-attachments/assets/218c3828-e368-4415-9921-37e0babad706" />
+
+<img width="1660" height="652" alt="image" src="https://github.com/user-attachments/assets/ecaea1af-ab3e-4691-a8ce-68b6de1185d5" />
+
+<img width="1667" height="716" alt="image" src="https://github.com/user-attachments/assets/01765d20-b3f2-492e-80f0-a4b76dbfafe7" />
+
+logs are generating here in zip you can download and then extract the file then see the logs.
+
