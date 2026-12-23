@@ -1,3 +1,852 @@
+
+# OCI Custom Logging + Service Connector Hub + Object Storage
+
+## 1. Objective
+
+The objective of this lab is to configure an end-to-end application logging pipeline in Oracle Cloud Infrastructure (OCI).
+
+We will:
+
+1. Create a Compute Instance.
+2. Create a Dynamic Group.
+3. Configure IAM permissions.
+4. Create an application log file on the Compute Instance.
+5. Configure OCI Logging Agent to collect application logs.
+6. Create a Log Group and Custom Log.
+7. Verify logs in OCI Logging.
+8. Create a Service Connector Hub.
+9. Configure OCI Logging as the Source and Object Storage as the Target.
+10. Verify that logs are automatically delivered to Object Storage.
+
+## 2. What is OCI Service Connector Hub?
+
+OCI Service Connector Hub is a fully managed OCI service that connects different OCI services and moves data between them.
+
+It is commonly used to collect, process, and deliver data such as logs.
+
+For example:
+
+- OCI Logging → Object Storage
+- OCI Logging → Streaming
+
+### Why do we use Service Connector Hub?
+
+- To automatically transfer logs from OCI Logging to Object Storage.
+- To centralize log storage.
+- To retain logs for auditing and troubleshooting.
+- To avoid manually downloading logs from OCI Logging.
+- To integrate supported OCI services.
+
+### Main Components
+
+A Service Connector consists of three main components:
+
+**1. Source**
+
+Defines where the data comes from.
+
+In our lab:
+- Source Service: OCI Logging
+- Source: Our Custom Application Log
+
+**2. Task (Optional)**
+
+Defines what processing should be performed before delivering data to the target.
+
+Examples:
+- Filtering records.
+- Selecting specific log data.
+- Supported data transformations.
+
+We did not configure any additional task in this lab.
+
+**3. Target**
+
+Defines where the data should be delivered.
+
+In our lab:
+- Target Service: Object Storage
+- Bucket: app-logs-bucket
+
+## 3. Lab Architecture
+
+```text
++-----------------------------+
+|       OCI Compute           |
+|        test-dg-os           |
+|                             |
+| /var/log/myapp/             |
+| application.log             |
++--------------+--------------+
+               |
+               | Logging Agent
+               v
++-----------------------------+
+|        OCI Logging          |
+|                             |
+| Log Group:                  |
+| Compute-App-Logs            |
+|                             |
+| Custom Log:                 |
+| test-dg-application-log     |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|   Service Connector Hub     |
+|                             |
+| Source: OCI Logging         |
+| Task: Optional / Not Used   |
+| Target: Object Storage      |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|      Object Storage         |
+|                             |
+| Bucket: app-logs-bucket     |
++-----------------------------+
+```
+
+# 4. Step-by-Step Implementation
+
+## Step 1: Create a Compute Instance
+
+We created a Compute Instance in OCI.
+
+Instance details:
+
+| Parameter | Value |
+|---|---|
+| Instance Name | test-dg-os |
+| Operating System | Oracle Linux Server 9.8 |
+| Region | Ashburn (us-ashburn-1) |
+| Subnet | Public Subnet |
+| Compartment | Hub_Network_compartment |
+
+We connected to the instance using PuTTY.
+
+### Verify Operating System
+
+Run:
+
+```bash
+cat /etc/os-release
+```
+
+Output confirmed:
+
+```text
+PRETTY_NAME="Oracle Linux Server 9.8"
+```
+
+Check Python:
+
+```bash
+python3 --version
+```
+
+Check curl:
+
+```bash
+curl --version
+```
+
+## Step 2: Create a Dynamic Group
+
+Navigate to:
+
+Identity & Security → Domains / Identity → Dynamic Groups
+
+Create a Dynamic Group.
+
+Details:
+
+| Parameter | Value |
+|---|---|
+| Name | App-Compute-DG |
+| Compartment | Tenancy |
+| Matching Rule | Instance OCID-based rule |
+
+We added our Compute Instance to this Dynamic Group using its Instance OCID.
+
+Example matching rule:
+
+```text
+instance.id = 'YOUR_INSTANCE_OCID'
+```
+
+This Dynamic Group identifies the Compute Instance that will participate in the Logging Agent configuration.
+
+## Step 3: Configure IAM Policy for OCI Logging
+
+The Logging Agent needs permission to send application logs to OCI Logging.
+
+Navigate to:
+
+Identity & Security → Policies → Create Policy
+
+Policy Compartment:
+
+Hub_Network_compartment
+
+Policy statement:
+
+```text
+Allow dynamic-group App-Compute-DG to use log-content in compartment Hub_Network_compartment
+```
+
+This permission allows the Compute Instance in the Dynamic Group to send log content to OCI Logging.
+
+**Important:** This is the Logging permission. It is different from the Object Storage permission explained later.
+
+## Step 4: Create an Application Log Directory and File
+
+Connect to the Compute Instance using PuTTY.
+
+Create a directory:
+
+```bash
+mkdir -p /var/log/myapp
+```
+
+Create the application log file and add initial entries:
+
+```bash
+cat > /var/log/myapp/application.log <<EOF
+$(date) - Application started successfully
+$(date) - Database connection successful
+$(date) - Application health check passed
+EOF
+```
+
+Verify the file:
+
+```bash
+cat /var/log/myapp/application.log
+```
+
+We successfully created three initial application log entries.
+
+## Step 5: Generate Application Logs Continuously
+
+Now we will create a shell script that generates a new log entry every 10 seconds.
+
+Create the script:
+
+```bash
+cat > /root/generate-logs.sh <<'EOF'
+#!/bin/bash
+
+while true
+do
+  echo "$(date) - Application is running successfully" >> /var/log/myapp/application.log
+  sleep 10
+done
+EOF
+```
+
+Give execute permission:
+
+```bash
+chmod +x /root/generate-logs.sh
+```
+
+Run the script in the background:
+
+```bash
+nohup /root/generate-logs.sh >/tmp/generate-logs.out 2>&1 &
+```
+
+Verify continuously generated logs:
+
+```bash
+tail -f /var/log/myapp/application.log
+```
+
+A new log entry should appear every 10 seconds.
+
+Press Ctrl + C to exit the live log display.
+
+Note: The background script will continue running.
+
+## Step 6: Verify Logging Agent Configuration
+
+Initially, the Logging Agent plugin was enabled, but the agent configuration for collecting our application log file had not yet been applied.
+
+Enabling the plugin alone does not define which application log file should be collected.
+
+We therefore needed to create a Logging Agent Configuration.
+
+Navigate to:
+
+Observability & Management → Logging → Agent Configurations
+
+Create an Agent Configuration.
+
+Configuration details:
+
+| Parameter | Value |
+|---|---|
+| Configuration Name | App-Log-Agent-Config |
+| Host Group Type | Dynamic Group |
+| Host Group | App-Compute-DG |
+| Input Type | Log Path |
+| Log Path | /var/log/myapp/application.log |
+| Destination Log Group | Compute-App-Logs |
+| Destination Custom Log | test-dg-application-log |
+
+The Host Group tells OCI which Compute Instances should use this configuration.
+
+The Log Path tells the Logging Agent which application file to collect.
+
+The destination identifies where the collected log records should be stored in OCI Logging.
+
+## Step 7: Create a Log Group
+
+Navigate to:
+
+Observability & Management → Logging → Log Groups
+
+Select the compartment:
+
+Hub_Network_compartment
+
+Create a Log Group:
+
+```text
+Name: Compute-App-Logs
+Compartment: Hub_Network_compartment
+```
+
+A Log Group is a logical container used to organize multiple logs.
+
+Every OCI Logging log must belong to a Log Group.
+
+## Step 8: Create a Custom Log
+
+Navigate to:
+
+Observability & Management → Logging → Logs
+
+Select the compartment:
+
+Hub_Network_compartment
+
+Click:
+
+Create Custom Log
+
+Configuration:
+
+```text
+Log Group: Compute-App-Logs
+
+Log Name: test-dg-application-log
+
+Compartment: Hub_Network_compartment
+```
+
+During the custom log creation workflow, we configured the Agent Configuration as well.
+
+The Agent Configuration connects:
+
+- Dynamic Group: App-Compute-DG
+- Application Log Path: /var/log/myapp/application.log
+- Destination Log Group: Compute-App-Logs
+- Destination Custom Log: test-dg-application-log
+
+This configuration tells the Logging Agent which instance to collect logs from, which file to monitor, and where to send the records.
+
+## Step 9: Verify Agent Configuration Status
+
+Navigate to:
+
+Observability & Management → Logging → Agent Configurations
+
+Select:
+
+App-Log-Agent-Config
+
+Check its status and configuration details.
+
+We verified that the configuration was Active.
+
+Important:
+
+Active status confirms that the configuration is enabled. It does not, by itself, prove that application log records are being ingested.
+
+We must also verify actual log ingestion.
+
+## Step 10: Verify Logs in OCI Logging
+
+Navigate to:
+
+Observability & Management → Logging → Logs
+
+Select the compartment:
+
+Hub_Network_compartment
+
+Open:
+
+test-dg-application-log
+
+Select:
+
+Explore Log / Search
+
+Set the time range:
+
+Last 1 hour
+
+We verified that the application log messages were appearing in OCI Logging.
+
+Example:
+
+```text
+Application started successfully
+Database connection successful
+Application health check passed
+Application is running successfully
+```
+
+At this point, the first part of our pipeline was working:
+
+```text
+Compute Instance
+      |
+      v
+Application Log File
+      |
+      v
+Logging Agent
+      |
+      v
+OCI Logging
+```
+
+# 5. Configure Object Storage
+
+## Step 11: Create an Object Storage Bucket
+
+Navigate to:
+
+Storage → Object Storage & Archive Storage → Buckets
+
+Click Create Bucket.
+
+Bucket details:
+
+| Parameter | Value |
+|---|---|
+| Bucket Name | app-logs-bucket |
+| Compartment | Hub_Network_compartment |
+| Region | Ashburn |
+
+Create the bucket.
+
+This bucket will be the destination for our application logs.
+
+# 6. Configure Service Connector Hub
+
+## Step 12: Create a Service Connector
+
+Navigate to:
+
+Observability & Management → Logging → Connectors
+
+Select the compartment:
+
+Hub_Network_compartment
+
+Click:
+
+Create Connector
+
+Configure the following:
+
+### Source
+
+```text
+Source Service: Logging
+
+Compartment: Hub_Network_compartment
+
+Log Group: Compute-App-Logs
+
+Log: test-dg-application-log
+```
+
+The source is the custom application log that is already receiving records from our Compute Instance.
+
+### Task (Optional)
+
+We left the Task section blank.
+
+We did not need any additional filtering or transformation for this lab.
+
+### Target
+
+```text
+Target Service: Object Storage
+
+Compartment: Hub_Network_compartment
+
+Bucket: app-logs-bucket
+```
+
+### Connector Settings
+
+We left connector log tracking disabled for this test.
+
+The connector's Batch Time was configured as:
+
+```text
+420000 milliseconds = 7 minutes
+```
+
+This means log delivery can happen in batches. Therefore, the object may not appear immediately after generating a new log entry.
+
+Create the connector and verify that it is enabled.
+
+## Step 13: Test the Complete Pipeline
+
+Now we will generate a specific test message from the Compute Instance.
+
+Run:
+
+```bash
+echo "$(date) - SERVICE CONNECTOR HUB TEST SUCCESS" >> /var/log/myapp/application.log
+```
+
+This writes a new message into our application log file.
+
+### Verify in OCI Logging
+
+Open:
+
+Logging → Logs → test-dg-application-log → Explore Log
+
+Verify that the new message appears:
+
+```text
+SERVICE CONNECTOR HUB TEST SUCCESS
+```
+
+### Verify in Object Storage
+
+Wait for the connector batch delivery.
+
+Navigate to:
+
+Storage → Object Storage & Archive Storage → Buckets
+
+Open:
+
+app-logs-bucket → Objects
+
+We verified that Service Connector Hub had delivered log objects to the bucket.
+
+The bucket showed an object/prefix associated with the Service Connector and a test-log.txt object.
+
+The Service Connector-generated objects contained our collected log records.
+
+# 7. Download and Understand the Logs
+
+## Step 14: Download the Log Object
+
+Open:
+
+Object Storage → app-logs-bucket → Objects
+
+Select the log object and download it.
+
+The downloaded data may be compressed or packaged in an archive.
+
+We downloaded the ZIP file and extracted it.
+
+After extraction, we found multiple JSON records.
+
+These records contained the actual application messages along with OCI metadata.
+
+## Step 15: Understand the JSON Log Structure
+
+Example structure:
+
+```json
+{
+  "id": "unique-log-record-id",
+  "time": "2026-12-22T08:02:18.894Z",
+  "oracle": {
+    "compartmentid": "compartment-ocid",
+    "instanceid": "instance-ocid",
+    "loggroupid": "log-group-ocid",
+    "logid": "log-ocid"
+  },
+  "source": "test-DG-OS",
+  "subject": "/var/log/myapp/application.log",
+  "type": "com.oraclecloud.logging.custom.Application-Log-Input",
+  "data": {
+    "message": "Application is running successfully",
+    "tailed_path": "/var/log/myapp/application.log"
+  }
+}
+```
+
+### Important JSON Fields
+
+| Field | Description |
+|---|---|
+| id | Unique identifier of the log record |
+| time | Timestamp of the log event |
+| oracle | OCI-related metadata |
+| source | Name of the source instance |
+| subject | Original application log file path |
+| type | Type of log event |
+| data.message | Actual application log message |
+| data.tailed_path | Original log file path |
+
+The actual application log message is available inside:
+
+```text
+data.message
+```
+
+The other fields provide useful metadata for troubleshooting, auditing, and tracing the source of the log.
+
+### Why Are There So Many Repeated Messages?
+
+In our lab, we intentionally created a shell script that generates the same success message every 10 seconds.
+
+That is why we see multiple repeated entries.
+
+In a real production environment, application logs contain different events such as:
+
+- Application started
+- Database connection established
+- API request received
+- Authentication failed
+- Connection timeout
+- Application error
+
+Operations teams filter logs by timestamp, severity, application, and source to investigate issues.
+
+# 8. Additional IAM Configuration – Direct Compute Access to Object Storage
+
+During this lab, we also created a Dynamic Group and an IAM Policy for direct Compute Instance access to Object Storage.
+
+Dynamic Group:
+
+```text
+App-Compute-DG
+```
+
+Policy:
+
+```text
+Allow dynamic-group App-Compute-DG to manage objects in compartment Hub_Network_compartment
+```
+
+This permission is intended for a separate use case:
+
+Compute Instance → Object Storage directly using Instance Principal authentication.
+
+It is not the permission that authorizes Service Connector Hub to move logs.
+
+The two access paths are different:
+
+**Logging Agent permission:**
+
+```text
+Allow dynamic-group App-Compute-DG to use log-content in compartment Hub_Network_compartment
+```
+
+**Direct Object Storage permission:**
+
+```text
+Allow dynamic-group App-Compute-DG to manage objects in compartment Hub_Network_compartment
+```
+
+The first allows the instance to send logs to OCI Logging.
+
+The second allows the instance to access Object Storage directly.
+
+Service Connector Hub also requires its own appropriate IAM permissions to read from the Logging source and write to the Object Storage target.
+
+# 9. OCI CLI Installation (Additional Practice)
+
+Initially, OCI CLI was not installed on our Compute Instance.
+
+We checked:
+
+```bash
+oci --version
+```
+
+Initially, the output was:
+
+```text
+-bash: oci: command not found
+```
+
+We installed OCI CLI on Oracle Linux 9.8:
+
+```bash
+dnf -y install oraclelinux-developer-release-el9
+dnf install -y python39-oci-cli
+```
+
+Verify installation:
+
+```bash
+oci --version
+```
+
+Output:
+
+```text
+3.99.0
+```
+
+OCI CLI was successfully installed.
+
+We can test Instance Principal authentication separately:
+
+```bash
+oci os ns get --auth instance_principal
+```
+
+This command checks whether the Compute Instance can retrieve the Object Storage namespace using its instance identity.
+
+# 10. Final Result
+
+We successfully configured an end-to-end application logging pipeline.
+
+```text
+Compute Instance
+      |
+      v
+Application Log File
+      |
+      v
+OCI Logging Agent
+      |
+      v
+OCI Logging
+      |
+      v
+Service Connector Hub
+      |
+      v
+Object Storage Bucket
+(app-logs-bucket)
+      |
+      v
+Download and Extract
+      |
+      v
+JSON Log Records
+```
+
+### What We Achieved
+
+- Created a Compute Instance.
+- Created a Dynamic Group.
+- Configured IAM permissions for Logging.
+- Created an application log file.
+- Generated application logs every 10 seconds.
+- Configured the Logging Agent.
+- Created a Log Group.
+- Created a Custom Log.
+- Verified log ingestion in OCI Logging.
+- Created an Object Storage bucket.
+- Configured Service Connector Hub.
+- Configured Logging as the source.
+- Configured Object Storage as the target.
+- Verified log delivery in Object Storage.
+- Downloaded and extracted the log data.
+- Inspected the JSON records and identified the actual application message.
+
+# 11. What is Apache Kafka?
+
+Apache Kafka is an open-source distributed event-streaming platform.
+
+It is used to publish, store, and consume large volumes of real-time events or messages.
+
+For example, in an e-commerce application:
+
+- Customer places an order.
+- Payment is completed.
+- Order is shipped.
+- Order is cancelled.
+
+These events can be published to Kafka and consumed by multiple applications.
+
+### Main Kafka Components
+
+**Producer:**
+
+An application that sends messages or events to Kafka.
+
+**Topic:**
+
+A logical category where messages are stored.
+
+**Broker:**
+
+A Kafka server that stores and serves messages.
+
+**Consumer:**
+
+An application that reads messages from Kafka topics.
+
+### Kafka Architecture
+
+```text
+Application
+     |
+     v
+Producer
+     |
+     v
+Kafka Topic
+     |
+     v
+Kafka Broker
+     |
+     v
+Consumer
+```
+
+### Service Connector Hub vs Kafka
+
+| Service Connector Hub | Apache Kafka |
+|---|---|
+| OCI-managed service integration | Distributed event-streaming platform |
+| Moves data between supported OCI services | Streams events between producers and consumers |
+| Commonly used for log delivery | Commonly used for real-time event processing |
+| Example: Logging → Object Storage | Example: Order events → Multiple consumers |
+
+**In simple words:**
+
+Service Connector Hub is used to move data between supported OCI services, whereas Kafka is used to stream and process real-time events at scale.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <img width="1923" height="817" alt="image" src="https://github.com/user-attachments/assets/f7cfc948-6f9c-428b-b37c-2acd20a86a07" />
 
 <img width="1677" height="730" alt="image" src="https://github.com/user-attachments/assets/ca0ab660-559f-447f-81c5-4e420a73fc27" />
